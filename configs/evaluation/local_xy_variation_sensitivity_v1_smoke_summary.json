@@ -1,0 +1,30 @@
+{
+  "experiment": "local_xy_variation_sensitivity_v1",
+  "stage": "smoke_validation",
+  "smoke_seed": 20260920,
+  "variation_id": "v00",
+  "models": [
+    "smolvla",
+    "pi05"
+  ],
+  "positions": [
+    "x_m005",
+    "x_p005",
+    "nominal",
+    "y_m005",
+    "y_p005"
+  ],
+  "total_trials": 10,
+  "successful_trials": 10,
+  "all_rollouts_completed": true,
+  "all_initial_states_identical": true,
+  "max_initial_state_difference": 0.0,
+  "diagnostic_seeds_used": false,
+  "diagnostic_seeds": [
+    32026091,
+    32026092,
+    32026093,
+    32026094,
+    32026095
+  ]
+}

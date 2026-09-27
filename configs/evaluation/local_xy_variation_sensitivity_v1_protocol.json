@@ -1,0 +1,229 @@
+{
+  "experiment": "local_xy_variation_sensitivity_v1",
+  "stage": "diagnostic",
+  "purpose": "Distinguish sampling fluctuation, model-specific initial-state sensitivity, and perturbation-direction-specific sensitivity by evaluating both local x and y object-position perturbations under common initial-state variations and policy-noise seeds.",
+  "predecessor": {
+    "protocol": "configs/evaluation/y_axis_m005_variation_sensitivity_v1_protocol.json",
+    "commit": "35c1c411e9daec6607661a09e302ecc47dcc359e",
+    "tag": "y-axis-m005-variation-sensitivity-v1-protocol",
+    "status": "frozen_but_not_executed",
+    "reason_for_extension": "A y-only diagnostic cannot distinguish general model-specific initial-state sensitivity from sensitivity specific to the y perturbation direction.",
+    "superseded_for_rollout_by_this_protocol": true
+  },
+  "reference_state": {
+    "object_x_m": 0.24,
+    "object_y_m": 0.0
+  },
+  "positions": [
+    {
+      "id": "x_m005",
+      "object_x_m": 0.235,
+      "object_y_m": 0.0,
+      "delta_x_m": -0.005,
+      "delta_y_m": 0.0,
+      "axis": "x",
+      "direction": "negative"
+    },
+    {
+      "id": "x_p005",
+      "object_x_m": 0.245,
+      "object_y_m": 0.0,
+      "delta_x_m": 0.005,
+      "delta_y_m": 0.0,
+      "axis": "x",
+      "direction": "positive"
+    },
+    {
+      "id": "nominal",
+      "object_x_m": 0.24,
+      "object_y_m": 0.0,
+      "delta_x_m": 0.0,
+      "delta_y_m": 0.0,
+      "axis": "none",
+      "direction": "none"
+    },
+    {
+      "id": "y_m005",
+      "object_x_m": 0.24,
+      "object_y_m": -0.005,
+      "delta_x_m": 0.0,
+      "delta_y_m": -0.005,
+      "axis": "y",
+      "direction": "negative"
+    },
+    {
+      "id": "y_p005",
+      "object_x_m": 0.24,
+      "object_y_m": 0.005,
+      "delta_x_m": 0.0,
+      "delta_y_m": 0.005,
+      "axis": "y",
+      "direction": "positive"
+    }
+  ],
+  "models": {
+    "smolvla": {
+      "checkpoint": "outputs/train/smolvla_baseline_dense_x_v2/checkpoints/030000/pretrained_model",
+      "python": ".venv-lerobot/bin/python"
+    },
+    "pi05": {
+      "checkpoint": "outputs/train/pi05_teacher_dense_x_v2/checkpoints/030000/pretrained_model",
+      "python": ".venv-pi05/bin/python"
+    }
+  },
+  "variation_fixture": {
+    "path": "configs/trajectory/grasp_variations_v1.json",
+    "variation_ids": [
+      "v00",
+      "v01",
+      "v02",
+      "v03",
+      "v04",
+      "v05",
+      "v06",
+      "v07",
+      "v08",
+      "v09",
+      "v10",
+      "v11",
+      "v12",
+      "v13",
+      "v14",
+      "v15",
+      "v16",
+      "v17",
+      "v18",
+      "v19"
+    ],
+    "variation_holdout": false,
+    "predefined_blocks": {
+      "block_A_previous_dense_subset": [
+        "v00",
+        "v01",
+        "v02",
+        "v03",
+        "v04"
+      ],
+      "block_B_previous_confirmation_subset": [
+        "v05",
+        "v06",
+        "v07",
+        "v08",
+        "v09",
+        "v10",
+        "v11",
+        "v12",
+        "v13",
+        "v14",
+        "v15",
+        "v16",
+        "v17",
+        "v18",
+        "v19"
+      ]
+    }
+  },
+  "noise_seeds": [
+    32026091,
+    32026092,
+    32026093,
+    32026094,
+    32026095
+  ],
+  "seed_status": {
+    "origin": "precommitted in the frozen y-only predecessor before any diagnostic rollout",
+    "used_in_predecessor_results": false,
+    "carried_forward_without_change": true
+  },
+  "trial_counts": {
+    "position_count": 5,
+    "variation_count": 20,
+    "noise_seed_count": 5,
+    "paired_conditions_per_model": 500,
+    "total_rollouts": 1000
+  },
+  "pairing": {
+    "same_position_variation_noise_condition_across_models": true,
+    "same_variation_noise_pairs_across_all_positions": true,
+    "paired_key": [
+      "position_id",
+      "variation_id",
+      "noise_seed"
+    ]
+  },
+  "rollout": {
+    "frames_per_trial": 210,
+    "fps": 30.0,
+    "expected_execution_horizon": 50
+  },
+  "success": {
+    "metric": "object_vertical_displacement",
+    "minimum_lift_delta_m": 0.07,
+    "hold_duration_s": 0.5
+  },
+  "hypotheses": {
+    "sampling_fluctuation": "Earlier apparent model differences do not reproduce under the five precommitted seeds.",
+    "general_model_variation_sensitivity": "One model is systematically more sensitive to initial-state variation at nominal and across both x and y perturbations.",
+    "direction_specific_sensitivity": "The relative model behavior depends on whether the object perturbation is along x or y.",
+    "model_by_variation_interaction": "The relative model advantage differs systematically between the predefined variation blocks."
+  },
+  "analysis_plan": {
+    "primary_per_position_model_comparison": {
+      "test": "exact two-sided McNemar",
+      "positions": 5,
+      "multiple_testing": "Holm correction across the five predefined positions",
+      "pooled_500_trial_mcnemar": false,
+      "reason_no_pooling": "The same variation and noise pairs are reused across positions, so the 500 rows are not treated as independent paired observations."
+    },
+    "variation_block_analysis": {
+      "performed_separately_at_each_position": true,
+      "per_variation_statistic": "mean over five seeds of success_PI05 minus success_SmolVLA",
+      "block_statistic": "mean statistic in v00-v04 minus mean statistic in v05-v19",
+      "test": "exact permutation over choose(20,5)=15504 assignments",
+      "two_sided": true,
+      "multiple_testing": "Holm correction across five positions"
+    },
+    "axis_characterization": {
+      "x_positions": [
+        "x_m005",
+        "x_p005"
+      ],
+      "y_positions": [
+        "y_m005",
+        "y_p005"
+      ],
+      "reference": "nominal",
+      "report": [
+        "success-rate change from nominal for each model",
+        "negative-positive directional asymmetry for each axis",
+        "model difference at each local perturbation",
+        "variation-level response patterns"
+      ],
+      "inferential_status": "descriptive diagnostic unless separately prespecified"
+    },
+    "previous_results_pooled_into_current_tests": false
+  },
+  "interpretation_rules": {
+    "variation_effect_present_at_nominal_and_both_axes": "supports general model-specific initial-state sensitivity",
+    "variation_effect_concentrated_on_one_axis": "supports perturbation-direction-specific sensitivity",
+    "opposite_model_advantage_across_directions": "supports direction-dependent local policy differences",
+    "earlier_y_minus_5_pattern_not_reproduced": "supports sampling fluctuation or weak/non-robust interaction",
+    "diagnostic_not_final_confirmation": true
+  },
+  "retraining_for_evaluation": false,
+  "output": {
+    "root": "results/local_xy_variation_sensitivity_v1",
+    "predecessor_output_must_remain_absent": "results/y_axis_m005_variation_sensitivity_v1"
+  },
+  "initial_robot_state": {
+    "fixed_across_all_positions": true,
+    "reference_object_x_m": 0.24,
+    "reference_object_y_m": 0.0,
+    "procedure": "Construct the robot initial state using the nominal object condition, then move only the object to the requested x/y evaluation position."
+  },
+  "execution_scripts": {
+    "smolvla": "scripts/screen_smolvla_xy_v1.py",
+    "pi05": "scripts/screen_pi05_xy_v1.py",
+    "existing_y_axis_scripts_modified": false
+  }
+}
