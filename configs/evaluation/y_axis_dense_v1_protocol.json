@@ -1,0 +1,93 @@
+{
+  "experiment": "y_axis_dense_v1",
+  "stage": "dense_characterization",
+  "purpose": "Characterize local object-y generalization differences between PI05 and SmolVLA at fixed object x without retraining.",
+
+  "object_x_m": 0.240,
+  "baseline_object_y_m": 0.0,
+
+  "object_y_m": [
+    -0.030,
+    -0.025,
+    -0.020,
+    -0.015,
+    -0.010,
+    -0.005,
+    0.000,
+    0.005,
+    0.010,
+    0.015,
+    0.020,
+    0.025,
+    0.030
+  ],
+
+  "training_object_y_m": [
+    0.0
+  ],
+
+  "models": {
+    "smolvla": {
+      "checkpoint": "outputs/train/smolvla_baseline_dense_x_v2/checkpoints/030000/pretrained_model",
+      "python": ".venv-lerobot/bin/python"
+    },
+    "pi05": {
+      "checkpoint": "outputs/train/pi05_teacher_dense_x_v2/checkpoints/030000/pretrained_model",
+      "python": ".venv-pi05/bin/python"
+    }
+  },
+
+  "dense_characterization": {
+    "variation_ids": [
+      "v00",
+      "v01",
+      "v02",
+      "v03",
+      "v04"
+    ],
+    "noise_seeds": [
+      20260920,
+      20260921,
+      20260922,
+      20260923,
+      20260924
+    ],
+    "trials_per_y_per_model": 25,
+    "total_y_positions": 13,
+    "total_trials_per_model": 325,
+    "total_trials_both_models": 650
+  },
+
+  "pairing": {
+    "same_variation_and_noise_pairs_across_models": true,
+    "same_variation_and_noise_pairs_across_y": true
+  },
+
+  "rollout": {
+    "frames_per_trial": 210,
+    "fps": 30.0,
+    "expected_execution_horizon": 50
+  },
+
+  "success": {
+    "metric": "object_vertical_displacement",
+    "minimum_lift_delta_m": 0.07,
+    "hold_duration_s": 0.5
+  },
+
+  "analysis": {
+    "primary": "success_rate_by_object_y",
+    "compare_both_directions": true,
+    "teacher_advantage_assumed": false,
+    "response_curve_analysis_after_dense_characterization": true,
+    "prior_y_axis_screening_v1_used_for_hypothesis_generation": true,
+    "dense_v1_interpretation": "exploratory_characterization"
+  },
+
+  "retraining_for_evaluation": false,
+
+  "output": {
+    "root": "results/y_axis_dense_v1",
+    "existing_y_axis_screening_v1_must_remain_unchanged": true
+  }
+}
