@@ -1,0 +1,74 @@
+{
+  "experiment": "y_axis_dense_v1",
+  "stage": "candidate_selection_after_dense_characterization",
+  "selection_status": "post_hoc_exploratory",
+  "selection_rule": {
+    "absolute_success_rate_difference_min": 0.12,
+    "discordant_pairs_min": 5,
+    "note": "This rule was defined after inspecting the dense characterization results. Candidate positions therefore require independent holdout confirmation."
+  },
+  "selected_positions": [
+    {
+      "tag": "m015",
+      "object_y_m": -0.015,
+      "object_y_mm": -15.0,
+      "success_difference_pi05_minus_smolvla": 0.16000000000000003,
+      "smolvla_only": 1,
+      "pi05_only": 5,
+      "discordant_pairs": 6,
+      "mcnemar_exact_two_sided_p": 0.21875,
+      "mcnemar_holm_adjusted_p": 1.0
+    },
+    {
+      "tag": "m005",
+      "object_y_m": -0.005,
+      "object_y_mm": -5.0,
+      "success_difference_pi05_minus_smolvla": 0.19999999999999996,
+      "smolvla_only": 2,
+      "pi05_only": 7,
+      "discordant_pairs": 9,
+      "mcnemar_exact_two_sided_p": 0.1796875,
+      "mcnemar_holm_adjusted_p": 1.0
+    },
+    {
+      "tag": "p010",
+      "object_y_m": 0.01,
+      "object_y_mm": 10.0,
+      "success_difference_pi05_minus_smolvla": -0.24,
+      "smolvla_only": 7,
+      "pi05_only": 1,
+      "discordant_pairs": 8,
+      "mcnemar_exact_two_sided_p": 0.0703125,
+      "mcnemar_holm_adjusted_p": 0.9140625
+    },
+    {
+      "tag": "p015",
+      "object_y_m": 0.015,
+      "object_y_mm": 15.0,
+      "success_difference_pi05_minus_smolvla": 0.12,
+      "smolvla_only": 1,
+      "pi05_only": 4,
+      "discordant_pairs": 5,
+      "mcnemar_exact_two_sided_p": 0.375,
+      "mcnemar_holm_adjusted_p": 1.0
+    }
+  ],
+  "selected_object_y_m": [
+    -0.015,
+    -0.005,
+    0.01,
+    0.015
+  ],
+  "selected_tags": [
+    "m015",
+    "m005",
+    "p010",
+    "p015"
+  ],
+  "expected_selected_tags": [
+    "m015",
+    "m005",
+    "p010",
+    "p015"
+  ]
+}
