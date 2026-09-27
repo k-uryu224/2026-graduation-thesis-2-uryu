@@ -1,0 +1,165 @@
+{
+  "experiment": "x_axis_action_response_v1",
+  "stage": "mechanistic_followup",
+  "status": "post_hoc_followup_to_frozen_local_xy_success_reversal",
+
+  "purpose": "Characterize how SmolVLA and PI05 change their initial action chunks when only the object x position is perturbed by -5 mm or +5 mm from the nominal x=0.240 m condition.",
+
+  "predecessor": {
+    "experiment": "local_xy_variation_sensitivity_v1",
+    "results_tag": "local-xy-variation-sensitivity-v1-results",
+    "results_commit": "b6e5611",
+    "observed_pattern": {
+      "x_m005": {
+        "smolvla_success_rate": 0.79,
+        "pi05_success_rate": 0.98,
+        "pi05_minus_smolvla": 0.19
+      },
+      "x_p005": {
+        "smolvla_success_rate": 0.92,
+        "pi05_success_rate": 0.66,
+        "pi05_minus_smolvla": -0.26
+      }
+    },
+    "interpretation_constraint": "This action-response study is a mechanistic follow-up to already observed results, not an independent confirmatory test of the success-rate reversal."
+  },
+
+  "positions": [
+    {
+      "id": "x_m005",
+      "object_x_m": 0.235,
+      "object_y_m": 0.0,
+      "delta_x_m": -0.005
+    },
+    {
+      "id": "nominal",
+      "object_x_m": 0.240,
+      "object_y_m": 0.0,
+      "delta_x_m": 0.0
+    },
+    {
+      "id": "x_p005",
+      "object_x_m": 0.245,
+      "object_y_m": 0.0,
+      "delta_x_m": 0.005
+    }
+  ],
+
+  "initial_state_control": {
+    "nominal_object_x_m_for_robot_state_construction": 0.240,
+    "nominal_object_y_m_for_robot_state_construction": 0.0,
+    "object_only_is_moved_after_robot_state_construction": true,
+    "same_robot_initial_state_required_across_three_x_positions_within_each_variation": true,
+    "maximum_allowed_initial_state_difference": 1e-12
+  },
+
+  "models": {
+    "smolvla": {
+      "checkpoint": "outputs/train/smolvla_baseline_dense_x_v2/checkpoints/030000/pretrained_model",
+      "python": ".venv-lerobot/bin/python"
+    },
+    "pi05": {
+      "checkpoint": "outputs/train/pi05_teacher_dense_x_v2/checkpoints/030000/pretrained_model",
+      "python": ".venv-pi05/bin/python"
+    }
+  },
+
+  "pairing": {
+    "variation_ids": [
+      "v00", "v01", "v02", "v03", "v04",
+      "v05", "v06", "v07", "v08", "v09",
+      "v10", "v11", "v12", "v13", "v14",
+      "v15", "v16", "v17", "v18", "v19"
+    ],
+    "noise_seeds": [
+      32026091,
+      32026092,
+      32026093,
+      32026094,
+      32026095
+    ],
+    "same_variation_and_seed_across_positions": true,
+    "same_variation_and_seed_labels_across_models": true,
+    "cross_model_seed_note": "The same integer seed is used operationally for both models, but identical seed values are not assumed to represent an identical latent stochastic variable across different model architectures."
+  },
+
+  "inference": {
+    "closed_loop_rollout": false,
+    "physics_steps_after_initial_observation": 0,
+    "policy_reset_before_each_condition": true,
+    "one_initial_policy_inference_per_position_variation_seed": true,
+    "action_chunk_steps": 50,
+    "action_dimensions": 6,
+    "total_initial_inferences_per_model": 300,
+    "total_initial_inferences": 600
+  },
+
+  "action_features": [
+    "shoulder_pan.pos",
+    "shoulder_lift.pos",
+    "elbow_flex.pos",
+    "wrist_flex.pos",
+    "wrist_roll.pos",
+    "gripper.pos"
+  ],
+
+  "action_representation": {
+    "primary": "postprocessed physical action before MuJoCo actuator clipping",
+    "secondary": "MuJoCo-ctrlrange-clipped action that would actually be executed",
+    "cross_model_primary_comparison": "postprocessed physical action",
+    "do_not_use_as_primary": "model-internal normalized action because normalization can differ between models"
+  },
+
+  "response_definition": {
+    "negative_x": "R_model_minus(variation,seed,t,joint) = A_model(x=0.235) - A_model(x=0.240)",
+    "positive_x": "R_model_plus(variation,seed,t,joint) = A_model(x=0.245) - A_model(x=0.240)",
+    "cross_model_response_error_minus": "E_minus = R_PI05_minus - R_SmolVLA_minus",
+    "cross_model_response_error_plus": "E_plus = R_PI05_plus - R_SmolVLA_plus"
+  },
+
+  "primary_analysis": {
+    "unit_for_summary": "variation after averaging the five noise seeds",
+    "number_of_variation_units": 20,
+    "per_joint_per_timestep_mean_response": true,
+    "per_joint_response_error_rmse_over_variations_and_50_steps": true,
+    "per_joint_response_error_mae_over_variations_and_50_steps": true,
+    "per_joint_response_sign_agreement": true,
+    "sign_zero_tolerance": 1e-6,
+    "directional_asymmetry": {
+      "definition": "R_plus + R_minus",
+      "per_model_per_joint_rmse": true
+    },
+    "global_cross_joint_l2_primary": false,
+    "reason_no_global_cross_joint_l2": "Joint coordinates can have different scales and semantics."
+  },
+
+  "secondary_descriptive_analysis": {
+    "retain_per_seed_responses": true,
+    "first_action_step_response": true,
+    "chunk_mean_response": true,
+    "join_with_frozen_closed_loop_success_by_position_variation_seed": true,
+    "success_groups": [
+      "both_success",
+      "smolvla_only",
+      "pi05_only",
+      "both_fail"
+    ],
+    "success_linked_analysis_is_exploratory": true
+  },
+
+  "statistical_scope": {
+    "new_confirmatory_p_values": false,
+    "purpose": "Mechanistic characterization of a previously frozen success-rate result.",
+    "do_not_redefine_success_result": true,
+    "do_not_pool_with_previous_action_response_experiments": true
+  },
+
+  "required_outputs": [
+    "raw_action_chunks.csv",
+    "paired_action_responses.csv",
+    "per_joint_response_summary.csv",
+    "per_joint_directional_asymmetry.csv",
+    "success_linked_response_summary.csv",
+    "analysis_summary.json"
+  ]
+}
