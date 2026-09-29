@@ -1,0 +1,230 @@
+{
+  "experiment_id": "x_local_kd_screening_v1",
+  "stage": "negative_transfer_screening",
+
+  "research_question": "When pi0.5 and SmolVLA exhibit different local strengths under x-position perturbations, does naive one-way pi0.5-to-SmolVLA distillation improve a previously pi0.5-favored region while degrading a previously SmolVLA-favored region?",
+
+  "prior_evidence": {
+    "source_tag": "local-xy-variation-sensitivity-v1-results",
+    "source_commit": "b6e56116b672fcd453302e9a48aa091e1e163c9c",
+    "source_formal_results_lock": "configs/evaluation/locks/local_xy_variation_sensitivity_v1_formal_results.sha256",
+    "previously_pi05_favored_x_m": 0.235,
+    "previously_smolvla_favored_x_m": 0.245,
+    "nominal_x_m": 0.240,
+    "important_limitation": "The local advantage regions were discovered previously. This is a follow-up screening experiment, not an untouched discovery experiment."
+  },
+
+  "models": {
+    "teacher": {
+      "model": "pi05",
+      "checkpoint": "outputs/train/pi05_teacher_dense_x_v2/checkpoints/030000/pretrained_model"
+    },
+    "student_base": {
+      "model": "smolvla",
+      "checkpoint": "outputs/train/smolvla_baseline_dense_x_v2/checkpoints/030000/pretrained_model"
+    }
+  },
+
+  "original_training_positions_m": [
+    0.220,
+    0.230,
+    0.240,
+    0.250,
+    0.260
+  ],
+
+  "data_split": {
+    "auxiliary_finetune_variations": [
+      "v00",
+      "v01",
+      "v02",
+      "v03",
+      "v04"
+    ],
+    "retention_variations": [
+      "v05",
+      "v06",
+      "v07",
+      "v08",
+      "v09"
+    ],
+    "screening_variations": [
+      "v10",
+      "v11",
+      "v12",
+      "v13",
+      "v14",
+      "v15",
+      "v16",
+      "v17",
+      "v18",
+      "v19"
+    ]
+  },
+
+  "auxiliary_training_data": {
+    "positions_m": [
+      0.220,
+      0.230,
+      0.240,
+      0.250,
+      0.260
+    ],
+    "variation_ids": [
+      "v00",
+      "v01",
+      "v02",
+      "v03",
+      "v04"
+    ],
+    "sample_count": 25,
+    "observation_time": "initial observation only",
+    "action_chunk_shape": [
+      50,
+      6
+    ],
+    "instruction": "Pick up the object.",
+    "forbidden_positions_m": [
+      0.235,
+      0.245
+    ]
+  },
+
+  "training_targets": {
+    "matched_control": "Original demonstration action chunk for the same observation.",
+    "naive_pointwise_kd": "Mean pi0.5 physical action chunk for the same observation over fixed teacher flow-noise seeds."
+  },
+
+  "teacher_target_generation": {
+    "noise_seeds": [
+      20261101,
+      20261102,
+      20261103,
+      20261104
+    ],
+    "aggregation": "mean",
+    "action_space": "postprocessed physical action space before SmolVLA preprocessing"
+  },
+
+  "optimization": {
+    "optimizer": "adamw",
+    "learning_rate": 0.0000025,
+    "betas": [
+      0.9,
+      0.95
+    ],
+    "eps": 1e-08,
+    "weight_decay": 1e-10,
+    "grad_clip_norm": 10.0,
+    "scheduler": "constant",
+    "candidate_steps": [
+      25,
+      50,
+      100
+    ],
+    "training_seed": 20261110,
+    "same_initial_checkpoint_for_all_conditions": true,
+    "same_sample_order_for_all_conditions": true,
+    "same_flow_noise_and_time_schedule_for_all_conditions": true
+  },
+
+  "retention_screen": {
+    "teacher_used": false,
+    "positions_m": [
+      0.220,
+      0.230,
+      0.240,
+      0.250,
+      0.260
+    ],
+    "variation_ids": [
+      "v05",
+      "v06",
+      "v07",
+      "v08",
+      "v09"
+    ],
+    "noise_seeds": [
+      20261111,
+      20261112
+    ],
+    "trials_per_position_per_policy": 10,
+    "total_trials_per_policy": 50,
+
+    "selection_rule": {
+      "total_success_guard": "Matched-control successes may be at most 2 below frozen-base successes across 50 paired trials.",
+      "per_position_guard": "Matched-control successes may be at most 1 below frozen-base successes at each x position across 10 paired trials.",
+      "selection": "Select the largest of 25, 50, and 100 steps satisfying both guards.",
+      "none_pass": "Stop before naive KD screening."
+    }
+  },
+
+  "local_screening": {
+    "positions_m": [
+      0.235,
+      0.240,
+      0.245
+    ],
+    "variation_ids": [
+      "v10",
+      "v11",
+      "v12",
+      "v13",
+      "v14",
+      "v15",
+      "v16",
+      "v17",
+      "v18",
+      "v19"
+    ],
+    "noise_seeds": [
+      20261121,
+      20261122,
+      20261123
+    ],
+    "trials_per_position_per_policy": 30,
+
+    "policies": [
+      "frozen_smolvla",
+      "matched_control",
+      "naive_pointwise_kd",
+      "pi05_reference"
+    ],
+
+    "rollout": {
+      "frames": 210,
+      "fps": 30,
+      "chunk_size": 50,
+      "n_action_steps": 50,
+      "minimum_lift_delta_m": 0.07,
+      "success_hold_frames": 15
+    }
+  },
+
+  "screening_signal": {
+    "x_0.235_m": [
+      "naive KD has at least 3 more paired successes than frozen SmolVLA",
+      "naive KD has at least 3 more paired successes than matched control"
+    ],
+    "x_0.245_m": [
+      "naive KD has at least 3 fewer paired successes than frozen SmolVLA",
+      "naive KD has at least 3 fewer paired successes than matched control"
+    ],
+    "interpretation": "If all four conditions hold, treat the result as an asymmetric-transfer screening signal and design a separately frozen independent confirmation experiment."
+  },
+
+  "scientific_constraints": [
+    "Do not train on x=0.235 or x=0.245.",
+    "Do not use local-screening outcomes to select learning rate, training steps, teacher noise seeds, or checkpoints.",
+    "Do not modify the selected update budget after local screening begins.",
+    "Do not rerun until a favorable result appears.",
+    "Do not interpret pi0.5 as globally superior to SmolVLA.",
+    "Do not infer an internal causal mechanism from success-rate differences.",
+    "Do not call this screening an independent confirmation of the previously observed local advantage reversal."
+  ],
+
+  "next_stage_if_supported": {
+    "name": "broad_perturbation_v1",
+    "purpose": "Extend the study from 5 mm local interpolation to a wider physical position range and test whether model-specific advantage regions persist at centimeter scale."
+  }
+}
