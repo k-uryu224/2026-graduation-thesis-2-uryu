@@ -1,0 +1,36 @@
+{
+  "experiment": "x_axis_action_response_v1",
+  "analysis_status": "completed",
+  "inferential_p_values_computed": false,
+  "analysis_scope": "Mechanistic characterization of previously frozen local XY success-rate results.",
+  "response_definition": {
+    "negative_x": "A(x=0.235)-A(x=0.240)",
+    "positive_x": "A(x=0.245)-A(x=0.240)"
+  },
+  "primary_action_representation": "postprocessed physical action",
+  "secondary_action_representation": "MuJoCo ctrlrange clipped action",
+  "summary_unit": "variation after averaging the five noise seeds",
+  "variation_units": 20,
+  "noise_seeds_per_variation": 5,
+  "action_steps": 50,
+  "action_dimensions": 6,
+  "sign_zero_tolerance": 1e-06,
+  "global_cross_joint_l2_computed": false,
+  "pooled_success_test_computed": false,
+  "previous_results_pooled": false,
+  "success_linked_analysis_exploratory": true,
+  "success_groups": [
+    "both_success",
+    "smolvla_only",
+    "pi05_only",
+    "both_fail"
+  ],
+  "output_files": [
+    "raw_action_chunks.csv",
+    "paired_action_responses.csv",
+    "per_joint_per_timestep_mean_response.csv",
+    "per_joint_response_summary.csv",
+    "per_joint_directional_asymmetry.csv",
+    "success_linked_response_summary.csv"
+  ]
+}
