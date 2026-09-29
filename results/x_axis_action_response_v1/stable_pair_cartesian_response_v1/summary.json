@@ -1,0 +1,28 @@
+{
+  "analysis_id": "stable_pair_cartesian_response_v1",
+  "analysis_type": "read_only_post_hoc_kinematic_characterization",
+  "new_rollouts": 0,
+  "confirmatory_inference": false,
+  "p_values": false,
+  "tcp_site": "gripperframe",
+  "scene_path": "assets/robots/so101/so_arm101_description/mjcf/top_grasp_scene.xml",
+  "arm_joint_names": [
+    "shoulder_pan_joint",
+    "shoulder_lift_joint",
+    "elbow_flex_joint",
+    "wrist_flex_joint",
+    "wrist_roll_joint"
+  ],
+  "primary_action_representation": "postprocessed physical action",
+  "secondary_action_representation": "MuJoCo ctrlrange clipped action",
+  "fk_definition": "Reset MuJoCo qpos to model.qpos0, replace the five SO-101 arm joint qpos with one action-step target vector, run mujoco.mj_forward without physics stepping, and read world-frame gripperframe site_xpos.",
+  "response_definition": "Cartesian TCP target at perturbed observation minus Cartesian TCP target at nominal observation for the same model, variation, seed, and action step.",
+  "stable_pair_count": 35,
+  "stable_cartesian_rows": 3500,
+  "interpretation_limits": [
+    "These are commanded/kinematic TCP target positions, not dynamically realized TCP trajectories.",
+    "No mj_step is executed in this analysis.",
+    "The stable set is outcome-selected and post-hoc.",
+    "Cartesian response association does not establish a causal mechanism of success."
+  ]
+}
