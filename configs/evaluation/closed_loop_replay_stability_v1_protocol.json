@@ -1,0 +1,95 @@
+{
+  "protocol_id": "closed_loop_replay_stability_v1",
+  "version": 1,
+  "status": "frozen_before_execution",
+  "analysis_type": "post_hoc_replay_stability_characterization",
+  "confirmatory_inference": false,
+  "research_question": "When the exact Local XY discordant conditions are rerun in fresh processes, how stable are the originally observed SmolVLA-versus-PI05 success differences?",
+  "motivation": "closed_loop_trace_diagnostic_v1 was aborted after an exact frozen success/failure label failed to replay. A one-time control using the unmodified frozen PI05 runner also changed from failure to success, indicating that exact single-rollout replay cannot be assumed.",
+  "source_selection": {
+    "source_manifest": "configs/evaluation/closed_loop_trace_diagnostic_v1_pairs.csv",
+    "source_manifest_sha256": "725391188b5bbded7c714f528f223cb89ef33e956c1a89306b10f0977e055751",
+    "selection_is_post_hoc": true,
+    "selection_condition": "Only Local XY trials that were discordant between the two models in the frozen original evaluation.",
+    "groups": {
+      "x_m005_pi05_only": 20,
+      "x_p005_smolvla_only": 30
+    },
+    "pair_count": 50,
+    "interpretation": "These conditions were selected because they showed model disagreement in the original frozen evaluation. Results do not estimate replay stability for the full Local XY population."
+  },
+  "models": {
+    "smolvla_checkpoint": "outputs/train/smolvla_baseline_dense_x_v2/checkpoints/030000/pretrained_model",
+    "pi05_checkpoint": "outputs/train/pi05_teacher_dense_x_v2/checkpoints/030000/pretrained_model"
+  },
+  "execution": {
+    "replicate_count": 3,
+    "replicate_definition": "A replicate is a fresh Python process for one model. The model is loaded once and all 50 frozen pair conditions are executed exactly once in canonical manifest order.",
+    "fresh_model_processes": 6,
+    "rollouts_per_model_process": 50,
+    "rollouts_per_model": 150,
+    "total_rollouts": 300,
+    "same_noise_seed_as_frozen_trial": true,
+    "new_noise_seeds": false,
+    "policy_reset_each_trial": true,
+    "preprocessor_reset_each_trial": true,
+    "postprocessor_reset_each_trial": true,
+    "noise_generator_reset_each_trial": true,
+    "trial_order": "Exactly trial_index_within_process from the frozen trial manifest.",
+    "fps": 30,
+    "frames": 210,
+    "duration_s": 7.0,
+    "chunk_size": 50,
+    "n_action_steps": 50,
+    "object_y_m": 0.0,
+    "initial_robot_state_rule": "Use the frozen Local XY rule: first construct the robot state from nominal object x=0.240 m, y=0.0 m, then move only the object to the requested x position.",
+    "trace_logging": false,
+    "runner_behavior": "Preserve the frozen Local XY rollout behavior. Do not add trajectory/contact instrumentation to this stability test."
+  },
+  "important_semantics": {
+    "same_seed_does_not_mean_new_random_sample": true,
+    "what_is_being_measured": "Variation across fresh process reruns under nominally identical model, position, variation, checkpoint, and noise-seed conditions.",
+    "what_is_not_being_measured": "Generalization across newly sampled noise seeds or new physical states."
+  },
+  "mismatch_policy": {
+    "frozen_label_mismatch_is_an_outcome": true,
+    "stop_on_frozen_label_mismatch": false,
+    "rerun_until_match": false,
+    "exclude_mismatched_trials": false,
+    "reason": "The purpose of this experiment is to measure frozen-label replay stability, so label changes must be retained."
+  },
+  "technical_failure_policy": {
+    "on_runtime_or_data_integrity_failure": "Stop the affected model-replicate process. Do not use --resume to combine multiple Python processes into one replicate.",
+    "restart_rule": "If a non-scientific technical failure requires a restart, archive the partial output and rerun the entire affected model-replicate from a clean output directory using the same replicate ID. Document the technical reason."
+  },
+  "primary_descriptive_metrics": [
+    "Frozen-label retention rate for each model x position group.",
+    "For each pair and model, success count across the three fresh-process replicates.",
+    "For each pair and model, frozen-label retention count out of three.",
+    "For each pair-replicate, classify the two-model relation as retained original discordance, both_success, both_fail, or reversed_discordance.",
+    "For each original position group, the fraction of pair-replicates retaining the original model ordering.",
+    "For each original pair, whether the original two-model discordance is retained in all three replicates."
+  ],
+  "secondary_descriptive_metrics": [
+    "success_frame among successful reruns",
+    "final_lift_m",
+    "max_lift_m",
+    "maximum_hold_frames",
+    "total_clipped_values"
+  ],
+  "formal_statistics": {
+    "p_values": false,
+    "multiple_testing": false,
+    "confidence_intervals": false,
+    "reason": "This is a targeted post-hoc stability characterization of outcome-selected conditions, not a new confirmatory performance experiment."
+  },
+  "interpretation_limits": [
+    "Do not treat the selected 50 pairs as a representative sample of all Local XY conditions.",
+    "Do not replace or omit reruns because their success label differs from the frozen original.",
+    "Do not reinterpret this experiment as new evidence that one VLA is globally stronger.",
+    "Use the frozen Local XY evaluation as the primary performance evidence.",
+    "Use this experiment only to determine how stable the discovered model-specific differences are under nominally identical fresh-process replay."
+  ],
+  "planned_next_decision": "Use replay-stability results to decide whether a later mechanistic trajectory diagnostic should analyze stable model-specific differences or instead analyze success/failure trajectory distributions under identical conditions.",
+  "trial_manifest": "configs/evaluation/closed_loop_replay_stability_v1_trials.csv"
+}
