@@ -1,0 +1,25 @@
+{
+  "base_success_by_position": {
+    "0.220": 10,
+    "0.230": 10,
+    "0.240": 10,
+    "0.250": 10,
+    "0.260": 6
+  },
+  "base_total_success": 46,
+  "experiment_id": "x_local_kd_screening_v1",
+  "initial_state_pairing_checked": true,
+  "local_screening_positions_used": false,
+  "max_initial_state_diff": 0.0,
+  "passed_candidate_steps": [],
+  "pi05_used": false,
+  "selected_step": null,
+  "selection_rule": {
+    "choose": "largest passing step",
+    "per_position": "candidate >= base - 1 success at every position over 10 paired trials",
+    "total": "candidate >= base - 2 successes over 50 paired trials"
+  },
+  "stage": "matched_control_retention_screen",
+  "status": "none_pass_stop_before_naive_kd",
+  "teacher_used": false
+}
