@@ -879,6 +879,7 @@ def main():
                     0
                 ].keys()
             ),
+            lineterminator="\n",
         )
 
         writer.writeheader()
