@@ -1,0 +1,27 @@
+{
+  "analysis_id": "stable_pair_action_response_v1",
+  "analysis_type": "read_only_post_hoc_mechanistic_characterization",
+  "new_rollouts": 0,
+  "confirmatory_inference": false,
+  "p_values": false,
+  "stable_pair_count": 35,
+  "stable_pair_counts": {
+    "x_m005": 14,
+    "x_p005": 21
+  },
+  "joined_action_response_rows": 21000,
+  "primary_action_representation": "postprocessed physical action",
+  "action_steps": 50,
+  "action_dimensions": 6,
+  "stable_winner": {
+    "x_m005": "pi05",
+    "x_p005": "smolvla"
+  },
+  "interpretation_limits": [
+    "The 35 conditions were selected using observed replay-stable model outcomes.",
+    "Action response is an initial-chunk mechanistic descriptor, not a causal explanation of closed-loop success.",
+    "A larger response magnitude is not assumed to be better.",
+    "Joint-space response signs are not interpreted directly as Cartesian correction direction.",
+    "No new rollout or inferential test is introduced."
+  ]
+}
