@@ -1,0 +1,179 @@
+{
+  "protocol_id": "closed_loop_trace_diagnostic_v1",
+  "version": 1,
+  "final_status": "aborted_no_go",
+  "analysis_type": "post_hoc_mechanistic_diagnostic",
+  "confirmatory_inference": false,
+  "generated_from_existing_outputs_only": true,
+  "formal_100_rollout_execution": "not_run",
+  "downstream_trace_analysis": "not_run",
+  "prespecified_stop_rule": "Each rerun must reproduce the frozen success/failure label exactly. On any mismatch, stop downstream analysis; do not rerun-until-match or exclude the pair.",
+  "stop_rule_triggered": {
+    "model": "pi05",
+    "position_id": "x_p005",
+    "variation_id": "v00",
+    "noise_seed": 32026092,
+    "frozen_expected_success": false,
+    "trace_rerun_observed_success": true,
+    "runtime_guard_result": "Frozen replay label mismatch"
+  },
+  "one_time_unmodified_control": {
+    "purpose": "Distinguish trace-instrumentation effects from replay non-determinism.",
+    "runner": "scripts/screen_pi05_xy_v1.py",
+    "frozen_trial": {
+      "success": false,
+      "success_frame": null,
+      "final_lift_m": -0.00010775542021605744,
+      "max_lift_m": 0.018689935510720887,
+      "maximum_hold_frames": 0,
+      "total_clipped_values": 130
+    },
+    "unmodified_control_rerun": {
+      "success": true,
+      "success_frame": 167,
+      "final_lift_m": 0.09397725126863424,
+      "max_lift_m": 0.09872090703756756,
+      "maximum_hold_frames": 57,
+      "total_clipped_values": 141
+    },
+    "result": "The unmodified frozen runner also changed from failure to success.",
+    "interpretation": "This supports cross-process rollout non-determinism as the primary issue; trace logging is not required for the label flip. The exact low-level source of non-determinism is not established."
+  },
+  "x_m005_smoke": {
+    "condition": {
+      "position_id": "x_m005",
+      "variation_id": "v00",
+      "noise_seed": 32026095
+    },
+    "smolvla": {
+      "frozen": {
+        "success": false,
+        "success_frame": null,
+        "final_lift_m": -0.00010775542021605744,
+        "max_lift_m": 0.0018915065777236756,
+        "maximum_hold_frames": 0,
+        "total_clipped_values": 88
+      },
+      "trace_run1": {
+        "success": false,
+        "success_frame": null,
+        "final_lift_m": -0.00010775542021605744,
+        "max_lift_m": 0.003359370292700073,
+        "maximum_hold_frames": 0,
+        "total_clipped_values": 78
+      },
+      "trace_run2": {
+        "success": false,
+        "success_frame": null,
+        "final_lift_m": -0.0001077554202160852,
+        "max_lift_m": 0.0019085113548177879,
+        "maximum_hold_frames": 0,
+        "total_clipped_values": 87
+      },
+      "cross_process_trace_difference": {
+        "max_abs_postprocessed_action": 0.14363917708396912,
+        "max_abs_tcp_xyz_m": 0.005447996560830365,
+        "max_abs_object_xyz_m": 0.005869668171422204,
+        "contact_count_mismatched_frames": 18
+      },
+      "first_chunk_max_abs_diff_vs_frozen_action_response": 0.00201570987701416
+    },
+    "pi05": {
+      "frozen": {
+        "success": true,
+        "success_frame": 179,
+        "final_lift_m": 0.09998653833727869,
+        "max_lift_m": 0.10639893874586379,
+        "maximum_hold_frames": 45,
+        "total_clipped_values": 134
+      },
+      "trace_run1": {
+        "success": true,
+        "success_frame": 179,
+        "final_lift_m": 0.09998686348331201,
+        "max_lift_m": 0.10599317795244975,
+        "maximum_hold_frames": 45,
+        "total_clipped_values": 143
+      },
+      "trace_run2": {
+        "success": true,
+        "success_frame": 179,
+        "final_lift_m": 0.09952426834683062,
+        "max_lift_m": 0.10628787193742684,
+        "maximum_hold_frames": 45,
+        "total_clipped_values": 134
+      },
+      "cross_process_trace_difference": {
+        "max_abs_postprocessed_action": 0.03803941607475281,
+        "max_abs_tcp_xyz_m": 0.003206347775016577,
+        "max_abs_object_xyz_m": 0.003262527322758224,
+        "contact_count_mismatched_frames": 6
+      },
+      "first_chunk_max_abs_diff_vs_frozen_action_response": 0.0077612996101379395
+    }
+  },
+  "x_p005_smoke": {
+    "condition": {
+      "position_id": "x_p005",
+      "variation_id": "v00",
+      "noise_seed": 32026092
+    },
+    "smolvla": {
+      "frozen": {
+        "success": true,
+        "success_frame": 168,
+        "final_lift_m": 0.09725747234964618,
+        "max_lift_m": 0.09854179084233253,
+        "maximum_hold_frames": 56,
+        "total_clipped_values": 41
+      },
+      "trace_rerun": {
+        "success": true,
+        "success_frame": 168,
+        "final_lift_m": 0.09702512442467856,
+        "max_lift_m": 0.09874497358046166,
+        "maximum_hold_frames": 56,
+        "total_clipped_values": 36
+      }
+    },
+    "pi05": {
+      "frozen": {
+        "success": false,
+        "success_frame": null,
+        "final_lift_m": -0.00010775542021605744,
+        "max_lift_m": 0.018689935510720887,
+        "maximum_hold_frames": 0,
+        "total_clipped_values": 130
+      },
+      "trace_rerun": {
+        "success": true,
+        "accepted_trace_rows": false,
+        "reason": "The replay guard raised before accepting this mismatched trial."
+      },
+      "unmodified_control_rerun": {
+        "success": true,
+        "success_frame": 167,
+        "final_lift_m": 0.09397725126863424,
+        "max_lift_m": 0.09872090703756756,
+        "maximum_hold_frames": 57,
+        "total_clipped_values": 141
+      }
+    }
+  },
+  "scientific_interpretation_limits": [
+    "Closed-loop traces from this v1 cannot be treated as exact replays of the frozen Local XY outcomes.",
+    "The v1 smoke data must not be used as an independent performance confirmation.",
+    "No causal mechanism is inferred from the diagnostic traces.",
+    "No failed pair may be replaced, excluded, or rerun until the frozen label matches."
+  ],
+  "decision": "Terminate closed_loop_trace_diagnostic_v1 before the planned 100 formal rollouts.",
+  "source_paths": {
+    "protocol": "configs/evaluation/closed_loop_trace_diagnostic_v1_protocol.json",
+    "pair_manifest": "configs/evaluation/closed_loop_trace_diagnostic_v1_pairs.csv",
+    "frozen_local_xy_results": "results/local_xy_variation_sensitivity_v1/formal",
+    "xminus_smoke": "results/closed_loop_trace_diagnostic_v1/smoke",
+    "xminus_repeat": "results/closed_loop_trace_diagnostic_v1/smoke_repeat",
+    "xplus_smoke": "results/closed_loop_trace_diagnostic_v1/smoke_x_p005",
+    "unmodified_control": "results/closed_loop_trace_diagnostic_v1/replay_mismatch_diagnosis/pi05_x_p005_v00_s32026092_unmodified"
+  }
+}
