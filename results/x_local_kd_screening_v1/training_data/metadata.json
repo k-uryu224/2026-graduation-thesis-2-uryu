@@ -1,0 +1,32 @@
+{
+  "artifact": "matched_control_training_data",
+  "experiment_id": "x_local_kd_screening_v1",
+  "image_storage": "uint8 HWC RGB",
+  "observation_frame": 0,
+  "positions_m": [
+    0.22,
+    0.23,
+    0.24,
+    0.25,
+    0.26
+  ],
+  "sample_count": 25,
+  "sample_manifest_sha256": "15daef42d83fc2c83825c0324acd92f8a8adcab8d998485cf0b906cf9758c6a0",
+  "source_inputs_sha256": "8505f08635c28c269b4f1cf99ab60c714d814f8b56a0334ec328e9e7bc81b012",
+  "state_dtype": "float32",
+  "target_dtype": "float32",
+  "target_frames": [
+    0,
+    49
+  ],
+  "target_key": "target_matched_control",
+  "teacher_used": false,
+  "training_samples_sha256": "a17579733c993f9de8991e316876c946c6def174d1d3a6297bfe9fd4a679d807",
+  "variation_ids": [
+    "v00",
+    "v01",
+    "v02",
+    "v03",
+    "v04"
+  ]
+}
