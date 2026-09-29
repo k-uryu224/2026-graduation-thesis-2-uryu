@@ -1,0 +1,63 @@
+{
+  "base_checkpoint": "outputs/train/smolvla_baseline_dense_x_v2/checkpoints/030000/pretrained_model",
+  "candidate_checkpoint_steps": [
+    25,
+    50,
+    100
+  ],
+  "checkpoint_selection_performed": false,
+  "checkpoints": [
+    {
+      "path": "outputs/train/x_local_kd_screening_v1/matched_control/checkpoints/000025/pretrained_model",
+      "reload_finite": true,
+      "reload_shape": [
+        50,
+        6
+      ],
+      "step": 25
+    },
+    {
+      "path": "outputs/train/x_local_kd_screening_v1/matched_control/checkpoints/000050/pretrained_model",
+      "reload_finite": true,
+      "reload_shape": [
+        50,
+        6
+      ],
+      "step": 50
+    },
+    {
+      "path": "outputs/train/x_local_kd_screening_v1/matched_control/checkpoints/000100/pretrained_model",
+      "reload_finite": true,
+      "reload_shape": [
+        50,
+        6
+      ],
+      "step": 100
+    }
+  ],
+  "effective_batch_size": 25,
+  "experiment_id": "x_local_kd_screening_v1_finetune",
+  "final_loss": 0.02074484163895249,
+  "first_loss": 0.05549005791544914,
+  "gradient_accumulation_steps": 5,
+  "learning_rate": 2.5e-06,
+  "local_screening_positions_used": false,
+  "micro_batch_size": 5,
+  "old_trainer_path": "scripts/train_smolvla_lprd_poc_v1.py",
+  "old_trainer_sha256": "5fb13f571c1f0473bfa70f747bfaa0e5ebf576f2a6347088322314b0eb912b06",
+  "optimizer": "AdamW",
+  "protocol_path": "configs/training/x_local_kd_screening_v1_finetune_protocol.json",
+  "protocol_sha256": "ceea5fb8f5326f3ab329e368468d4115b8b5493bc27de7ceaf493a420711617f",
+  "run": "matched_control",
+  "sample_count": 25,
+  "scheduler": "constant",
+  "source_git_commit": "9555d35dfdfb5f723cf66d76575c98f7d2f49db2",
+  "step_seed_rule": "training_seed + zero_based_step",
+  "target_key": "target_matched_control",
+  "teacher_used": false,
+  "total_parameters": 450046176,
+  "trainable_parameters": 99880992,
+  "training_data": "results/x_local_kd_screening_v1/training_data/training_samples.npz",
+  "training_data_sha256": "a17579733c993f9de8991e316876c946c6def174d1d3a6297bfe9fd4a679d807",
+  "training_seed": 20261110
+}
