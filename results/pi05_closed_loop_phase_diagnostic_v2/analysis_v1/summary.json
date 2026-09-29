@@ -1,0 +1,31 @@
+{
+  "analysis_id": "pi05_closed_loop_phase_diagnostic_v2_analysis_v1",
+  "analysis_type": "post_hoc_descriptive_mechanistic_characterization",
+  "new_rollouts": 0,
+  "formal_rollouts": 105,
+  "formal_trace_rows": 22050,
+  "chunk_indices": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "chunk_start_frames": [
+    0,
+    50,
+    100,
+    150,
+    200
+  ],
+  "command_tcp_definition": "Forward kinematics of the applied/clipped five arm joint command at each executed frame.",
+  "command_tcp_interpretation": "Commanded kinematic TCP target, not realized TCP.",
+  "primary_question": "Whether PI05 changes its x-directed commanded behavior across closed-loop replanning chunks.",
+  "interpretation_limits": [
+    "The 35 source conditions are post-hoc outcome-selected replay-stable conditions.",
+    "Position summaries are descriptive and are not an independent global performance estimate.",
+    "Outcome-linked success/failure summaries are secondary and contain very small cells.",
+    "Changes across chunks are associated with closed-loop replanning but do not by themselves establish a causal mechanism for success.",
+    "No p-values or confidence intervals are computed."
+  ]
+}
