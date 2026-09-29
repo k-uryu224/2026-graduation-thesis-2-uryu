@@ -1,0 +1,38 @@
+{
+  "experiment": "x_axis_action_response_v1",
+  "stage": "implementation_smoke",
+  "variation_id": "v00",
+  "noise_seed": 32026091,
+  "positions": {
+    "x_m005": 0.235,
+    "nominal": 0.24,
+    "x_p005": 0.245
+  },
+  "models": {
+    "smolvla": {
+      "conditions": 3,
+      "action_rows": 900,
+      "chunk_shape": [
+        50,
+        6
+      ],
+      "physics_steps_executed": 0,
+      "unique_first_noise_hashes": 1,
+      "max_initial_state_diff_across_x": 0.0
+    },
+    "pi05": {
+      "conditions": 3,
+      "action_rows": 900,
+      "chunk_shape": [
+        50,
+        6
+      ],
+      "physics_steps_executed": 0,
+      "unique_first_noise_hashes": 1,
+      "max_initial_state_diff_across_x": 0.0
+    }
+  },
+  "cross_model_max_initial_state_diff": 0.0,
+  "cross_model_numeric_first_noise_equal": true,
+  "note": "Numeric equality of noise tensors, if present, is not interpreted as identical latent semantics across different policy architectures."
+}
