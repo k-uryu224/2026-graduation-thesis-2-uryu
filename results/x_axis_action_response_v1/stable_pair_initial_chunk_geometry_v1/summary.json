@@ -1,0 +1,30 @@
+{
+  "analysis_id": "stable_pair_initial_chunk_geometry_v1",
+  "analysis_type": "read_only_post_hoc_kinematic_characterization",
+  "new_rollouts": 0,
+  "confirmatory_inference": false,
+  "p_values": false,
+  "stable_pair_count": 35,
+  "pair_model_units": 70,
+  "action_steps": 50,
+  "step_rows": 3500,
+  "tcp_site": "gripperframe",
+  "local_approach_axis": "x",
+  "local_pinch_axis": "z",
+  "configured_grasp_offset_m": [
+    -0.041,
+    0.0,
+    -0.011
+  ],
+  "configured_grasp_tilt_deg": 5.0,
+  "object_z_m": 0.065,
+  "scene_path": "assets/robots/so101/so_arm101_description/mjcf/top_grasp_scene.xml",
+  "max_position_recompute_error_m": 0.0,
+  "important_scope_note": "The evaluated data are the initial 50-step action chunk predicted from the initial observation. They are not the dynamically realized grasp-phase trajectory.",
+  "interpretation_limits": [
+    "TCP position and orientation are commanded kinematic targets obtained by forward kinematics; no mj_step is executed.",
+    "The 35 stable pairs are outcome-selected post-hoc conditions.",
+    "Differences in geometry, orientation, or gripper targets are descriptive associations and do not establish a causal mechanism.",
+    "Configured final grasp offset is reported for task context only; initial-chunk targets are not scored against the final grasp pose."
+  ]
+}
