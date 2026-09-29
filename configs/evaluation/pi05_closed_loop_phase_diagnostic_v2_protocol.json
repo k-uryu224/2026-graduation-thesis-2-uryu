@@ -1,0 +1,123 @@
+{
+  "protocol_id": "pi05_closed_loop_phase_diagnostic_v2",
+  "version": 2,
+
+  "purpose": "Determine descriptively whether PI0.5 changes its manipulation behavior across closed-loop replanning chunks on the 35 replay-stable discordant conditions.",
+
+  "analysis_type": "post_hoc_mechanistic_diagnostic",
+
+  "confirmatory_inference": false,
+  "p_values": false,
+  "confidence_intervals": false,
+
+  "model": "pi05",
+
+  "checkpoint": "outputs/train/pi05_teacher_dense_x_v2/checkpoints/030000/pretrained_model",
+
+  "source_condition_set": {
+    "source": "results/closed_loop_replay_stability_v1/stable_pair_characterization_v1/stable_pairs.csv",
+    "stable_pairs": 35,
+    "x_m005_pairs": 14,
+    "x_p005_pairs": 21,
+    "selection_note": "These conditions were selected post-hoc because the original model-specific discordance was retained in all three Closed-loop Replay Stability v1 replicates."
+  },
+
+  "execution": {
+    "fresh_process_replicates": 3,
+    "trials_per_replicate": 35,
+    "total_rollouts": 105,
+    "frames_per_rollout": 210,
+    "fps": 30,
+    "chunk_size": 50,
+    "n_action_steps": 50,
+    "expected_replan_frames": [
+      0,
+      50,
+      100,
+      150,
+      200
+    ]
+  },
+
+  "critical_change_from_v1": {
+    "exact_frozen_label_replay_required": false,
+    "mismatch_stop_rule": false,
+    "rerun_until_match": false,
+    "exclude_mismatched_trial": false,
+    "interpretation": "Each fresh-process rollout is an observed realization from the nominally identical condition. Outcome changes are retained as data rather than treated as replay failures."
+  },
+
+  "logged_frame_fields": [
+    "trial_index",
+    "replicate_id",
+    "pair_index",
+    "position_id",
+    "variation_id",
+    "noise_seed",
+    "frame_index",
+    "chunk_index",
+    "chunk_step",
+    "is_chunk_start",
+    "tcp_x_m",
+    "tcp_y_m",
+    "tcp_z_m",
+    "object_x_m",
+    "object_y_m",
+    "object_z_m",
+    "tcp_minus_object_x_m",
+    "tcp_minus_object_y_m",
+    "tcp_minus_object_z_m",
+    "command_shoulder_pan",
+    "command_shoulder_lift",
+    "command_elbow_flex",
+    "command_wrist_flex",
+    "command_wrist_roll",
+    "command_gripper",
+    "actual_gripper_joint",
+    "object_gripper_contact_count",
+    "moving_jaw_contact",
+    "fixed_finger_contact",
+    "simultaneous_two_side_contact",
+    "object_lift_m"
+  ],
+
+  "primary_descriptive_questions": [
+    "Does PI0.5 change TCP-x behavior after the initial chunk?",
+    "At which replanning chunk does the x_m005 trajectory begin to differ from x_p005?",
+    "Do x_m005 successes and x_p005 failures diverge before contact, during first contact, during closing, or during lift?",
+    "Are successful x_m005 rollouts characterized by later TCP correction, different contact geometry, or different gripper timing?"
+  ],
+
+  "planned_summary_units": [
+    "position_id x replicate",
+    "pair_index across three replicates",
+    "chunk_index",
+    "observed success/failure within this diagnostic"
+  ],
+
+  "planned_chunk_metrics": [
+    "tcp_minus_object_xyz_at_chunk_start",
+    "mean_tcp_minus_object_xyz_within_executed_chunk",
+    "change_in_tcp_minus_object_xyz_from_previous_chunk",
+    "first_contact_frame",
+    "first_two_side_contact_frame",
+    "contact_fraction",
+    "gripper_command_mean",
+    "actual_gripper_joint_mean",
+    "object_lift_at_chunk_end"
+  ],
+
+  "success_definition": {
+    "metric": "object_vertical_displacement",
+    "minimum_lift_delta_m": 0.07,
+    "hold_duration_s": 0.5
+  },
+
+  "interpretation_limits": [
+    "This is a post-hoc mechanistic characterization of an outcome-selected condition set.",
+    "The 105 rollouts are not an independent estimate of global PI0.5 performance.",
+    "Fresh-process replay non-determinism is part of the observed data and is not removed.",
+    "No causal mechanism is claimed solely from trace associations.",
+    "No trial may be rerun solely to obtain the historical success/failure label."
+  ]
+}
