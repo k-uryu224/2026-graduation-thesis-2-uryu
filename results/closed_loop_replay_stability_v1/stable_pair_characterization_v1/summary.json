@@ -1,0 +1,103 @@
+{
+  "analysis_id": "stable_difference_pairs_v1",
+  "analysis_type": "read_only_post_hoc_characterization",
+  "new_rollouts": 0,
+  "confirmatory_inference": false,
+  "p_values": false,
+  "source_result_tag": "closed-loop-replay-stability-v1-results",
+  "stable_pair_definition": "A previously discordant Local XY pair whose original model-specific discordance was retained in all three fresh-process Replay Stability v1 replicates.",
+  "stable_pair_count": 35,
+  "stable_pair_counts_by_position": {
+    "x_m005": 14,
+    "x_p005": 21
+  },
+  "stable_rollout_count": 210,
+  "stable_model_metrics": {
+    "x_m005": {
+      "smolvla": {
+        "position_id": "x_m005",
+        "model": "smolvla",
+        "n_rollouts": 42,
+        "success_count": 0,
+        "success_rate": 0.0,
+        "success_frame_mean_success_only": "",
+        "success_frame_median_success_only": "",
+        "final_lift_mm_mean": 0.13033981787917162,
+        "final_lift_mm_median": -0.10775542021605744,
+        "max_lift_mm_mean": 3.5389498366705014,
+        "max_lift_mm_median": 2.6032397218620984,
+        "hold_frames_mean": 0,
+        "hold_frames_median": 0.0,
+        "total_clipped_values_mean": 87.4047619047619,
+        "total_clipped_values_median": 87.0,
+        "max_clip_delta_mean": 0.043125029121126444,
+        "max_clip_delta_max": 0.06524640321731567
+      },
+      "pi05": {
+        "position_id": "x_m005",
+        "model": "pi05",
+        "n_rollouts": 42,
+        "success_count": 42,
+        "success_rate": 1.0,
+        "success_frame_mean_success_only": 177.21428571428572,
+        "success_frame_median_success_only": 178.5,
+        "final_lift_mm_mean": 98.65682762814635,
+        "final_lift_mm_median": 99.0449544690832,
+        "max_lift_mm_mean": 104.07793949731423,
+        "max_lift_mm_median": 104.08763505320158,
+        "hold_frames_mean": 46.785714285714285,
+        "hold_frames_median": 45.5,
+        "total_clipped_values_mean": 137.54761904761904,
+        "total_clipped_values_median": 140.0,
+        "max_clip_delta_mean": 0.027389130732488064,
+        "max_clip_delta_max": 0.04632711410522461
+      }
+    },
+    "x_p005": {
+      "smolvla": {
+        "position_id": "x_p005",
+        "model": "smolvla",
+        "n_rollouts": 63,
+        "success_count": 63,
+        "success_rate": 1.0,
+        "success_frame_mean_success_only": 170.95238095238096,
+        "success_frame_median_success_only": 170,
+        "final_lift_mm_mean": 97.97952389754855,
+        "final_lift_mm_median": 98.06300573921366,
+        "max_lift_mm_mean": 99.5465645204122,
+        "max_lift_mm_median": 99.52449072886357,
+        "hold_frames_mean": 53.04761904761905,
+        "hold_frames_median": 54,
+        "total_clipped_values_mean": 65.61904761904762,
+        "total_clipped_values_median": 60,
+        "max_clip_delta_mean": 0.010418397093576098,
+        "max_clip_delta_max": 0.01717817783355713
+      },
+      "pi05": {
+        "position_id": "x_p005",
+        "model": "pi05",
+        "n_rollouts": 63,
+        "success_count": 0,
+        "success_rate": 0.0,
+        "success_frame_mean_success_only": "",
+        "success_frame_median_success_only": "",
+        "final_lift_mm_mean": 4.091010965332772,
+        "final_lift_mm_median": -0.10775542021607132,
+        "max_lift_mm_mean": 13.745980647548333,
+        "max_lift_mm_median": 11.005103093283633,
+        "hold_frames_mean": 0.031746031746031744,
+        "hold_frames_median": 0,
+        "total_clipped_values_mean": 131.25396825396825,
+        "total_clipped_values_median": 126,
+        "max_clip_delta_mean": 0.029460128544578478,
+        "max_clip_delta_max": 0.07672321796417236
+      }
+    }
+  },
+  "interpretation_limits": [
+    "This 35-pair set is selected using observed outcomes and does not represent all Local XY conditions.",
+    "Variation, seed, lift, hold, and clipping patterns are descriptive associations, not causal explanations.",
+    "No new rollout, p-value, confidence interval, or confirmatory test is added."
+  ],
+  "next_step": "Join these stable pair identifiers to the already-frozen x-axis Action Response v1 outputs."
+}
