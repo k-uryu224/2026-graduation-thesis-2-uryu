@@ -1,0 +1,149 @@
+{
+  "protocol_id": "closed_loop_trace_diagnostic_v1",
+  "version": 1,
+  "status": "frozen_before_trace_rerun",
+  "analysis_type": "post_hoc_mechanistic_diagnostic",
+  "confirmatory_inference": false,
+
+  "purpose": {
+    "primary": "Characterize where the already-observed differential success between SmolVLA and pi0.5 emerges during the 210-frame closed-loop rollout.",
+    "not_a_goal": [
+      "Do not re-estimate generalization success rates.",
+      "Do not perform new hypothesis tests.",
+      "Do not claim causality from the diagnostic traces.",
+      "Do not pool these reruns with the frozen Local XY formal success analysis."
+    ]
+  },
+
+  "frozen_sources": {
+    "local_xy_results_tag": "local-xy-variation-sensitivity-v1-results",
+    "action_response_results_tag": "x-axis-action-response-v1-results",
+    "pair_manifest": "configs/evaluation/closed_loop_trace_diagnostic_v1_pairs.csv"
+  },
+
+  "trial_selection": {
+    "selection_basis": "Frozen Local XY paired success labels.",
+    "groups": [
+      {
+        "position_id": "x_m005",
+        "object_x_m": 0.235,
+        "object_y_m": 0.0,
+        "group": "pi05_only",
+        "pair_count": 20
+      },
+      {
+        "position_id": "x_p005",
+        "object_x_m": 0.245,
+        "object_y_m": 0.0,
+        "group": "smolvla_only",
+        "pair_count": 30
+      }
+    ],
+    "total_pair_count": 50,
+    "models_per_pair": 2,
+    "total_rollout_count": 100,
+    "new_variations": false,
+    "new_noise_seeds": false
+  },
+
+  "models": {
+    "smolvla": "outputs/train/smolvla_baseline_dense_x_v2/checkpoints/030000/pretrained_model",
+    "pi05": "outputs/train/pi05_teacher_dense_x_v2/checkpoints/030000/pretrained_model"
+  },
+
+  "execution": {
+    "fps": 30,
+    "frames": 210,
+    "chunk_size": 50,
+    "n_action_steps": 50,
+    "initial_robot_state_rule": "Same frozen Local XY rule: build nominal x=0.240,y=0 robot state first, then perturb object only.",
+    "pairing": "Same position_id, variation_id, and noise_seed across models.",
+    "policy_reset_each_trial": true,
+    "preprocessor_reset_each_trial": true,
+    "postprocessor_reset_each_trial": true,
+    "same_noise_seed_semantics_note": "Same integer seed is paired across models but does not imply identical latent stochastic semantics across architectures."
+  },
+
+  "required_trace": {
+    "sampling": "One frame record for each frame_index 0 through 209.",
+    "identifiers": [
+      "model",
+      "position_id",
+      "variation_id",
+      "noise_seed",
+      "frame_index",
+      "simulation_time_s",
+      "chunk_index",
+      "chunk_step"
+    ],
+    "commands": [
+      "postprocessed_action_6d",
+      "applied_clipped_action_6d",
+      "clip_mask_6d"
+    ],
+    "robot_state": [
+      "qpos_before_6d",
+      "qpos_after_6d",
+      "qvel_after_6d"
+    ],
+    "cartesian_state": [
+      "tcp_xyz_before_m",
+      "tcp_xyz_after_m",
+      "object_xyz_before_m",
+      "object_xyz_after_m",
+      "tcp_minus_object_xyz_after_m"
+    ],
+    "task_state": [
+      "object_lift_m",
+      "consecutive_hold_frames",
+      "success_at_frame"
+    ],
+    "contact_state": [
+      "target_robot_contact_count_after"
+    ]
+  },
+
+  "replay_validation": {
+    "required": true,
+    "rule": "Each rerun must reproduce the frozen success/failure label for that exact model-position-variation-seed trial.",
+    "on_any_mismatch": "Stop downstream mechanistic analysis and report the mismatch. Do not silently replace, rerun-until-match, or exclude the trial."
+  },
+
+  "descriptive_analysis_plan": {
+    "units": "paired variation_id x noise_seed trials",
+    "no_new_p_values": true,
+    "comparisons": [
+      "Chunk-wise commanded action differences.",
+      "Chunk-wise actual qpos differences.",
+      "Chunk-wise actual TCP x/y/z differences.",
+      "TCP position relative to object.",
+      "Object lift onset.",
+      "First target-robot contact.",
+      "Gripper command and gripper qpos evolution.",
+      "wrist_flex clipping timing, especially for x_p005 SmolVLA-only pairs.",
+      "Trajectory divergence before grasp, during gripper close, and during lift."
+    ],
+    "chunk_boundaries_frames": [
+      0,
+      50,
+      100,
+      150,
+      200
+    ],
+    "task_phase_boundaries_frames": {
+      "initial_hold": [0, 15],
+      "home_to_pre_grasp": [15, 75],
+      "pre_grasp_to_grasp": [75, 120],
+      "gripper_close": [120, 135],
+      "grasp_to_lift": [135, 180],
+      "final_hold": [180, 210]
+    }
+  },
+
+  "interpretation_limits": [
+    "This is a targeted post-hoc diagnostic conditioned on previously observed success labels.",
+    "The selected groups are not an independent evaluation sample.",
+    "Trace associations do not establish causal mechanisms.",
+    "The frozen Local XY formal success-rate results remain the primary performance evidence."
+  ]
+}
