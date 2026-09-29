@@ -1,0 +1,9 @@
+position_id,relation,count,n,rate
+x_m005,retained_original_discordance,51,60,0.85
+x_m005,both_success,9,60,0.15
+x_m005,both_fail,0,60,0.0
+x_m005,reversed_discordance,0,60,0.0
+x_p005,retained_original_discordance,72,90,0.8
+x_p005,both_success,14,90,0.15555555555555556
+x_p005,both_fail,2,90,0.022222222222222223
+x_p005,reversed_discordance,2,90,0.022222222222222223

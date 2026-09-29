@@ -1,0 +1,5 @@
+position_id,model,n,success_count,success_rate,frozen_label_retained_count,frozen_label_retained_rate
+x_m005,smolvla,60,9,0.15,51,0.85
+x_m005,pi05,60,60,1.0,60,1.0
+x_p005,smolvla,90,86,0.9555555555555556,86,0.9555555555555556
+x_p005,pi05,90,16,0.17777777777777778,74,0.8222222222222222

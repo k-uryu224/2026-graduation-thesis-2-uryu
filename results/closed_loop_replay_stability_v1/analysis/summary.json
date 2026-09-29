@@ -1,0 +1,88 @@
+{
+  "protocol_id": "closed_loop_replay_stability_v1",
+  "analysis_type": "post_hoc_replay_stability_characterization",
+  "confirmatory_inference": false,
+  "formal_rollout_count": 300,
+  "selected_pair_count": 50,
+  "selection_note": "The 50 pair conditions were selected because they were discordant in the original frozen Local XY evaluation. These replay success rates are therefore not estimates of overall x-5 or x+5 performance.",
+  "model_position": {
+    "x_m005": {
+      "smolvla": {
+        "position_id": "x_m005",
+        "model": "smolvla",
+        "n": 60,
+        "success_count": 9,
+        "success_rate": 0.15,
+        "frozen_label_retained_count": 51,
+        "frozen_label_retained_rate": 0.85
+      },
+      "pi05": {
+        "position_id": "x_m005",
+        "model": "pi05",
+        "n": 60,
+        "success_count": 60,
+        "success_rate": 1.0,
+        "frozen_label_retained_count": 60,
+        "frozen_label_retained_rate": 1.0
+      }
+    },
+    "x_p005": {
+      "smolvla": {
+        "position_id": "x_p005",
+        "model": "smolvla",
+        "n": 90,
+        "success_count": 86,
+        "success_rate": 0.9555555555555556,
+        "frozen_label_retained_count": 86,
+        "frozen_label_retained_rate": 0.9555555555555556
+      },
+      "pi05": {
+        "position_id": "x_p005",
+        "model": "pi05",
+        "n": 90,
+        "success_count": 16,
+        "success_rate": 0.17777777777777778,
+        "frozen_label_retained_count": 74,
+        "frozen_label_retained_rate": 0.8222222222222222
+      }
+    }
+  },
+  "relation": {
+    "x_m005": {
+      "retained_original_discordance": 51,
+      "both_success": 9,
+      "both_fail": 0,
+      "reversed_discordance": 0
+    },
+    "x_p005": {
+      "retained_original_discordance": 72,
+      "both_success": 14,
+      "both_fail": 2,
+      "reversed_discordance": 2
+    }
+  },
+  "all_three_replicate_pair_stability": {
+    "x_m005": {
+      "stable_pair_count": 14,
+      "pair_n": 20,
+      "rate": 0.7
+    },
+    "x_p005": {
+      "stable_pair_count": 21,
+      "pair_n": 30,
+      "rate": 0.7
+    }
+  },
+  "main_descriptive_interpretation": [
+    "Among the 20 originally PI05-only x-5 mm pair conditions, PI05 succeeded in all 60 fresh-process reruns while SmolVLA succeeded in 9 of 60.",
+    "Among the 30 originally SmolVLA-only x+5 mm pair conditions, SmolVLA succeeded in 86 of 90 reruns while PI05 succeeded in 16 of 90.",
+    "The original model-specific discordance was retained in all three fresh-process replicates for 14 of 20 x-5 pairs and 21 of 30 x+5 pairs.",
+    "These results support stability of the previously discovered direction-dependent model difference within the selected discordant conditions."
+  ],
+  "interpretation_limits": [
+    "Do not use these selected-condition success rates as global performance estimates.",
+    "Do not infer that PI05 is globally stronger than SmolVLA or vice versa.",
+    "No causal mechanism is established by this replay-stability analysis.",
+    "No p-values or confirmatory statistical tests are used."
+  ]
+}
