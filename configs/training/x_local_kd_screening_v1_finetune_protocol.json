@@ -1,0 +1,83 @@
+{
+  "experiment_id": "x_local_kd_screening_v1_finetune",
+
+  "source_evaluation_protocol": "configs/evaluation/x_local_kd_screening_v1_protocol.json",
+  "source_training_data": "results/x_local_kd_screening_v1/training_data/training_samples.npz",
+
+  "base_checkpoint": "outputs/train/smolvla_baseline_dense_x_v2/checkpoints/030000/pretrained_model",
+
+  "current_formal_mode": {
+    "name": "matched_control",
+    "target_key": "target_matched_control",
+    "teacher_used": false
+  },
+
+  "fairness_rule_for_future_kd": {
+    "use_same_trainer_implementation": true,
+    "use_same_base_checkpoint": true,
+    "use_same_observations": true,
+    "use_same_optimizer_updates": true,
+    "use_same_training_seed": true,
+    "use_same_per_step_noise_and_time_schedule": true,
+    "only_training_target_may_change": true
+  },
+
+  "data": {
+    "sample_count": 25,
+    "effective_batch_size": 25,
+    "micro_batch_size": 5,
+    "gradient_accumulation_steps": 5,
+    "full_dataset_per_optimizer_step": true,
+    "shuffle": false
+  },
+
+  "optimization": {
+    "candidate_checkpoint_steps": [
+      25,
+      50,
+      100
+    ],
+    "maximum_steps": 100,
+    "optimizer": "adamw",
+    "learning_rate": 0.0000025,
+    "betas": [
+      0.9,
+      0.95
+    ],
+    "eps": 1e-08,
+    "weight_decay": 1e-10,
+    "grad_clip_norm": 10.0,
+    "scheduler": "constant",
+    "training_seed": 20261110
+  },
+
+  "expected_policy_scope": {
+    "freeze_vision_encoder": true,
+    "train_expert_only": true,
+    "train_state_proj": true
+  },
+
+  "checkpoint_selection": {
+    "training_loss_used_for_selection": false,
+    "candidate_steps": [
+      25,
+      50,
+      100
+    ],
+    "selection_source": "retention screen defined in x_local_kd_screening_v1_protocol",
+    "local_screening_positions_m_must_not_be_used": [
+      0.235,
+      0.245
+    ]
+  },
+
+  "constraints": [
+    "Every optimizer update uses all 25 training samples exactly once.",
+    "Micro-batching is only for memory control and does not alter the effective batch size.",
+    "No x=0.235 or x=0.245 rollout may be used during training or checkpoint creation.",
+    "No pi0.5 output is used in the matched-control training run.",
+    "All three candidate checkpoints belong to one continuous 100-step optimization trajectory.",
+    "Do not restart independently from the base checkpoint for the 25, 50, and 100 step candidates.",
+    "Do not select a checkpoint from training loss."
+  ]
+}
