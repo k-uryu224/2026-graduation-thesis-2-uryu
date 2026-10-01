@@ -1,0 +1,67 @@
+{
+  "action_clipping": "none",
+  "action_space": "postprocessed physical action space before SmolVLA preprocessing",
+  "aggregation": "arithmetic mean across four teacher seeds",
+  "aggregation_accumulator_dtype": "float64",
+  "artifact": "naive_pointwise_kd_targets",
+  "chunk_size": 50,
+  "deterministic_check_max_abs_diff": 0.0,
+  "experiment_id": "x_local_kd_screening_v2",
+  "forbidden_x_0235_used": false,
+  "forbidden_x_0245_used": false,
+  "implementation_git_commit": "b74efbfd1bdaa1b8599d99ac7710afd19e2726af",
+  "local_screening_used": false,
+  "max_action_dim": 32,
+  "noise_metadata": {
+    "20261101": {
+      "mean": -0.005058505572378635,
+      "sha256": "04876de8e6beaccfa68e30397471b4299b8f5e44f20fdc40000340162550c303",
+      "std": 0.9803207516670227
+    },
+    "20261102": {
+      "mean": -0.024123279377818108,
+      "sha256": "e61ad42b60ab5ea342109c42e6a23c89fa16bf69bc5372834e98897f0dbc0dbf",
+      "std": 1.01084566116333
+    },
+    "20261103": {
+      "mean": -0.026166882365942,
+      "sha256": "893a0bd9272b14dd938514cad8247945dcdc210af8e3981d63f23681e5612bb7",
+      "std": 1.03036367893219
+    },
+    "20261104": {
+      "mean": -0.0220961794257164,
+      "sha256": "910c897fe1387e356348e314acbe55bb7ef5f0b3424aeb2aa33c575a995e24e2",
+      "std": 1.0078160762786865
+    }
+  },
+  "output_dtype": "float32",
+  "postprocessed_action_dim": 6,
+  "reference_inference_script": "scripts/check_pi05_action_chunk.py",
+  "reference_inference_script_sha256": "a4fa262bc0c88510486f1721da348d6b964f15aece3d7a0e3530bf415204c034",
+  "robot_type": "so101_mujoco",
+  "same_noise_tensor_for_all_observations_within_seed": true,
+  "sample_count": 25,
+  "source_training_data": "results/x_local_kd_screening_v1/training_data/training_samples.npz",
+  "target_selection_based_on_teacher_output": false,
+  "target_shape": [
+    25,
+    50,
+    6
+  ],
+  "task": "Pick up the object.",
+  "teacher_action_count": 100,
+  "teacher_actions_shape": [
+    25,
+    4,
+    50,
+    6
+  ],
+  "teacher_checkpoint": "outputs/train/pi05_teacher_dense_x_v2/checkpoints/030000/pretrained_model",
+  "teacher_model": "pi05",
+  "teacher_noise_seeds": [
+    20261101,
+    20261102,
+    20261103,
+    20261104
+  ]
+}
