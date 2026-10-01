@@ -1,0 +1,33 @@
+{
+  "base_success_by_position": {
+    "0.220": 10,
+    "0.230": 6,
+    "0.240": 7,
+    "0.250": 10,
+    "0.260": 9
+  },
+  "base_total_success": 42,
+  "experiment_id": "x_local_kd_retention_safe_v2",
+  "initial_state_pairing_checked": true,
+  "max_initial_state_diff": 0.0,
+  "new_noise_seeds": [
+    20261211,
+    20261212
+  ],
+  "passed_candidate_steps": [
+    5,
+    10,
+    15
+  ],
+  "pi05_used": false,
+  "selected_step": 15,
+  "selection_rule": {
+    "choose": "largest passing step",
+    "per_position": "candidate >= base - 1 at every x over 10 paired trials",
+    "total": "candidate >= base - 2 over 50 paired trials"
+  },
+  "status": "retention_budget_fixed",
+  "teacher_used": false,
+  "x_0235_used": false,
+  "x_0245_used": false
+}

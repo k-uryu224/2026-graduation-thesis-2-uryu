@@ -1,0 +1,331 @@
+=== RETENTION-SAFE V2 FORMAL SCREEN ===
+
+========================================
+policy=frozen_base
+checkpoint=outputs/train/smolvla_baseline_dense_x_v2/checkpoints/030000/pretrained_model
+========================================
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[transformers] Model config: pad_token_id must be `None` or an integer within the vocabulary (between 0 and 31999), got 128002. This may result in unexpected behavior.
+=== batch condition ===
+positions: [0.22, 0.23, 0.24, 0.25, 0.26]
+variations: 5
+seeds: [20261211, 20261212]
+requested trials: 50
+already completed: 0
+
+=== load policy once ===
+Loading  HuggingFaceTB/SmolVLM2-500M-Video-Instruct weights ...
+Loading weights:   0%|          | 0/489 [00:00<?, ?it/s]Loading weights: 100%|██████████| 489/489 [00:00<00:00, 6732.98it/s]
+Reducing the number of VLM layers to 16 ...
+Loading weights from local directory
+[0001] seed=20261211 v05 x=0.220 success=1 max_lift=103.1mm clips=53
+[0002] seed=20261211 v05 x=0.230 success=0 max_lift=-0.1mm clips=116
+[0003] seed=20261211 v05 x=0.240 success=0 max_lift=0.8mm clips=108
+[0004] seed=20261211 v05 x=0.250 success=1 max_lift=103.0mm clips=56
+[0005] seed=20261211 v05 x=0.260 success=1 max_lift=100.9mm clips=77
+[0006] seed=20261211 v06 x=0.220 success=1 max_lift=100.6mm clips=18
+[0007] seed=20261211 v06 x=0.230 success=1 max_lift=102.4mm clips=47
+[0008] seed=20261211 v06 x=0.240 success=1 max_lift=98.8mm clips=39
+[0009] seed=20261211 v06 x=0.250 success=1 max_lift=102.6mm clips=55
+[0010] seed=20261211 v06 x=0.260 success=1 max_lift=98.3mm clips=50
+[0011] seed=20261211 v07 x=0.220 success=1 max_lift=100.0mm clips=51
+[0012] seed=20261211 v07 x=0.230 success=0 max_lift=2.0mm clips=78
+[0013] seed=20261211 v07 x=0.240 success=1 max_lift=96.4mm clips=49
+[0014] seed=20261211 v07 x=0.250 success=1 max_lift=102.5mm clips=66
+[0015] seed=20261211 v07 x=0.260 success=1 max_lift=98.4mm clips=62
+[0016] seed=20261211 v08 x=0.220 success=1 max_lift=102.3mm clips=67
+[0017] seed=20261211 v08 x=0.230 success=1 max_lift=102.9mm clips=49
+[0018] seed=20261211 v08 x=0.240 success=0 max_lift=11.0mm clips=78
+[0019] seed=20261211 v08 x=0.250 success=1 max_lift=103.4mm clips=52
+[0020] seed=20261211 v08 x=0.260 success=1 max_lift=98.5mm clips=89
+[0021] seed=20261211 v09 x=0.220 success=1 max_lift=99.8mm clips=35
+[0022] seed=20261211 v09 x=0.230 success=1 max_lift=103.0mm clips=42
+[0023] seed=20261211 v09 x=0.240 success=1 max_lift=103.3mm clips=50
+[0024] seed=20261211 v09 x=0.250 success=1 max_lift=100.4mm clips=62
+[0025] seed=20261211 v09 x=0.260 success=1 max_lift=96.1mm clips=59
+[0026] seed=20261212 v05 x=0.220 success=1 max_lift=105.0mm clips=65
+[0027] seed=20261212 v05 x=0.230 success=0 max_lift=3.0mm clips=114
+[0028] seed=20261212 v05 x=0.240 success=0 max_lift=9.4mm clips=118
+[0029] seed=20261212 v05 x=0.250 success=1 max_lift=103.5mm clips=74
+[0030] seed=20261212 v05 x=0.260 success=1 max_lift=99.1mm clips=77
+[0031] seed=20261212 v06 x=0.220 success=1 max_lift=99.9mm clips=39
+[0032] seed=20261212 v06 x=0.230 success=1 max_lift=101.3mm clips=51
+[0033] seed=20261212 v06 x=0.240 success=1 max_lift=103.7mm clips=75
+[0034] seed=20261212 v06 x=0.250 success=1 max_lift=101.1mm clips=78
+[0035] seed=20261212 v06 x=0.260 success=1 max_lift=97.6mm clips=71
+[0036] seed=20261212 v07 x=0.220 success=1 max_lift=101.1mm clips=91
+[0037] seed=20261212 v07 x=0.230 success=0 max_lift=6.5mm clips=94
+[0038] seed=20261212 v07 x=0.240 success=1 max_lift=103.5mm clips=80
+[0039] seed=20261212 v07 x=0.250 success=1 max_lift=101.0mm clips=103
+[0040] seed=20261212 v07 x=0.260 success=1 max_lift=95.3mm clips=92
+[0041] seed=20261212 v08 x=0.220 success=1 max_lift=101.9mm clips=64
+[0042] seed=20261212 v08 x=0.230 success=1 max_lift=104.6mm clips=66
+[0043] seed=20261212 v08 x=0.240 success=1 max_lift=95.3mm clips=86
+[0044] seed=20261212 v08 x=0.250 success=1 max_lift=101.1mm clips=117
+[0045] seed=20261212 v08 x=0.260 success=1 max_lift=95.5mm clips=89
+[0046] seed=20261212 v09 x=0.220 success=1 max_lift=100.6mm clips=55
+[0047] seed=20261212 v09 x=0.230 success=1 max_lift=102.9mm clips=51
+[0048] seed=20261212 v09 x=0.240 success=1 max_lift=102.2mm clips=49
+[0049] seed=20261212 v09 x=0.250 success=1 max_lift=98.4mm clips=80
+[0050] seed=20261212 v09 x=0.260 success=0 max_lift=6.8mm clips=130
+
+=== position summary ===
+x=0.220 y=0.000 train_anchor         baseline_y  10/ 10 rate=1.000 max_lift_mean=101.4mm
+x=0.230 y=0.000 train_anchor         baseline_y   6/ 10 rate=0.600 max_lift_mean=62.8mm
+x=0.240 y=0.000 train_anchor         baseline_y   7/ 10 rate=0.700 max_lift_mean=72.4mm
+x=0.250 y=0.000 train_anchor         baseline_y  10/ 10 rate=1.000 max_lift_mean=101.7mm
+x=0.260 y=0.000 train_anchor         baseline_y   9/ 10 rate=0.900 max_lift_mean=88.7mm
+
+completed trials: 50
+trial summary: /home/k-uryu/2026-graduation-thesis-2-uryu/results/x_local_kd_retention_safe_v2/retention/formal/frozen_base/trial_summary.csv
+position summary: /home/k-uryu/2026-graduation-thesis-2-uryu/results/x_local_kd_retention_safe_v2/retention/formal/frozen_base/position_summary.csv
+
+SMOLVLA CLOSED-LOOP BATCH EVALUATION PASSED
+
+========================================
+policy=matched_005
+checkpoint=outputs/train/x_local_kd_retention_safe_v2/matched_control/checkpoints/000005/pretrained_model
+========================================
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[transformers] Model config: pad_token_id must be `None` or an integer within the vocabulary (between 0 and 31999), got 128002. This may result in unexpected behavior.
+=== batch condition ===
+positions: [0.22, 0.23, 0.24, 0.25, 0.26]
+variations: 5
+seeds: [20261211, 20261212]
+requested trials: 50
+already completed: 0
+
+=== load policy once ===
+Loading  HuggingFaceTB/SmolVLM2-500M-Video-Instruct weights ...
+Loading weights:   0%|          | 0/489 [00:00<?, ?it/s]Loading weights: 100%|██████████| 489/489 [00:00<00:00, 7045.50it/s]
+Reducing the number of VLM layers to 16 ...
+Loading weights from local directory
+[0001] seed=20261211 v05 x=0.220 success=1 max_lift=102.4mm clips=60
+[0002] seed=20261211 v05 x=0.230 success=0 max_lift=0.1mm clips=115
+[0003] seed=20261211 v05 x=0.240 success=0 max_lift=3.8mm clips=110
+[0004] seed=20261211 v05 x=0.250 success=1 max_lift=103.2mm clips=61
+[0005] seed=20261211 v05 x=0.260 success=1 max_lift=101.3mm clips=83
+[0006] seed=20261211 v06 x=0.220 success=1 max_lift=100.6mm clips=19
+[0007] seed=20261211 v06 x=0.230 success=1 max_lift=97.9mm clips=27
+[0008] seed=20261211 v06 x=0.240 success=1 max_lift=97.6mm clips=35
+[0009] seed=20261211 v06 x=0.250 success=1 max_lift=103.0mm clips=39
+[0010] seed=20261211 v06 x=0.260 success=1 max_lift=98.5mm clips=47
+[0011] seed=20261211 v07 x=0.220 success=1 max_lift=100.1mm clips=38
+[0012] seed=20261211 v07 x=0.230 success=1 max_lift=99.5mm clips=28
+[0013] seed=20261211 v07 x=0.240 success=0 max_lift=10.6mm clips=88
+[0014] seed=20261211 v07 x=0.250 success=1 max_lift=103.0mm clips=47
+[0015] seed=20261211 v07 x=0.260 success=1 max_lift=99.1mm clips=70
+[0016] seed=20261211 v08 x=0.220 success=1 max_lift=103.4mm clips=73
+[0017] seed=20261211 v08 x=0.230 success=1 max_lift=95.3mm clips=51
+[0018] seed=20261211 v08 x=0.240 success=1 max_lift=96.6mm clips=42
+[0019] seed=20261211 v08 x=0.250 success=1 max_lift=103.1mm clips=52
+[0020] seed=20261211 v08 x=0.260 success=1 max_lift=99.4mm clips=85
+[0021] seed=20261211 v09 x=0.220 success=1 max_lift=101.6mm clips=34
+[0022] seed=20261211 v09 x=0.230 success=1 max_lift=102.4mm clips=41
+[0023] seed=20261211 v09 x=0.240 success=1 max_lift=102.6mm clips=61
+[0024] seed=20261211 v09 x=0.250 success=1 max_lift=101.7mm clips=51
+[0025] seed=20261211 v09 x=0.260 success=1 max_lift=96.7mm clips=57
+[0026] seed=20261212 v05 x=0.220 success=1 max_lift=104.2mm clips=55
+[0027] seed=20261212 v05 x=0.230 success=0 max_lift=1.6mm clips=117
+[0028] seed=20261212 v05 x=0.240 success=0 max_lift=7.7mm clips=111
+[0029] seed=20261212 v05 x=0.250 success=1 max_lift=102.8mm clips=72
+[0030] seed=20261212 v05 x=0.260 success=1 max_lift=100.8mm clips=90
+[0031] seed=20261212 v06 x=0.220 success=1 max_lift=100.5mm clips=37
+[0032] seed=20261212 v06 x=0.230 success=1 max_lift=102.7mm clips=53
+[0033] seed=20261212 v06 x=0.240 success=1 max_lift=104.1mm clips=65
+[0034] seed=20261212 v06 x=0.250 success=1 max_lift=101.8mm clips=82
+[0035] seed=20261212 v06 x=0.260 success=1 max_lift=97.1mm clips=79
+[0036] seed=20261212 v07 x=0.220 success=1 max_lift=101.3mm clips=66
+[0037] seed=20261212 v07 x=0.230 success=0 max_lift=5.6mm clips=93
+[0038] seed=20261212 v07 x=0.240 success=1 max_lift=102.7mm clips=83
+[0039] seed=20261212 v07 x=0.250 success=1 max_lift=101.9mm clips=99
+[0040] seed=20261212 v07 x=0.260 success=1 max_lift=96.1mm clips=90
+[0041] seed=20261212 v08 x=0.220 success=1 max_lift=103.2mm clips=82
+[0042] seed=20261212 v08 x=0.230 success=1 max_lift=103.0mm clips=62
+[0043] seed=20261212 v08 x=0.240 success=0 max_lift=13.1mm clips=126
+[0044] seed=20261212 v08 x=0.250 success=1 max_lift=102.4mm clips=97
+[0045] seed=20261212 v08 x=0.260 success=1 max_lift=96.4mm clips=103
+[0046] seed=20261212 v09 x=0.220 success=1 max_lift=101.0mm clips=60
+[0047] seed=20261212 v09 x=0.230 success=1 max_lift=102.8mm clips=48
+[0048] seed=20261212 v09 x=0.240 success=1 max_lift=102.3mm clips=50
+[0049] seed=20261212 v09 x=0.250 success=1 max_lift=98.8mm clips=74
+[0050] seed=20261212 v09 x=0.260 success=0 max_lift=11.8mm clips=140
+
+=== position summary ===
+x=0.220 y=0.000 train_anchor         baseline_y  10/ 10 rate=1.000 max_lift_mean=101.8mm
+x=0.230 y=0.000 train_anchor         baseline_y   7/ 10 rate=0.700 max_lift_mean=71.1mm
+x=0.240 y=0.000 train_anchor         baseline_y   6/ 10 rate=0.600 max_lift_mean=64.1mm
+x=0.250 y=0.000 train_anchor         baseline_y  10/ 10 rate=1.000 max_lift_mean=102.2mm
+x=0.260 y=0.000 train_anchor         baseline_y   9/ 10 rate=0.900 max_lift_mean=89.7mm
+
+completed trials: 50
+trial summary: /home/k-uryu/2026-graduation-thesis-2-uryu/results/x_local_kd_retention_safe_v2/retention/formal/matched_005/trial_summary.csv
+position summary: /home/k-uryu/2026-graduation-thesis-2-uryu/results/x_local_kd_retention_safe_v2/retention/formal/matched_005/position_summary.csv
+
+SMOLVLA CLOSED-LOOP BATCH EVALUATION PASSED
+
+========================================
+policy=matched_010
+checkpoint=outputs/train/x_local_kd_retention_safe_v2/matched_control/checkpoints/000010/pretrained_model
+========================================
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[transformers] Model config: pad_token_id must be `None` or an integer within the vocabulary (between 0 and 31999), got 128002. This may result in unexpected behavior.
+=== batch condition ===
+positions: [0.22, 0.23, 0.24, 0.25, 0.26]
+variations: 5
+seeds: [20261211, 20261212]
+requested trials: 50
+already completed: 0
+
+=== load policy once ===
+Loading  HuggingFaceTB/SmolVLM2-500M-Video-Instruct weights ...
+Loading weights:   0%|          | 0/489 [00:00<?, ?it/s]Loading weights: 100%|██████████| 489/489 [00:00<00:00, 6900.41it/s]
+Reducing the number of VLM layers to 16 ...
+Loading weights from local directory
+[0001] seed=20261211 v05 x=0.220 success=1 max_lift=103.0mm clips=62
+[0002] seed=20261211 v05 x=0.230 success=0 max_lift=0.4mm clips=117
+[0003] seed=20261211 v05 x=0.240 success=0 max_lift=2.4mm clips=114
+[0004] seed=20261211 v05 x=0.250 success=1 max_lift=103.5mm clips=65
+[0005] seed=20261211 v05 x=0.260 success=1 max_lift=100.9mm clips=66
+[0006] seed=20261211 v06 x=0.220 success=1 max_lift=100.6mm clips=25
+[0007] seed=20261211 v06 x=0.230 success=1 max_lift=103.3mm clips=40
+[0008] seed=20261211 v06 x=0.240 success=1 max_lift=100.6mm clips=47
+[0009] seed=20261211 v06 x=0.250 success=1 max_lift=103.2mm clips=31
+[0010] seed=20261211 v06 x=0.260 success=1 max_lift=99.3mm clips=51
+[0011] seed=20261211 v07 x=0.220 success=1 max_lift=101.5mm clips=51
+[0012] seed=20261211 v07 x=0.230 success=0 max_lift=2.6mm clips=84
+[0013] seed=20261211 v07 x=0.240 success=1 max_lift=98.1mm clips=36
+[0014] seed=20261211 v07 x=0.250 success=1 max_lift=103.1mm clips=44
+[0015] seed=20261211 v07 x=0.260 success=1 max_lift=99.5mm clips=57
+[0016] seed=20261211 v08 x=0.220 success=1 max_lift=103.9mm clips=81
+[0017] seed=20261211 v08 x=0.230 success=1 max_lift=100.7mm clips=50
+[0018] seed=20261211 v08 x=0.240 success=1 max_lift=100.8mm clips=38
+[0019] seed=20261211 v08 x=0.250 success=1 max_lift=103.4mm clips=48
+[0020] seed=20261211 v08 x=0.260 success=1 max_lift=98.5mm clips=80
+[0021] seed=20261211 v09 x=0.220 success=1 max_lift=102.2mm clips=32
+[0022] seed=20261211 v09 x=0.230 success=1 max_lift=101.1mm clips=37
+[0023] seed=20261211 v09 x=0.240 success=1 max_lift=103.1mm clips=50
+[0024] seed=20261211 v09 x=0.250 success=1 max_lift=101.1mm clips=77
+[0025] seed=20261211 v09 x=0.260 success=1 max_lift=98.4mm clips=87
+[0026] seed=20261212 v05 x=0.220 success=1 max_lift=104.4mm clips=59
+[0027] seed=20261212 v05 x=0.230 success=0 max_lift=1.3mm clips=116
+[0028] seed=20261212 v05 x=0.240 success=0 max_lift=11.3mm clips=116
+[0029] seed=20261212 v05 x=0.250 success=1 max_lift=103.6mm clips=75
+[0030] seed=20261212 v05 x=0.260 success=1 max_lift=100.7mm clips=78
+[0031] seed=20261212 v06 x=0.220 success=1 max_lift=100.8mm clips=36
+[0032] seed=20261212 v06 x=0.230 success=1 max_lift=103.4mm clips=61
+[0033] seed=20261212 v06 x=0.240 success=1 max_lift=104.0mm clips=67
+[0034] seed=20261212 v06 x=0.250 success=1 max_lift=103.0mm clips=82
+[0035] seed=20261212 v06 x=0.260 success=1 max_lift=97.6mm clips=80
+[0036] seed=20261212 v07 x=0.220 success=1 max_lift=101.3mm clips=79
+[0037] seed=20261212 v07 x=0.230 success=1 max_lift=95.7mm clips=63
+[0038] seed=20261212 v07 x=0.240 success=1 max_lift=103.0mm clips=55
+[0039] seed=20261212 v07 x=0.250 success=1 max_lift=101.3mm clips=76
+[0040] seed=20261212 v07 x=0.260 success=1 max_lift=96.2mm clips=81
+[0041] seed=20261212 v08 x=0.220 success=1 max_lift=103.4mm clips=63
+[0042] seed=20261212 v08 x=0.230 success=1 max_lift=103.2mm clips=60
+[0043] seed=20261212 v08 x=0.240 success=0 max_lift=11.2mm clips=108
+[0044] seed=20261212 v08 x=0.250 success=1 max_lift=103.3mm clips=87
+[0045] seed=20261212 v08 x=0.260 success=1 max_lift=96.6mm clips=109
+[0046] seed=20261212 v09 x=0.220 success=1 max_lift=101.1mm clips=50
+[0047] seed=20261212 v09 x=0.230 success=1 max_lift=102.5mm clips=60
+[0048] seed=20261212 v09 x=0.240 success=1 max_lift=103.6mm clips=75
+[0049] seed=20261212 v09 x=0.250 success=1 max_lift=98.5mm clips=76
+[0050] seed=20261212 v09 x=0.260 success=0 max_lift=11.0mm clips=134
+
+=== position summary ===
+x=0.220 y=0.000 train_anchor         baseline_y  10/ 10 rate=1.000 max_lift_mean=102.2mm
+x=0.230 y=0.000 train_anchor         baseline_y   7/ 10 rate=0.700 max_lift_mean=71.4mm
+x=0.240 y=0.000 train_anchor         baseline_y   7/ 10 rate=0.700 max_lift_mean=73.8mm
+x=0.250 y=0.000 train_anchor         baseline_y  10/ 10 rate=1.000 max_lift_mean=102.4mm
+x=0.260 y=0.000 train_anchor         baseline_y   9/ 10 rate=0.900 max_lift_mean=89.9mm
+
+completed trials: 50
+trial summary: /home/k-uryu/2026-graduation-thesis-2-uryu/results/x_local_kd_retention_safe_v2/retention/formal/matched_010/trial_summary.csv
+position summary: /home/k-uryu/2026-graduation-thesis-2-uryu/results/x_local_kd_retention_safe_v2/retention/formal/matched_010/position_summary.csv
+
+SMOLVLA CLOSED-LOOP BATCH EVALUATION PASSED
+
+========================================
+policy=matched_015
+checkpoint=outputs/train/x_local_kd_retention_safe_v2/matched_control/checkpoints/000015/pretrained_model
+========================================
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[transformers] Model config: pad_token_id must be `None` or an integer within the vocabulary (between 0 and 31999), got 128002. This may result in unexpected behavior.
+=== batch condition ===
+positions: [0.22, 0.23, 0.24, 0.25, 0.26]
+variations: 5
+seeds: [20261211, 20261212]
+requested trials: 50
+already completed: 0
+
+=== load policy once ===
+Loading  HuggingFaceTB/SmolVLM2-500M-Video-Instruct weights ...
+Loading weights:   0%|          | 0/489 [00:00<?, ?it/s]Loading weights: 100%|██████████| 489/489 [00:00<00:00, 7001.91it/s]
+Reducing the number of VLM layers to 16 ...
+Loading weights from local directory
+[0001] seed=20261211 v05 x=0.220 success=1 max_lift=102.9mm clips=56
+[0002] seed=20261211 v05 x=0.230 success=0 max_lift=-0.1mm clips=112
+[0003] seed=20261211 v05 x=0.240 success=0 max_lift=2.7mm clips=111
+[0004] seed=20261211 v05 x=0.250 success=1 max_lift=103.5mm clips=64
+[0005] seed=20261211 v05 x=0.260 success=1 max_lift=102.1mm clips=71
+[0006] seed=20261211 v06 x=0.220 success=1 max_lift=100.9mm clips=18
+[0007] seed=20261211 v06 x=0.230 success=1 max_lift=103.1mm clips=47
+[0008] seed=20261211 v06 x=0.240 success=1 max_lift=100.5mm clips=40
+[0009] seed=20261211 v06 x=0.250 success=1 max_lift=102.7mm clips=22
+[0010] seed=20261211 v06 x=0.260 success=1 max_lift=99.5mm clips=46
+[0011] seed=20261211 v07 x=0.220 success=1 max_lift=101.8mm clips=61
+[0012] seed=20261211 v07 x=0.230 success=0 max_lift=0.4mm clips=92
+[0013] seed=20261211 v07 x=0.240 success=1 max_lift=103.9mm clips=35
+[0014] seed=20261211 v07 x=0.250 success=1 max_lift=104.6mm clips=40
+[0015] seed=20261211 v07 x=0.260 success=1 max_lift=99.3mm clips=65
+[0016] seed=20261211 v08 x=0.220 success=1 max_lift=104.0mm clips=63
+[0017] seed=20261211 v08 x=0.230 success=1 max_lift=95.6mm clips=64
+[0018] seed=20261211 v08 x=0.240 success=1 max_lift=97.9mm clips=48
+[0019] seed=20261211 v08 x=0.250 success=1 max_lift=103.2mm clips=61
+[0020] seed=20261211 v08 x=0.260 success=1 max_lift=98.4mm clips=87
+[0021] seed=20261211 v09 x=0.220 success=1 max_lift=102.3mm clips=49
+[0022] seed=20261211 v09 x=0.230 success=1 max_lift=103.0mm clips=47
+[0023] seed=20261211 v09 x=0.240 success=1 max_lift=102.9mm clips=53
+[0024] seed=20261211 v09 x=0.250 success=1 max_lift=100.6mm clips=77
+[0025] seed=20261211 v09 x=0.260 success=1 max_lift=97.3mm clips=67
+[0026] seed=20261212 v05 x=0.220 success=1 max_lift=104.7mm clips=67
+[0027] seed=20261212 v05 x=0.230 success=0 max_lift=0.5mm clips=119
+[0028] seed=20261212 v05 x=0.240 success=0 max_lift=8.5mm clips=116
+[0029] seed=20261212 v05 x=0.250 success=1 max_lift=104.1mm clips=72
+[0030] seed=20261212 v05 x=0.260 success=1 max_lift=100.7mm clips=89
+[0031] seed=20261212 v06 x=0.220 success=1 max_lift=101.1mm clips=32
+[0032] seed=20261212 v06 x=0.230 success=1 max_lift=103.8mm clips=68
+[0033] seed=20261212 v06 x=0.240 success=1 max_lift=103.8mm clips=68
+[0034] seed=20261212 v06 x=0.250 success=1 max_lift=103.4mm clips=54
+[0035] seed=20261212 v06 x=0.260 success=1 max_lift=98.1mm clips=77
+[0036] seed=20261212 v07 x=0.220 success=1 max_lift=101.3mm clips=70
+[0037] seed=20261212 v07 x=0.230 success=0 max_lift=9.6mm clips=100
+[0038] seed=20261212 v07 x=0.240 success=1 max_lift=102.9mm clips=63
+[0039] seed=20261212 v07 x=0.250 success=1 max_lift=102.0mm clips=64
+[0040] seed=20261212 v07 x=0.260 success=1 max_lift=95.9mm clips=86
+[0041] seed=20261212 v08 x=0.220 success=1 max_lift=102.7mm clips=87
+[0042] seed=20261212 v08 x=0.230 success=0 max_lift=12.4mm clips=118
+[0043] seed=20261212 v08 x=0.240 success=0 max_lift=2.9mm clips=119
+[0044] seed=20261212 v08 x=0.250 success=1 max_lift=103.1mm clips=90
+[0045] seed=20261212 v08 x=0.260 success=1 max_lift=96.9mm clips=112
+[0046] seed=20261212 v09 x=0.220 success=1 max_lift=102.0mm clips=61
+[0047] seed=20261212 v09 x=0.230 success=1 max_lift=102.3mm clips=51
+[0048] seed=20261212 v09 x=0.240 success=1 max_lift=102.7mm clips=75
+[0049] seed=20261212 v09 x=0.250 success=1 max_lift=99.9mm clips=65
+[0050] seed=20261212 v09 x=0.260 success=0 max_lift=12.3mm clips=135
+
+=== position summary ===
+x=0.220 y=0.000 train_anchor         baseline_y  10/ 10 rate=1.000 max_lift_mean=102.4mm
+x=0.230 y=0.000 train_anchor         baseline_y   5/ 10 rate=0.500 max_lift_mean=53.1mm
+x=0.240 y=0.000 train_anchor         baseline_y   7/ 10 rate=0.700 max_lift_mean=72.9mm
+x=0.250 y=0.000 train_anchor         baseline_y  10/ 10 rate=1.000 max_lift_mean=102.7mm
+x=0.260 y=0.000 train_anchor         baseline_y   9/ 10 rate=0.900 max_lift_mean=90.0mm
+
+completed trials: 50
+trial summary: /home/k-uryu/2026-graduation-thesis-2-uryu/results/x_local_kd_retention_safe_v2/retention/formal/matched_015/trial_summary.csv
+position summary: /home/k-uryu/2026-graduation-thesis-2-uryu/results/x_local_kd_retention_safe_v2/retention/formal/matched_015/position_summary.csv
+
+SMOLVLA CLOSED-LOOP BATCH EVALUATION PASSED
+
+RETENTION-SAFE V2 ROLLOUTS COMPLETE

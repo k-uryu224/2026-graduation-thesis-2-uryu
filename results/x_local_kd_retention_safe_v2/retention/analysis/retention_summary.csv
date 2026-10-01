@@ -1,0 +1,5 @@
+policy,step,total_success,base_total_success,total_delta_vs_base,total_guard_pass,per_position_guard_pass,retention_pass,x_220_success,x_220_base_success,x_220_delta,x_230_success,x_230_base_success,x_230_delta,x_240_success,x_240_base_success,x_240_delta,x_250_success,x_250_base_success,x_250_delta,x_260_success,x_260_base_success,x_260_delta
+frozen_base,,42,42,0,1,1,1,10,10,0,6,6,0,7,7,0,10,10,0,9,9,0
+matched_005,5,42,42,0,1,1,1,10,10,0,7,6,1,6,7,-1,10,10,0,9,9,0
+matched_010,10,43,42,1,1,1,1,10,10,0,7,6,1,7,7,0,10,10,0,9,9,0
+matched_015,15,41,42,-1,1,1,1,10,10,0,5,6,-1,7,7,0,10,10,0,9,9,0
