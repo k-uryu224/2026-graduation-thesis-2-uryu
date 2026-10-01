@@ -1,0 +1,85 @@
+{
+  "experiment_id": "x_local_kd_retention_safe_v2",
+
+  "purpose": "Find a retention-safe continued-finetuning update budget after x_local_kd_screening_v1 showed that 25, 50, and 100 matched-control optimizer steps all failed the frozen retention guards.",
+
+  "source_v1_result": {
+    "experiment": "x_local_kd_screening_v1",
+    "result": "none_pass_stop_before_naive_kd",
+    "tested_steps": [25, 50, 100]
+  },
+
+  "base_checkpoint": "outputs/train/smolvla_baseline_dense_x_v2/checkpoints/030000/pretrained_model",
+
+  "training_data": "results/x_local_kd_screening_v1/training_data/training_samples.npz",
+
+  "mode": {
+    "name": "matched_control",
+    "target_key": "target_matched_control",
+    "teacher_used": false
+  },
+
+  "data": {
+    "sample_count": 25,
+    "effective_batch_size": 25,
+    "micro_batch_size": 5,
+    "gradient_accumulation_steps": 5,
+    "full_dataset_per_optimizer_step": true,
+    "shuffle": false
+  },
+
+  "optimization": {
+    "candidate_checkpoint_steps": [
+      5,
+      10,
+      15
+    ],
+    "maximum_steps": 15,
+    "optimizer": "adamw",
+    "learning_rate": 0.0000025,
+    "betas": [
+      0.9,
+      0.95
+    ],
+    "eps": 1e-08,
+    "weight_decay": 1e-10,
+    "grad_clip_norm": 10.0,
+    "scheduler": "constant",
+    "training_seed": 20261110
+  },
+
+  "expected_policy_scope": {
+    "freeze_vision_encoder": true,
+    "train_expert_only": true,
+    "train_state_proj": true
+  },
+
+  "controlled_change_from_v1": {
+    "changed": [
+      "candidate checkpoint steps",
+      "maximum optimizer steps"
+    ],
+    "unchanged": [
+      "base checkpoint",
+      "training observations",
+      "matched-control targets",
+      "learning rate",
+      "optimizer",
+      "optimizer hyperparameters",
+      "trainable parameter scope",
+      "effective batch size",
+      "micro batch size",
+      "gradient accumulation",
+      "training seed",
+      "per-step seed rule"
+    ]
+  },
+
+  "constraints": [
+    "All 5, 10, and 15 step candidates are checkpoints on one continuous optimization trajectory.",
+    "Do not change the learning rate in v2.",
+    "Do not use pi0.5 outputs.",
+    "Do not use x=0.235 or x=0.245 during training.",
+    "Do not select a checkpoint from training loss."
+  ]
+}
