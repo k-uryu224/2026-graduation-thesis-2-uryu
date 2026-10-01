@@ -1,0 +1,180 @@
+{
+  "experiment_id": "x_local_kd_screening_v2",
+  "stage": "negative_transfer_screening_after_retention_safe_budget_selection",
+
+  "revision_from_v1": {
+    "v1_status": "none_pass_stop_before_naive_kd",
+    "reason_for_new_version": "The frozen v1 protocol stopped before KD because all 25/50/100-step matched-control candidates failed retention. A separate teacher-free retention-safe experiment subsequently selected 15 optimizer steps.",
+    "teacher_information_used_for_budget_selection": false,
+    "local_screening_information_used_for_budget_selection": false,
+    "selected_update_budget_steps": 15,
+    "unchanged_from_v1": [
+      "research question",
+      "teacher checkpoint",
+      "student base checkpoint",
+      "25 auxiliary observations",
+      "teacher target noise seeds",
+      "teacher target aggregation",
+      "optimizer and learning rate",
+      "local screening positions",
+      "local screening variations",
+      "local screening noise seeds",
+      "screening signal"
+    ]
+  },
+
+  "research_question": "When pi0.5 and SmolVLA exhibit different local strengths under x-position perturbations, does naive one-way pi0.5-to-SmolVLA distillation improve a previously pi0.5-favored region while degrading a previously SmolVLA-favored region?",
+
+  "models": {
+    "teacher": {
+      "model": "pi05",
+      "checkpoint": "outputs/train/pi05_teacher_dense_x_v2/checkpoints/030000/pretrained_model"
+    },
+    "student_base": {
+      "model": "smolvla",
+      "checkpoint": "outputs/train/smolvla_baseline_dense_x_v2/checkpoints/030000/pretrained_model"
+    },
+    "matched_control_15": {
+      "checkpoint": "outputs/train/x_local_kd_retention_safe_v2/matched_control/checkpoints/000015/pretrained_model"
+    }
+  },
+
+  "auxiliary_training_data": {
+    "source": "results/x_local_kd_screening_v1/training_data/training_samples.npz",
+    "positions_m": [
+      0.22,
+      0.23,
+      0.24,
+      0.25,
+      0.26
+    ],
+    "variation_ids": [
+      "v00",
+      "v01",
+      "v02",
+      "v03",
+      "v04"
+    ],
+    "sample_count": 25,
+    "observation_time": "initial observation only",
+    "instruction": "Pick up the object.",
+    "action_chunk_shape": [
+      50,
+      6
+    ],
+    "forbidden_positions_m": [
+      0.235,
+      0.245
+    ]
+  },
+
+  "training_targets": {
+    "matched_control": "Original demonstration action chunk for the same observation.",
+    "naive_pointwise_kd": "Mean pi0.5 physical action chunk for the same observation over the four fixed teacher flow-noise seeds."
+  },
+
+  "teacher_target_generation": {
+    "noise_seeds": [
+      20261101,
+      20261102,
+      20261103,
+      20261104
+    ],
+    "noise_pairing": "For each seed, use the same fixed flow-noise tensor for all 25 observations.",
+    "aggregation": "arithmetic mean",
+    "aggregation_accumulator_dtype": "float64",
+    "output_dtype": "float32",
+    "action_space": "postprocessed physical action space before SmolVLA preprocessing",
+    "action_clipping": "none",
+    "expected_action_chunk_shape": [
+      50,
+      6
+    ]
+  },
+
+  "optimization": {
+    "optimizer": "adamw",
+    "learning_rate": 2.5e-06,
+    "betas": [
+      0.9,
+      0.95
+    ],
+    "eps": 1e-08,
+    "weight_decay": 1e-10,
+    "grad_clip_norm": 10.0,
+    "scheduler": "constant",
+    "steps": 15,
+    "training_seed": 20261110,
+    "effective_batch_size": 25,
+    "micro_batch_size": 5,
+    "gradient_accumulation_steps": 5,
+    "same_initial_checkpoint": true,
+    "same_observations": true,
+    "same_sample_order": true,
+    "same_flow_noise_and_time_schedule": true,
+    "only_training_target_changes_between_matched_control_and_naive_kd": true
+  },
+
+  "local_screening": {
+    "positions_m": [
+      0.235,
+      0.24,
+      0.245
+    ],
+    "variation_ids": [
+      "v10",
+      "v11",
+      "v12",
+      "v13",
+      "v14",
+      "v15",
+      "v16",
+      "v17",
+      "v18",
+      "v19"
+    ],
+    "noise_seeds": [
+      20261121,
+      20261122,
+      20261123
+    ],
+    "trials_per_position_per_policy": 30,
+    "policies": [
+      "frozen_smolvla",
+      "matched_control_15",
+      "naive_pointwise_kd_15",
+      "pi05_reference"
+    ],
+    "rollout": {
+      "frames": 210,
+      "fps": 30,
+      "chunk_size": 50,
+      "n_action_steps": 50,
+      "minimum_lift_delta_m": 0.07,
+      "success_hold_frames": 15
+    }
+  },
+
+  "screening_signal": {
+    "x_0.235_m": [
+      "naive KD has at least 3 more paired successes than frozen SmolVLA",
+      "naive KD has at least 3 more paired successes than matched control"
+    ],
+    "x_0.245_m": [
+      "naive KD has at least 3 fewer paired successes than frozen SmolVLA",
+      "naive KD has at least 3 fewer paired successes than matched control"
+    ],
+    "interpretation": "If all four conditions hold, treat the result only as an asymmetric-transfer screening signal."
+  },
+
+  "scientific_constraints": [
+    "Do not train on x=0.235 or x=0.245.",
+    "Do not alter the 15-step budget after teacher targets are generated.",
+    "Do not alter teacher noise seeds after target generation begins.",
+    "Do not use local-screening outcomes to modify training.",
+    "Do not rerun until a favorable result appears.",
+    "Do not interpret pi0.5 as globally superior to SmolVLA.",
+    "Do not infer an internal causal mechanism from rollout success-rate differences.",
+    "Do not call this screening an independent confirmation of the previously discovered local advantage reversal."
+  ]
+}
