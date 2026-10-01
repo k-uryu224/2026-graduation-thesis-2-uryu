@@ -1,0 +1,47 @@
+{
+  "checkpoint": "/home/k-uryu/2026-graduation-thesis-2-uryu/outputs/train/pi05_teacher_dense_x_v2/checkpoints/030000/pretrained_model",
+  "object_x_m": [
+    0.235,
+    0.24,
+    0.245
+  ],
+  "object_y_m": 0.0,
+  "training_object_y_m": [
+    0.0
+  ],
+  "y_position_type": "baseline_y",
+  "position_type_semantics": "position_type classifies object_x; y_position_type classifies object_y.",
+  "training_anchor_x_m": [
+    0.22,
+    0.23,
+    0.24,
+    0.25,
+    0.26
+  ],
+  "variation_ids": [
+    "v10",
+    "v11",
+    "v12",
+    "v13",
+    "v14",
+    "v15",
+    "v16",
+    "v17",
+    "v18",
+    "v19"
+  ],
+  "noise_seeds": [
+    20261121,
+    20261122,
+    20261123
+  ],
+  "noise_pairing": "For each noise seed, the RNG is reset at the start of every rollout, so all positions and variations receive the same sequence of chunk noises.",
+  "frames": 210,
+  "fps": 30.0,
+  "success_minimum_lift_m": 0.07,
+  "success_hold_duration_s": 0.5,
+  "execution_horizon": 50,
+  "script_or_ik_during_rollout": false,
+  "action_execution": "PI05 postprocessed action; clipped only to MuJoCo actuator ctrlrange.",
+  "completed_trials": 90
+}

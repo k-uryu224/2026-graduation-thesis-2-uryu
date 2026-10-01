@@ -1,0 +1,65 @@
+{
+  "all_four_conditions": true,
+  "comparison_x_0235": {
+    "kd_vs_frozen": {
+      "both_fail": 1,
+      "both_success": 26,
+      "comparator_only_success": 0,
+      "comparator_success": 26,
+      "kd_only_success": 3,
+      "kd_success": 29,
+      "paired_success_delta": 3
+    },
+    "kd_vs_matched": {
+      "both_fail": 1,
+      "both_success": 23,
+      "comparator_only_success": 0,
+      "comparator_success": 23,
+      "kd_only_success": 6,
+      "kd_success": 29,
+      "paired_success_delta": 6
+    }
+  },
+  "comparison_x_0245": {
+    "kd_vs_frozen": {
+      "both_fail": 2,
+      "both_success": 22,
+      "comparator_only_success": 6,
+      "comparator_success": 28,
+      "kd_only_success": 0,
+      "kd_success": 22,
+      "paired_success_delta": -6
+    },
+    "kd_vs_matched": {
+      "both_fail": 0,
+      "both_success": 20,
+      "comparator_only_success": 8,
+      "comparator_success": 28,
+      "kd_only_success": 2,
+      "kd_success": 22,
+      "paired_success_delta": -6
+    }
+  },
+  "conditions": {
+    "x_0235_kd_vs_frozen_ge_plus3": true,
+    "x_0235_kd_vs_matched_ge_plus3": true,
+    "x_0245_kd_vs_frozen_le_minus3": true,
+    "x_0245_kd_vs_matched_le_minus3": true
+  },
+  "experiment_id": "x_local_kd_screening_v2",
+  "interpretation_limit": "Screening only. The x=0.235 and x=0.245 advantage regions were previously discovered and this is not an independent confirmation.",
+  "max_smolvla_initial_state_diff": 0.0,
+  "pi05_reference_successes": {
+    "0.235": 28,
+    "0.240": 26,
+    "0.245": 18
+  },
+  "positions_m": [
+    0.235,
+    0.24,
+    0.245
+  ],
+  "stage": "local_negative_transfer_screening",
+  "status": "asymmetric_transfer_screening_signal_supported",
+  "trials_per_position_per_policy": 30
+}
