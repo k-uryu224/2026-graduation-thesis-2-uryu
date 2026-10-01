@@ -1,0 +1,74 @@
+{
+  "experiment_id": "x_local_kd_screening_v2_naive_pointwise_kd",
+
+  "purpose": "Train SmolVLA for the retention-safe 15-step budget using only the precomputed pi0.5 point-wise KD target, while keeping the matched-control optimization conditions unchanged.",
+
+  "base_checkpoint": "outputs/train/smolvla_baseline_dense_x_v2/checkpoints/030000/pretrained_model",
+
+  "training_data": "results/x_local_kd_screening_v2/pointwise_kd_targets/training_samples_with_pointwise_kd.npz",
+
+  "mode": {
+    "name": "naive_pointwise_kd",
+    "target_key": "target_naive_pointwise_kd",
+    "teacher_used": false,
+    "teacher_target_precomputed": true,
+    "teacher_model": "pi05"
+  },
+
+  "data": {
+    "sample_count": 25,
+    "effective_batch_size": 25,
+    "micro_batch_size": 5,
+    "gradient_accumulation_steps": 5,
+    "full_dataset_per_optimizer_step": true,
+    "shuffle": false
+  },
+
+  "optimization": {
+    "candidate_checkpoint_steps": [
+      5,
+      10,
+      15
+    ],
+    "maximum_steps": 15,
+    "optimizer": "adamw",
+    "learning_rate": 0.0000025,
+    "betas": [
+      0.9,
+      0.95
+    ],
+    "eps": 1e-08,
+    "weight_decay": 1e-10,
+    "grad_clip_norm": 10.0,
+    "scheduler": "constant",
+    "training_seed": 20261110
+  },
+
+  "expected_policy_scope": {
+    "freeze_vision_encoder": true,
+    "train_expert_only": true,
+    "train_state_proj": true
+  },
+
+  "fairness_reference": {
+    "matched_control_checkpoint": "outputs/train/x_local_kd_retention_safe_v2/matched_control/checkpoints/000015/pretrained_model",
+    "matched_control_protocol": "configs/training/x_local_kd_retention_safe_v2_finetune_protocol.json",
+    "required_equal_fields": [
+      "base_checkpoint",
+      "data",
+      "optimization",
+      "expected_policy_scope"
+    ],
+    "only_intended_training_difference": "target action chunk"
+  },
+
+  "constraints": [
+    "Start from the same frozen SmolVLA base checkpoint as matched control.",
+    "Use the same 25 observations.",
+    "Use the same optimizer, learning rate, batch construction, training seed, per-step flow-noise schedule, and time schedule as matched control.",
+    "Do not use x=0.235 or x=0.245 during training.",
+    "Do not use local-screening results during training.",
+    "Do not select the student checkpoint from training loss.",
+    "The formal student checkpoint for local screening is step 15."
+  ]
+}
