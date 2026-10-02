@@ -1,0 +1,65 @@
+{
+  "all_four_conditions": false,
+  "comparison_x_0235": {
+    "kd_vs_frozen": {
+      "both_fail": 7,
+      "both_success": 18,
+      "comparator_only_success": 0,
+      "comparator_success": 18,
+      "kd_only_success": 5,
+      "kd_success": 23,
+      "paired_success_delta": 5
+    },
+    "kd_vs_matched": {
+      "both_fail": 7,
+      "both_success": 14,
+      "comparator_only_success": 0,
+      "comparator_success": 14,
+      "kd_only_success": 9,
+      "kd_success": 23,
+      "paired_success_delta": 9
+    }
+  },
+  "comparison_x_0245": {
+    "kd_vs_frozen": {
+      "both_fail": 8,
+      "both_success": 18,
+      "comparator_only_success": 2,
+      "comparator_success": 20,
+      "kd_only_success": 2,
+      "kd_success": 20,
+      "paired_success_delta": 0
+    },
+    "kd_vs_matched": {
+      "both_fail": 5,
+      "both_success": 17,
+      "comparator_only_success": 5,
+      "comparator_success": 22,
+      "kd_only_success": 3,
+      "kd_success": 20,
+      "paired_success_delta": -2
+    }
+  },
+  "conditions": {
+    "x_0235_kd_vs_frozen_ge_plus3": true,
+    "x_0235_kd_vs_matched_ge_plus3": true,
+    "x_0245_kd_vs_frozen_le_minus3": false,
+    "x_0245_kd_vs_matched_le_minus3": false
+  },
+  "experiment_id": "x_local_kd_independent_confirmation_v1",
+  "interpretation_limit": "Independent confirmation using fresh trajectory variations and fresh policy noise seeds. The tested x positions remain the previously identified locations.",
+  "max_smolvla_initial_state_diff": 0.0,
+  "pi05_reference_successes": {
+    "0.235": 28,
+    "0.240": 26,
+    "0.245": 17
+  },
+  "positions_m": [
+    0.235,
+    0.24,
+    0.245
+  ],
+  "stage": "independent_confirmation",
+  "status": "independent_confirmation_not_supported",
+  "trials_per_position_per_policy": 30
+}
