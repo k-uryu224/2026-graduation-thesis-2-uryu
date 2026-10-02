@@ -1,0 +1,118 @@
+{
+  "experiment_id": "x_local_kd_independent_confirmation_v1",
+
+  "stage": "independent_confirmation",
+
+  "source_screening": {
+    "experiment_id": "x_local_kd_screening_v2",
+    "result_tag": "x-local-kd-screening-v2-local-screening-results",
+    "result_commit": "1456538",
+    "status": "asymmetric_transfer_screening_signal_supported",
+    "important_rule": "No screening outcome is used to choose confirmation variations, noise seeds, model checkpoints, thresholds, or trial counts."
+  },
+
+  "research_question": "Does the previously observed asymmetric effect of naive pi0.5-to-SmolVLA point-wise distillation reproduce under independently generated trajectory variations and independently chosen policy flow-noise seeds?",
+
+  "models": {
+    "frozen_smolvla": "outputs/train/smolvla_baseline_dense_x_v2/checkpoints/030000/pretrained_model",
+    "matched_control_15": "outputs/train/x_local_kd_retention_safe_v2/matched_control/checkpoints/000015/pretrained_model",
+    "naive_pointwise_kd_15": "outputs/train/x_local_kd_screening_v2/naive_pointwise_kd/checkpoints/000015/pretrained_model",
+    "pi05_reference": "outputs/train/pi05_teacher_dense_x_v2/checkpoints/030000/pretrained_model"
+  },
+
+  "positions_m": [
+    0.235,
+    0.240,
+    0.245
+  ],
+
+  "independent_variations": {
+    "source_distribution_reference": "configs/trajectory/grasp_variations_v1.json",
+    "fixture": "configs/trajectory/grasp_variations_x_local_kd_independent_confirmation_v1.json",
+
+    "ids": [
+      "ic00",
+      "ic01",
+      "ic02",
+      "ic03",
+      "ic04",
+      "ic05",
+      "ic06",
+      "ic07",
+      "ic08",
+      "ic09"
+    ],
+
+    "count": 10,
+
+    "generation": {
+      "rng": "numpy.random.default_rng / PCG64",
+      "seed": 20261201,
+      "home_joint_offset_deg_distribution": "independent uniform",
+      "home_joint_offset_deg_min": -2.0,
+      "home_joint_offset_deg_max": 2.0,
+      "pre_grasp_z_offset_m_distribution": "independent uniform",
+      "pre_grasp_z_offset_m_min": -0.005,
+      "pre_grasp_z_offset_m_max": 0.005
+    },
+
+    "selection_rule": "Use all 10 generated variations exactly as generated. Do not drop, replace, resample, rank, or select variations based on any policy outcome.",
+
+    "failure_rule": "If the fixture is structurally invalid or cannot be executed for implementation reasons, stop the experiment before inspecting policy-comparison outcomes. Do not selectively resample individual variations."
+  },
+
+  "policy_noise_seeds": [
+    20261221,
+    20261222,
+    20261223
+  ],
+
+  "trial_design": {
+    "variations_per_position": 10,
+    "noise_seeds_per_variation": 3,
+    "trials_per_position_per_policy": 30,
+    "positions_per_policy": 3,
+    "trials_per_policy": 90,
+    "policy_count": 4,
+    "total_rollouts": 360
+  },
+
+  "rollout": {
+    "object_y_m": 0.0,
+    "frames": 210,
+    "fps": 30,
+    "chunk_size": 50,
+    "n_action_steps": 50,
+    "minimum_lift_delta_m": 0.07,
+    "success_hold_frames": 15
+  },
+
+  "primary_confirmation_conditions": {
+    "x_0.235_m": [
+      "naive point-wise KD has at least 3 more paired successes than frozen SmolVLA",
+      "naive point-wise KD has at least 3 more paired successes than matched-control 15"
+    ],
+    "x_0.245_m": [
+      "naive point-wise KD has at least 3 fewer paired successes than frozen SmolVLA",
+      "naive point-wise KD has at least 3 fewer paired successes than matched-control 15"
+    ],
+    "confirmation_rule": "All four conditions must hold."
+  },
+
+  "secondary_descriptive_results": [
+    "Successes at x=0.240 are descriptive and are not part of the primary four-condition confirmation rule.",
+    "pi0.5 reference results are descriptive and are not part of the primary four-condition confirmation rule."
+  ],
+
+  "scientific_constraints": [
+    "Do not modify the four model checkpoints.",
+    "Do not modify x=0.235, x=0.240, or x=0.245 after this protocol is frozen.",
+    "Do not reuse v00-v19 as confirmation variations.",
+    "Do not replace any ic00-ic09 variation after generation.",
+    "Do not modify policy noise seeds after this protocol is frozen.",
+    "Do not modify the +3/-3 confirmation thresholds after this protocol is frozen.",
+    "Do not increase trial count after seeing partial or complete outcomes.",
+    "Do not rerun until a favorable outcome appears.",
+    "Analyze and report the result whether the four-condition rule passes or fails."
+  ]
+}
