@@ -40,11 +40,11 @@
       "role": "unmodified_student_reference"
     },
     "matched_control_15": {
-      "checkpoint": "outputs/train/x_local_kd_retention_safe_v2/matched_control/checkpoint_015/pretrained_model",
+      "checkpoint": "outputs/train/x_local_kd_retention_safe_v2/matched_control/checkpoints/000015/pretrained_model",
       "role": "teacher_free_extra_training_control"
     },
     "naive_pointwise_kd_15": {
-      "checkpoint": "outputs/train/x_local_kd_screening_v2/naive_pointwise_kd/checkpoint_015/pretrained_model",
+      "checkpoint": "outputs/train/x_local_kd_screening_v2/naive_pointwise_kd/checkpoints/000015/pretrained_model",
       "role": "pointwise_teacher_target_condition"
     },
     "pi05_reference": {
