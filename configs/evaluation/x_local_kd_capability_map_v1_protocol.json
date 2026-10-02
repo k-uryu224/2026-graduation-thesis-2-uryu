@@ -1,0 +1,151 @@
+{
+  "experiment_id": "x_local_kd_capability_map_v1",
+  "stage": "prospective_capability_mapping",
+
+  "scientific_question": "Across a broad x-position range, how does the local performance advantage of the pi0.5 teacher over the frozen SmolVLA student relate to the local target-specific effect of naive point-wise KD?",
+
+  "predecessor": {
+    "experiment_id": "x_local_kd_independent_confirmation_v1",
+    "result_tag": "x-local-kd-independent-confirmation-v1-results",
+    "interpretation": "The independent confirmation reproduced KD improvement at x=0.235 but did not reproduce the prespecified KD degradation at x=0.245. The present experiment therefore maps local capability and KD effects without requiring negative transfer."
+  },
+
+  "positions_m": [
+    0.220,
+    0.225,
+    0.230,
+    0.235,
+    0.240,
+    0.245,
+    0.250,
+    0.255,
+    0.260
+  ],
+
+  "position_classes": {
+    "training_anchor_positions_m": [
+      0.220,
+      0.230,
+      0.240,
+      0.250,
+      0.260
+    ],
+    "unseen_interpolation_positions_m": [
+      0.225,
+      0.235,
+      0.245,
+      0.255
+    ]
+  },
+
+  "object_y_m": 0.0,
+
+  "policies": {
+    "frozen_smolvla": {
+      "checkpoint": "outputs/train/smolvla_baseline_dense_x_v2/checkpoints/030000/pretrained_model",
+      "role": "unmodified_student_reference"
+    },
+    "matched_control_15": {
+      "checkpoint": "outputs/train/x_local_kd_retention_safe_v2/matched_control/checkpoint_015/pretrained_model",
+      "role": "teacher_free_extra_training_control"
+    },
+    "naive_pointwise_kd_15": {
+      "checkpoint": "outputs/train/x_local_kd_screening_v2/naive_pointwise_kd/checkpoint_015/pretrained_model",
+      "role": "pointwise_teacher_target_condition"
+    },
+    "pi05_reference": {
+      "checkpoint": "outputs/train/pi05_teacher_dense_x_v2/checkpoints/030000/pretrained_model",
+      "role": "teacher_reference"
+    }
+  },
+
+  "trajectory_variations": {
+    "count": 10,
+    "ids": [
+      "cm00",
+      "cm01",
+      "cm02",
+      "cm03",
+      "cm04",
+      "cm05",
+      "cm06",
+      "cm07",
+      "cm08",
+      "cm09"
+    ],
+    "generation_seed": 20270101,
+    "rng": "numpy.random.default_rng_PC64",
+    "pre_grasp_z_offset_m": {
+      "distribution": "uniform",
+      "min": -0.005,
+      "max": 0.005
+    },
+    "home_joint_offset_deg": {
+      "distribution": "independent_uniform_per_joint",
+      "joint_count": 5,
+      "min": -2.0,
+      "max": 2.0
+    },
+    "generation_rule": "Generate all ten variations exactly once before any formal rollout. Do not discard, replace, resample, or regenerate based on rollout outcomes."
+  },
+
+  "policy_noise_seeds": [
+    20270121,
+    20270122,
+    20270123
+  ],
+
+  "rollout": {
+    "frames": 210,
+    "variations_per_position": 10,
+    "noise_seeds_per_variation": 3,
+    "trials_per_position_per_policy": 30,
+    "positions_per_policy": 9,
+    "trials_per_policy": 270,
+    "policy_count": 4,
+    "total_formal_rollouts": 1080
+  },
+
+  "pairing": {
+    "same_position": true,
+    "same_variation_id": true,
+    "same_noise_seed": true,
+    "required_across_all_policies": true
+  },
+
+  "primary_quantities": {
+    "teacher_advantage": "success_count(pi05_reference, x) - success_count(frozen_smolvla, x)",
+    "kd_target_effect": "success_count(naive_pointwise_kd_15, x) - success_count(matched_control_15, x)"
+  },
+
+  "secondary_quantities": {
+    "kd_vs_frozen": "success_count(naive_pointwise_kd_15, x) - success_count(frozen_smolvla, x)",
+    "matched_vs_frozen": "success_count(matched_control_15, x) - success_count(frozen_smolvla, x)",
+    "teacher_vs_kd": "success_count(pi05_reference, x) - success_count(naive_pointwise_kd_15, x)"
+  },
+
+  "association_summary": {
+    "x_level_points": 9,
+    "primary": "Spearman rank correlation between teacher_advantage and kd_target_effect across the nine prespecified x positions",
+    "secondary": [
+      "Pearson correlation between teacher_advantage and kd_target_effect",
+      "sign agreement between teacher_advantage and kd_target_effect",
+      "paired success discordance counts at each x position"
+    ],
+    "interpretation": "These association summaries are descriptive for capability mapping and are not a preregistered proof of causality."
+  },
+
+  "success_definition": "Use the exact frozen success definition from the predecessor evaluation implementation.",
+
+  "restrictions": [
+    "Do not change x positions after observing outcomes.",
+    "Do not regenerate or remove trajectory variations after observing outcomes.",
+    "Do not change noise seeds after observing outcomes.",
+    "Do not add trials based on outcomes.",
+    "Do not alter policy checkpoints.",
+    "Do not use training loss for policy selection.",
+    "Do not reinterpret this map as an independent discovery of x=0.235 or x=0.245.",
+    "Do not require negative transfer for the capability-map experiment to be considered valid.",
+    "Any later selective-KD rule must be defined only after this capability map is frozen and must be tested in a separate experiment."
+  ]
+}
