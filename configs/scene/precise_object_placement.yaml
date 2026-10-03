@@ -1,0 +1,34 @@
+scene:
+  id: precise_object_placement_v0
+
+  base_scene:
+    config: configs/scene/top_grasp.yaml
+    scene_id: top_grasp_v0
+
+  object:
+    id: box_50x50x30mm
+
+    initial_pose:
+      source: configs/scene/top_grasp.yaml
+      status: reuse_existing_pick_object_initial_pose
+
+  target:
+    id: placement_target
+
+    center_m: null
+    yaw_deg: null
+
+    placement_surface:
+      type: table
+
+    visual_geometry:
+      status: pending_workspace_check
+
+    geometry_note:
+      The target must be visually observable by the policy cameras
+      and physically reachable by SO-101.
+
+  workspace:
+    target_pose_status: pending
+    reachability_status: pending
+    collision_check_status: pending

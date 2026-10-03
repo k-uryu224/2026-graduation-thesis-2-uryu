@@ -1,0 +1,54 @@
+task:
+  id: precise_object_placement
+
+  instruction: Place the object precisely in the target area.
+
+  target_object_id: box_50x50x30mm
+
+  phases:
+    ordered_names:
+      - home
+      - pre_grasp
+      - grasp
+      - close
+      - lift
+      - transport
+      - pre_place
+      - place
+      - open
+      - retract
+      - hold
+
+    timing:
+      rate_hz: 30
+      duration_status: pending_after_workspace_check
+      frames_status: pending_after_workspace_check
+
+  tcp:
+    site: gripperframe
+
+  success:
+    type: released_pose_stability
+
+    target_position_source:
+      scene.target.center_m
+
+    target_orientation_source:
+      scene.target.yaw_deg
+
+    require_release: true
+
+    position_tolerance_m: null
+    orientation_tolerance_deg: null
+    stability_duration_s: null
+
+    calibration_status:
+      pending_workspace_and_scripted_trajectory_check
+
+  variation:
+    status:
+      pending_after_nominal_trajectory_validation
+
+  safety:
+    stop_on_ik_failure: true
+    stop_on_simulation_instability: true
