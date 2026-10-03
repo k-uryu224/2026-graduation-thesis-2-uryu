@@ -1,0 +1,83 @@
+{
+  "base_checkpoint": "outputs/train/smolvla_baseline_dense_x_v2/checkpoints/030000/pretrained_model",
+  "candidate_checkpoint_steps": [
+    5,
+    10,
+    15
+  ],
+  "checkpoint_selection_performed": false,
+  "checkpoints": [
+    {
+      "path": "outputs/train/x_local_kd_selective_retention_v2/selective_retention/checkpoints/000005/pretrained_model",
+      "reload_finite": true,
+      "reload_shape": [
+        50,
+        6
+      ],
+      "step": 5
+    },
+    {
+      "path": "outputs/train/x_local_kd_selective_retention_v2/selective_retention/checkpoints/000010/pretrained_model",
+      "reload_finite": true,
+      "reload_shape": [
+        50,
+        6
+      ],
+      "step": 10
+    },
+    {
+      "path": "outputs/train/x_local_kd_selective_retention_v2/selective_retention/checkpoints/000015/pretrained_model",
+      "reload_finite": true,
+      "reload_shape": [
+        50,
+        6
+      ],
+      "step": 15
+    }
+  ],
+  "effective_batch_size": 25,
+  "evaluation_based_selection": false,
+  "experiment_id": "x_local_kd_selective_retention_v2",
+  "final_retention_loss": 0.002979460080464681,
+  "final_selective_loss": 0.06344182640314103,
+  "final_total_loss": 0.06642128648360571,
+  "first_retention_loss": 0.0,
+  "first_selective_loss": 0.06233702898025512,
+  "first_total_loss": 0.06233702898025512,
+  "formal_checkpoint_step": 15,
+  "frozen_retention_reference_checkpoint": "outputs/train/smolvla_baseline_dense_x_v2/checkpoints/030000/pretrained_model",
+  "gradient_accumulation_steps": 5,
+  "implementation_path": "scripts/train_smolvla_x_local_kd_selective_retention_v2.py",
+  "implementation_sha256": "cbf1f61c45dbc5beb35d00875e9e7a85407872a548e91f67f68315f02c22bd60",
+  "lambda_retention": 1.0,
+  "learning_rate": 2.5e-06,
+  "micro_batch_size": 5,
+  "optimizer": "AdamW",
+  "protocol_path": "configs/training/x_local_kd_selective_retention_v2_finetune_protocol.json",
+  "protocol_sha256": "d6cc9ee39a727e8a1044d905e279dce5816f36d34a57a631eef36b317f3e32d4",
+  "retention_action_dim": 6,
+  "retention_denominator": 4500,
+  "retention_positions_m": [
+    0.22,
+    0.25,
+    0.26
+  ],
+  "retention_reference_mode": "precomputed from base weights in eval mode before optimizer updates",
+  "retention_sample_count": 15,
+  "run": "selective_kd_retention_v2",
+  "same_noise_and_time_verified_each_step": true,
+  "sample_count": 25,
+  "scheduler": "constant",
+  "source_git_commit": "92778b3881fd147494a2dcfaed3a6dadb62f441c",
+  "step_seed_rule": "training_seed + zero_based_step",
+  "target_key": "target_selective_kd",
+  "teacher_target_precomputed": true,
+  "teacher_target_sample_count": 10,
+  "total_parameters": 450046176,
+  "trainable_parameters": 99880992,
+  "training_data": "results/x_local_kd_selective_v1/training_data/training_samples_selective_kd.npz",
+  "training_data_sha256": "d9a6c6623c8a890810e91ec567dbdaee66b0ece8ee467875b672ab16b849a138",
+  "training_seed": 20261110,
+  "v1_trainer_path": "scripts/train_smolvla_x_local_kd_selective_v1.py",
+  "v1_trainer_sha256": "5927f5d430178e94bc6ae20b25f302a477e6ab364f47937720f25e3f88869c3e"
+}
