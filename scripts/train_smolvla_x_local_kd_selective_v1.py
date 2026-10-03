@@ -1,0 +1,1151 @@
+#!/usr/bin/env python3
+
+import argparse
+import csv
+import hashlib
+import importlib.util
+import json
+import random
+import subprocess
+import sys
+from pathlib import Path
+
+import numpy as np
+import torch
+
+from lerobot.policies.factory import make_pre_post_processors
+from lerobot.policies.smolvla.modeling_smolvla import SmolVLAPolicy
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+PROTOCOL_PATH = (
+    ROOT
+    / "configs/training/"
+    "x_local_kd_selective_v1_finetune_protocol.json"
+)
+
+OLD_TRAINER_PATH = (
+    ROOT
+    / "scripts/"
+    "train_smolvla_lprd_poc_v1.py"
+)
+
+TASK_TEXT = "Pick up the object."
+ROBOT_TYPE = "so101_mujoco"
+
+
+def parse_args():
+    p = argparse.ArgumentParser()
+
+    p.add_argument(
+        "--training-data",
+        type=Path,
+        required=True,
+    )
+
+    p.add_argument(
+        "--target-key",
+        required=True,
+    )
+
+    p.add_argument(
+        "--output-root",
+        type=Path,
+        required=True,
+    )
+
+    p.add_argument(
+        "--results-dir",
+        type=Path,
+        required=True,
+    )
+
+    p.add_argument(
+        "--validate-only",
+        action="store_true",
+    )
+
+    return p.parse_args()
+
+
+def sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+
+    with path.open("rb") as f:
+        while True:
+            chunk = f.read(
+                1024 * 1024
+            )
+
+            if not chunk:
+                break
+
+            h.update(chunk)
+
+    return h.hexdigest()
+
+
+def git_commit() -> str:
+    return (
+        subprocess.check_output(
+            [
+                "git",
+                "rev-parse",
+                "HEAD",
+            ],
+            cwd=ROOT,
+            text=True,
+        )
+        .strip()
+    )
+
+
+def load_json(path: Path):
+    return json.loads(
+        path.read_text(
+            encoding="utf-8"
+        )
+    )
+
+
+def load_old_trainer():
+    spec = (
+        importlib.util
+        .spec_from_file_location(
+            "lprd_old_trainer",
+            OLD_TRAINER_PATH,
+        )
+    )
+
+    if (
+        spec is None
+        or spec.loader is None
+    ):
+        raise RuntimeError(
+            "Could not import old trainer."
+        )
+
+    module = (
+        importlib.util
+        .module_from_spec(spec)
+    )
+
+    sys.modules[
+        spec.name
+    ] = module
+
+    spec.loader.exec_module(
+        module
+    )
+
+    if module.TASK_TEXT != TASK_TEXT:
+        raise RuntimeError(
+            "Unexpected TASK_TEXT in old trainer."
+        )
+
+    if module.ROBOT_TYPE != ROBOT_TYPE:
+        raise RuntimeError(
+            "Unexpected ROBOT_TYPE in old trainer."
+        )
+
+    required = [
+        "set_all_seeds",
+        "build_training_batch",
+        "count_parameters",
+        "save_checkpoint_bundle",
+        "reload_and_inference_smoke",
+    ]
+
+    for name in required:
+        if not hasattr(
+            module,
+            name,
+        ):
+            raise RuntimeError(
+                f"Old trainer missing {name}"
+            )
+
+    return module
+
+
+def validate_training_data(
+    data,
+    target_key,
+    expected_n,
+):
+    required = {
+        "object_x_m":
+            (expected_n,),
+        "variation_ids":
+            (expected_n,),
+        "observation_state":
+            (expected_n, 6),
+        "observation_images_top":
+            (
+                expected_n,
+                480,
+                640,
+                3,
+            ),
+        "observation_images_wrist":
+            (
+                expected_n,
+                480,
+                640,
+                3,
+            ),
+        target_key:
+            (
+                expected_n,
+                50,
+                6,
+            ),
+    }
+
+    for key, expected in (
+        required.items()
+    ):
+        if key not in data.files:
+            raise RuntimeError(
+                f"Missing key: {key}"
+            )
+
+        actual = (
+            data[key].shape
+        )
+
+        if actual != expected:
+            raise RuntimeError(
+                f"{key}: expected "
+                f"{expected}, got "
+                f"{actual}"
+            )
+
+    xs = (
+        data[
+            "object_x_m"
+        ]
+        .astype(np.float64)
+    )
+
+    forbidden = [
+        0.235,
+        0.245,
+    ]
+
+    for x in forbidden:
+        if np.any(
+            np.isclose(
+                xs,
+                x,
+                atol=1e-8,
+            )
+        ):
+            raise RuntimeError(
+                f"Forbidden x={x:.3f} "
+                f"present in training data."
+            )
+
+    expected_xs = [
+        0.220,
+        0.230,
+        0.240,
+        0.250,
+        0.260,
+    ]
+
+    for x in expected_xs:
+        count = int(
+            np.count_nonzero(
+                np.isclose(
+                    xs,
+                    x,
+                    atol=1e-6,
+                )
+            )
+        )
+
+        if count != 5:
+            raise RuntimeError(
+                f"x={x:.3f}: "
+                f"expected 5 samples, "
+                f"got {count}"
+            )
+
+
+def slice_batch(
+    batch,
+    start,
+    end,
+    full_n,
+):
+    out = {}
+
+    for key, value in (
+        batch.items()
+    ):
+        if (
+            torch.is_tensor(value)
+            and value.ndim > 0
+            and int(
+                value.shape[0]
+            ) == full_n
+        ):
+            out[key] = (
+                value[
+                    start:end
+                ]
+            )
+
+        elif (
+            isinstance(
+                value,
+                list,
+            )
+            and len(value)
+            == full_n
+        ):
+            out[key] = (
+                value[
+                    start:end
+                ]
+            )
+
+        else:
+            out[key] = value
+
+    return out
+
+
+def save_checkpoint(
+    *,
+    old,
+    step,
+    output_root,
+    policy,
+    preprocessor,
+    postprocessor,
+):
+    save_dir = (
+        output_root
+        / "checkpoints"
+        / f"{step:06d}"
+        / "pretrained_model"
+    )
+
+    save_dir.parent.mkdir(
+        parents=True,
+        exist_ok=True,
+    )
+
+    old.save_checkpoint_bundle(
+        save_dir=save_dir,
+        policy=policy,
+        preprocessor=preprocessor,
+        postprocessor=postprocessor,
+    )
+
+    return save_dir
+
+
+def main():
+    args = parse_args()
+
+    protocol = (
+        load_json(
+            PROTOCOL_PATH
+        )
+    )
+
+    optimization = (
+        protocol[
+            "optimization"
+        ]
+    )
+
+    data_cfg = (
+        protocol[
+            "data"
+        ]
+    )
+
+    expected_scope = (
+        protocol[
+            "expected_policy_scope"
+        ]
+    )
+
+    base_checkpoint = (
+        ROOT
+        / protocol[
+            "base_checkpoint"
+        ]
+    )
+
+    training_data = (
+        args.training_data
+        if args.training_data.is_absolute()
+        else ROOT
+        / args.training_data
+    )
+
+    output_root = (
+        args.output_root
+        if args.output_root.is_absolute()
+        else ROOT
+        / args.output_root
+    )
+
+    results_dir = (
+        args.results_dir
+        if args.results_dir.is_absolute()
+        else ROOT
+        / args.results_dir
+    )
+
+    if not base_checkpoint.is_dir():
+        raise RuntimeError(
+            f"Missing base checkpoint: "
+            f"{base_checkpoint}"
+        )
+
+    if not training_data.is_file():
+        raise RuntimeError(
+            f"Missing training data: "
+            f"{training_data}"
+        )
+
+    expected_n = int(
+        data_cfg[
+            "sample_count"
+        ]
+    )
+
+    effective_batch = int(
+        data_cfg[
+            "effective_batch_size"
+        ]
+    )
+
+    micro_batch = int(
+        data_cfg[
+            "micro_batch_size"
+        ]
+    )
+
+    accumulation = int(
+        data_cfg[
+            "gradient_accumulation_steps"
+        ]
+    )
+
+    if expected_n != 25:
+        raise RuntimeError(
+            "Expected sample_count=25."
+        )
+
+    if effective_batch != expected_n:
+        raise RuntimeError(
+            "Effective batch must equal "
+            "the full 25-sample dataset."
+        )
+
+    if (
+        micro_batch
+        * accumulation
+        != effective_batch
+    ):
+        raise RuntimeError(
+            "Micro-batch accumulation "
+            "does not equal effective batch."
+        )
+
+    checkpoint_steps = [
+        int(x)
+        for x in optimization[
+            "candidate_checkpoint_steps"
+        ]
+    ]
+
+    if checkpoint_steps != [
+        5,
+        10,
+        15,
+    ]:
+        raise RuntimeError(
+            "Unexpected checkpoint steps."
+        )
+
+    max_steps = int(
+        optimization[
+            "maximum_steps"
+        ]
+    )
+
+    if max_steps != 15:
+        raise RuntimeError(
+            "Expected maximum_steps=15."
+        )
+
+    training_seed = int(
+        optimization[
+            "training_seed"
+        ]
+    )
+
+    old = load_old_trainer()
+
+    with np.load(
+        training_data,
+        allow_pickle=False,
+    ) as data:
+        validate_training_data(
+            data,
+            args.target_key,
+            expected_n,
+        )
+
+        device = torch.device(
+            "cuda"
+        )
+
+        old.set_all_seeds(
+            training_seed
+        )
+
+        policy = (
+            SmolVLAPolicy
+            .from_pretrained(
+                str(
+                    base_checkpoint
+                )
+            )
+            .to(device)
+        )
+
+        actual_scope = {
+            "freeze_vision_encoder":
+                bool(
+                    policy.config
+                    .freeze_vision_encoder
+                ),
+            "train_expert_only":
+                bool(
+                    policy.config
+                    .train_expert_only
+                ),
+            "train_state_proj":
+                bool(
+                    policy.config
+                    .train_state_proj
+                ),
+        }
+
+        if actual_scope != (
+            expected_scope
+        ):
+            raise RuntimeError(
+                f"Unexpected trainable "
+                f"scope: {actual_scope}"
+            )
+
+        (
+            preprocessor,
+            postprocessor,
+        ) = make_pre_post_processors(
+            policy_cfg=policy.config,
+            pretrained_path=str(
+                base_checkpoint
+            ),
+            preprocessor_overrides={
+                "device_processor": {
+                    "device": "cuda",
+                },
+            },
+        )
+
+        batch = (
+            old.build_training_batch(
+                data=data,
+                target_key=(
+                    args.target_key
+                ),
+                preprocessor=(
+                    preprocessor
+                ),
+                device=device,
+            )
+        )
+
+        if (
+            int(
+                batch[
+                    "action"
+                ].shape[0]
+            )
+            != expected_n
+        ):
+            raise RuntimeError(
+                "Processed batch size "
+                "mismatch."
+            )
+
+        print(
+            "processed batch:"
+        )
+
+        for key in sorted(
+            batch.keys()
+        ):
+            value = batch[key]
+
+            if torch.is_tensor(
+                value
+            ):
+                print(
+                    key,
+                    tuple(
+                        value.shape
+                    ),
+                    value.dtype,
+                    value.device,
+                )
+
+        total_params, trainable_params = (
+            old.count_parameters(
+                policy
+            )
+        )
+
+        print()
+        print(
+            "parameters total:",
+            total_params,
+        )
+
+        print(
+            "parameters trainable:",
+            trainable_params,
+        )
+
+        if trainable_params <= 0:
+            raise RuntimeError(
+                "No trainable parameters."
+            )
+
+        if args.validate_only:
+            print()
+            print(
+                "MATCHED-CONTROL "
+                "TRAINER VALIDATION PASSED"
+            )
+
+            return
+
+        if output_root.exists():
+            raise RuntimeError(
+                f"Output already exists: "
+                f"{output_root}"
+            )
+
+        if results_dir.exists():
+            raise RuntimeError(
+                f"Results already exist: "
+                f"{results_dir}"
+            )
+
+        output_root.mkdir(
+            parents=True,
+            exist_ok=False,
+        )
+
+        results_dir.mkdir(
+            parents=True,
+            exist_ok=False,
+        )
+
+        parameters = [
+            p
+            for p in policy.parameters()
+            if p.requires_grad
+        ]
+
+        optimizer = (
+            torch.optim.AdamW(
+                parameters,
+                lr=float(
+                    optimization[
+                        "learning_rate"
+                    ]
+                ),
+                betas=tuple(
+                    float(x)
+                    for x in optimization[
+                        "betas"
+                    ]
+                ),
+                eps=float(
+                    optimization[
+                        "eps"
+                    ]
+                ),
+                weight_decay=float(
+                    optimization[
+                        "weight_decay"
+                    ]
+                ),
+            )
+        )
+
+        grad_clip_norm = float(
+            optimization[
+                "grad_clip_norm"
+            ]
+        )
+
+        log_rows = []
+        checkpoints = []
+
+        policy.train()
+
+        for zero_step in range(
+            max_steps
+        ):
+            step = (
+                zero_step
+                + 1
+            )
+
+            step_seed = (
+                training_seed
+                + zero_step
+            )
+
+            old.set_all_seeds(
+                step_seed
+            )
+
+            optimizer.zero_grad(
+                set_to_none=True
+            )
+
+            full_noise = (
+                policy.model
+                .sample_noise(
+                    (
+                        effective_batch,
+                        int(
+                            policy.config
+                            .chunk_size
+                        ),
+                        int(
+                            policy.config
+                            .max_action_dim
+                        ),
+                    ),
+                    device,
+                )
+            )
+
+            full_time = (
+                policy.model
+                .sample_time(
+                    effective_batch,
+                    device,
+                )
+            )
+
+            weighted_loss = 0.0
+
+            for micro_index in (
+                range(
+                    accumulation
+                )
+            ):
+                start = (
+                    micro_index
+                    * micro_batch
+                )
+
+                end = (
+                    start
+                    + micro_batch
+                )
+
+                micro = (
+                    slice_batch(
+                        batch,
+                        start,
+                        end,
+                        effective_batch,
+                    )
+                )
+
+                loss, _ = (
+                    policy.forward(
+                        micro,
+                        noise=(
+                            full_noise[
+                                start:end
+                            ]
+                        ),
+                        time=(
+                            full_time[
+                                start:end
+                            ]
+                        ),
+                    )
+                )
+
+                if not (
+                    torch.isfinite(
+                        loss
+                    )
+                ):
+                    raise RuntimeError(
+                        f"Non-finite loss "
+                        f"at step {step}, "
+                        f"micro "
+                        f"{micro_index}"
+                    )
+
+                weight = (
+                    micro_batch
+                    / effective_batch
+                )
+
+                (
+                    loss
+                    * weight
+                ).backward()
+
+                weighted_loss += (
+                    float(
+                        loss.detach()
+                        .cpu()
+                    )
+                    * weight
+                )
+
+            grad_norm = (
+                torch.nn.utils
+                .clip_grad_norm_(
+                    parameters,
+                    grad_clip_norm,
+                    error_if_nonfinite=True,
+                )
+            )
+
+            optimizer.step()
+
+            row = {
+                "step":
+                    step,
+                "step_seed":
+                    step_seed,
+                "loss":
+                    weighted_loss,
+                "grad_norm":
+                    float(
+                        grad_norm
+                        .detach()
+                        .cpu()
+                        if torch.is_tensor(
+                            grad_norm
+                        )
+                        else grad_norm
+                    ),
+                "learning_rate":
+                    float(
+                        optimizer
+                        .param_groups[0][
+                            "lr"
+                        ]
+                    ),
+            }
+
+            log_rows.append(
+                row
+            )
+
+            if (
+                step == 1
+                or step % 25 == 0
+            ):
+                print(
+                    f"step "
+                    f"{step:03d}/"
+                    f"{max_steps:03d} "
+                    f"loss="
+                    f"{weighted_loss:.6f} "
+                    f"grad_norm="
+                    f"{row['grad_norm']:.6f}"
+                )
+
+            if step in (
+                checkpoint_steps
+            ):
+                save_dir = (
+                    save_checkpoint(
+                        old=old,
+                        step=step,
+                        output_root=(
+                            output_root
+                        ),
+                        policy=policy,
+                        preprocessor=(
+                            preprocessor
+                        ),
+                        postprocessor=(
+                            postprocessor
+                        ),
+                    )
+                )
+
+                inference = (
+                    old
+                    .reload_and_inference_smoke(
+                        save_dir=save_dir,
+                        data=data,
+                        device=device,
+                        seed=(
+                            20261190
+                            + step
+                        ),
+                    )
+                )
+
+                checkpoints.append(
+                    {
+                        "step":
+                            step,
+                        "path":
+                            str(
+                                save_dir
+                                .relative_to(
+                                    ROOT
+                                )
+                            ),
+                        "reload_shape":
+                            list(
+                                inference
+                                .shape
+                            ),
+                        "reload_finite":
+                            bool(
+                                np.isfinite(
+                                    inference
+                                ).all()
+                            ),
+                    }
+                )
+
+                del inference
+                torch.cuda.empty_cache()
+
+                policy.train()
+
+        log_path = (
+            results_dir
+            / "training_log.csv"
+        )
+
+        with log_path.open(
+            "w",
+            newline="",
+            encoding="utf-8",
+        ) as f:
+            writer = csv.DictWriter(
+                f,
+                fieldnames=list(
+                    log_rows[
+                        0
+                    ].keys()
+                ),
+                lineterminator="\n",
+            )
+
+            writer.writeheader()
+            writer.writerows(
+                log_rows
+            )
+
+        metadata = {
+            "experiment_id":
+                protocol[
+                    "experiment_id"
+                ],
+            "run":
+                "matched_control",
+            "target_key":
+                args.target_key,
+            "teacher_used":
+                False,
+            "source_git_commit":
+                git_commit(),
+            "protocol_path":
+                str(
+                    PROTOCOL_PATH
+                    .relative_to(ROOT)
+                ),
+            "protocol_sha256":
+                sha256_file(
+                    PROTOCOL_PATH
+                ),
+            "old_trainer_path":
+                str(
+                    OLD_TRAINER_PATH
+                    .relative_to(ROOT)
+                ),
+            "old_trainer_sha256":
+                sha256_file(
+                    OLD_TRAINER_PATH
+                ),
+            "training_data":
+                str(
+                    training_data
+                    .relative_to(ROOT)
+                ),
+            "training_data_sha256":
+                sha256_file(
+                    training_data
+                ),
+            "base_checkpoint":
+                str(
+                    base_checkpoint
+                    .relative_to(ROOT)
+                ),
+            "sample_count":
+                expected_n,
+            "effective_batch_size":
+                effective_batch,
+            "micro_batch_size":
+                micro_batch,
+            "gradient_accumulation_steps":
+                accumulation,
+            "optimizer":
+                "AdamW",
+            "learning_rate":
+                float(
+                    optimization[
+                        "learning_rate"
+                    ]
+                ),
+            "scheduler":
+                "constant",
+            "training_seed":
+                training_seed,
+            "step_seed_rule":
+                "training_seed + zero_based_step",
+            "candidate_checkpoint_steps":
+                checkpoint_steps,
+            "total_parameters":
+                total_params,
+            "trainable_parameters":
+                trainable_params,
+            "first_loss":
+                log_rows[0][
+                    "loss"
+                ],
+            "final_loss":
+                log_rows[-1][
+                    "loss"
+                ],
+            "checkpoints":
+                checkpoints,
+            "checkpoint_selection_performed":
+                False,
+            "local_screening_positions_used":
+                False,
+        }
+
+        metadata_path = (
+            results_dir
+            / "training_metadata.json"
+        )
+
+        metadata_path.write_text(
+            json.dumps(
+                metadata,
+                indent=2,
+                sort_keys=True,
+            )
+            + "\n",
+            encoding="utf-8",
+        )
+
+        checkpoint_hash_path = (
+            results_dir
+            / "checkpoint_files.sha256"
+        )
+
+        checkpoint_files = []
+
+        for item in checkpoints:
+            cp = (
+                ROOT
+                / item[
+                    "path"
+                ]
+            )
+
+            for name in [
+                "config.json",
+                "model.safetensors",
+                "policy_preprocessor.json",
+                "policy_postprocessor.json",
+            ]:
+                path = (
+                    cp
+                    / name
+                )
+
+                if not path.is_file():
+                    raise RuntimeError(
+                        f"Checkpoint missing "
+                        f"{path}"
+                    )
+
+                checkpoint_files.append(
+                    path
+                )
+
+        with checkpoint_hash_path.open(
+            "w",
+            encoding="utf-8",
+        ) as f:
+            for path in (
+                checkpoint_files
+            ):
+                f.write(
+                    f"{sha256_file(path)}  "
+                    f"{path.relative_to(ROOT)}"
+                    f"\n"
+                )
+
+        print()
+        print(
+            "training log:",
+            log_path,
+        )
+
+        print(
+            "metadata:",
+            metadata_path,
+        )
+
+        print(
+            "checkpoint hash manifest:",
+            checkpoint_hash_path,
+        )
+
+        print()
+        print(
+            "MATCHED-CONTROL "
+            "TRAINING COMPLETE"
+        )
+
+
+if __name__ == "__main__":
+    main()
