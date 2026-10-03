@@ -1,0 +1,81 @@
+benchmark:
+  schema_version: 1
+  id: pick_object_dense_x_v2_reference
+  status: reference_existing_experiment
+  instruction: Pick up the object.
+
+components:
+  task_config: configs/task/pick_object.yaml
+  scene_config: configs/scene/top_grasp.yaml
+  dataset_generator: scripts/generate_lerobot_train_dataset_dense_x_v2.py
+
+dataset:
+  repo_id: local/so101_pick_object_train_dense_x_100eps
+  root: results/lerobot_datasets/so101_pick_object_train_dense_x_100eps
+
+  recording_hz: 30
+  episode_duration_s: 7.0
+  frames_per_episode: 210
+
+  training_object_x_m:
+    - 0.220
+    - 0.230
+    - 0.240
+    - 0.250
+    - 0.260
+
+  variations_per_position: 20
+  total_episodes: 100
+
+  canonical_observation_keys:
+    - observation.state
+    - observation.images.top
+    - observation.images.wrist
+
+  action_dim: 6
+  state_dim: 6
+
+training:
+  shared_dataset: true
+  shared_instruction: true
+
+  policies:
+    smolvla:
+      role: student_candidate
+      config: configs/training/smolvla_baseline_dense_x_v2.json
+
+    pi05:
+      role: teacher_candidate
+      config: configs/training/pi05_teacher_dense_x_v2.json
+
+comparison:
+  require_same_dataset: true
+  require_same_training_seed: true
+  require_same_training_steps: true
+  require_same_action_dim: true
+  require_same_state_dim: true
+
+future_evaluation_contract:
+  paired_initial_conditions: true
+  paired_variations: true
+  paired_noise_seeds: true
+
+  failure_recording:
+    required: true
+    implementation_status: pending
+    required_fields:
+      - success
+      - failure_phase
+      - initial_condition
+      - variation_id
+      - noise_seed
+      - trajectory_reference
+
+legacy_reference:
+  dataset_config: configs/dataset/grasp_dataset.yaml
+
+  note: >
+    The legacy scene/dataset configs describe the earlier three-position
+    setup. The effective dense-x-v2 training distribution is defined in
+    this benchmark manifest and must not be silently inferred from those
+    legacy fields.
