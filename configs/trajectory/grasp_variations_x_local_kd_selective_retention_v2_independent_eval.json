@@ -1,0 +1,144 @@
+{
+  "id": "grasp_variations_x_local_kd_selective_retention_v2_independent_eval",
+  "sampling": {
+    "method": "independent_uniform",
+    "seed": 20270301,
+    "numpy_bit_generator": "PCG64",
+    "count": 10,
+    "resampling": false,
+    "draw_order_per_variation": [
+      "pregrasp_z_offset_m",
+      "five_home_joint_offsets_deg"
+    ]
+  },
+  "pairing": "The same ret00-ret09 variation IDs are reused at all nine object-x positions and all three policy-noise seeds.",
+  "joint_order": [
+    "shoulder_pan_joint",
+    "shoulder_lift_joint",
+    "elbow_flex_joint",
+    "wrist_flex_joint",
+    "wrist_roll_joint"
+  ],
+  "ranges": {
+    "home_joint_offset_deg": [
+      -2.0,
+      2.0
+    ],
+    "pregrasp_z_offset_m": [
+      -0.005,
+      0.005
+    ]
+  },
+  "variations": [
+    {
+      "id": "ret00",
+      "home_joint_offsets_deg": [
+        -0.2448621323082536,
+        -0.3175181085799834,
+        -0.7409054788022114,
+        0.4722673674901552,
+        1.342681176767269
+      ],
+      "pregrasp_z_offset_m": 0.0024863629163294773
+    },
+    {
+      "id": "ret01",
+      "home_joint_offsets_deg": [
+        1.7157389588063485,
+        0.8453439290131497,
+        -0.5038659497943199,
+        -1.7604353402026383,
+        1.0056658093297983
+      ],
+      "pregrasp_z_offset_m": 0.001211453393641997
+    },
+    {
+      "id": "ret02",
+      "home_joint_offsets_deg": [
+        -1.840692098472199,
+        -1.1614658551821115,
+        0.903728474262111,
+        0.4833122163018424,
+        -1.526676321281066
+      ],
+      "pregrasp_z_offset_m": 0.0011723027735118406
+    },
+    {
+      "id": "ret03",
+      "home_joint_offsets_deg": [
+        -1.2744761124388373,
+        -0.5903453031638133,
+        0.447256192845638,
+        0.2902880075856986,
+        1.9794704670522472
+      ],
+      "pregrasp_z_offset_m": 0.004688289368496328
+    },
+    {
+      "id": "ret04",
+      "home_joint_offsets_deg": [
+        -1.2582158271284496,
+        1.1089525936776012,
+        0.9840360322832056,
+        1.6048074961034189,
+        1.3080037898483865
+      ],
+      "pregrasp_z_offset_m": -0.00188510039658495
+    },
+    {
+      "id": "ret05",
+      "home_joint_offsets_deg": [
+        0.49620062164954515,
+        0.7766746584307667,
+        0.6665772256766114,
+        -1.3664919118087768,
+        0.34058289771220407
+      ],
+      "pregrasp_z_offset_m": -0.004139095076864219
+    },
+    {
+      "id": "ret06",
+      "home_joint_offsets_deg": [
+        -0.2518696261115587,
+        1.154942327120854,
+        1.2292980645587033,
+        1.8443874707257266,
+        1.69569100424027
+      ],
+      "pregrasp_z_offset_m": -0.0016825707773565246
+    },
+    {
+      "id": "ret07",
+      "home_joint_offsets_deg": [
+        -0.2442747070154767,
+        -1.4888962763785036,
+        0.2168614270264806,
+        0.33050655737516,
+        0.29702469581877633
+      ],
+      "pregrasp_z_offset_m": 0.0026463695195005407
+    },
+    {
+      "id": "ret08",
+      "home_joint_offsets_deg": [
+        1.4241642797626604,
+        0.06580590319492696,
+        -1.8890776716401794,
+        1.4652834258529377,
+        -0.128648615979583
+      ],
+      "pregrasp_z_offset_m": 0.0016496631142914131
+    },
+    {
+      "id": "ret09",
+      "home_joint_offsets_deg": [
+        0.2768606938208249,
+        1.3940917699339512,
+        -1.9421391516724866,
+        -1.7619805110605302,
+        0.519639352853555
+      ],
+      "pregrasp_z_offset_m": -0.0016103424004846822
+    }
+  ]
+}
