@@ -1,0 +1,53 @@
+{
+  "checkpoint": "/home/k-uryu/2026-graduation-thesis-2-uryu/outputs/train/smolvla_baseline_dense_x_v2/checkpoints/030000/pretrained_model",
+  "object_x_m": [
+    0.22,
+    0.225,
+    0.23,
+    0.235,
+    0.24,
+    0.245,
+    0.25,
+    0.255,
+    0.26
+  ],
+  "object_y_m": 0.0,
+  "training_object_y_m": [
+    0.0
+  ],
+  "y_position_type": "baseline_y",
+  "position_type_semantics": "position_type classifies object_x; y_position_type classifies object_y.",
+  "training_anchor_x_m": [
+    0.22,
+    0.23,
+    0.24,
+    0.25,
+    0.26
+  ],
+  "variation_ids": [
+    "cm00",
+    "cm01",
+    "cm02",
+    "cm03",
+    "cm04",
+    "cm05",
+    "cm06",
+    "cm07",
+    "cm08",
+    "cm09"
+  ],
+  "noise_seeds": [
+    20270121,
+    20270122,
+    20270123
+  ],
+  "noise_pairing": "For each noise seed, the RNG is reset at the start of every rollout, so all positions and variations receive the same sequence of chunk noises.",
+  "frames": 210,
+  "fps": 30.0,
+  "success_minimum_lift_m": 0.07,
+  "success_hold_duration_s": 0.5,
+  "execution_horizon": 50,
+  "script_or_ik_during_rollout": false,
+  "action_execution": "SmolVLA postprocessed action; clipped only to MuJoCo actuator ctrlrange.",
+  "completed_trials": 270
+}

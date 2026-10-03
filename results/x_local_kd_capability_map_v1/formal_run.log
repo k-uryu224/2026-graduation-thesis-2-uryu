@@ -1,0 +1,1227 @@
+=== CAPABILITY MAP V1 ===
+variations=cm00-cm09
+seeds=20270121-20270123
+
+========================================
+policy=frozen_smolvla
+========================================
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[transformers] Model config: pad_token_id must be `None` or an integer within the vocabulary (between 0 and 31999), got 128002. This may result in unexpected behavior.
+=== batch condition ===
+positions: [0.22, 0.225, 0.23, 0.235, 0.24, 0.245, 0.25, 0.255, 0.26]
+variations: 10
+seeds: [20270121, 20270122, 20270123]
+requested trials: 270
+already completed: 0
+
+=== load policy once ===
+Loading  HuggingFaceTB/SmolVLM2-500M-Video-Instruct weights ...
+Loading weights:   0%|          | 0/489 [00:00<?, ?it/s]Loading weights:   0%|          | 1/489 [00:03<29:16,  3.60s/it]Loading weights:   5%|▍         | 23/489 [00:03<00:58,  7.92it/s]Loading weights:   7%|▋         | 32/489 [00:04<00:42, 10.67it/s]Loading weights:   8%|▊         | 41/489 [00:04<00:33, 13.44it/s]Loading weights:  10%|▉         | 47/489 [00:04<00:28, 15.35it/s]Loading weights:  10%|█         | 51/489 [00:04<00:26, 16.67it/s]Loading weights:  11%|█▏        | 56/489 [00:05<00:24, 18.03it/s]Loading weights:  12%|█▏        | 59/489 [00:05<00:22, 19.05it/s]Loading weights:  13%|█▎        | 63/489 [00:05<00:20, 20.97it/s]Loading weights:  14%|█▍        | 69/489 [00:05<00:19, 21.17it/s]Loading weights:  15%|█▌        | 74/489 [00:05<00:16, 24.87it/s]Loading weights:  16%|█▌        | 78/489 [00:05<00:15, 26.18it/s]Loading weights:  17%|█▋        | 82/489 [00:06<00:16, 25.21it/s]Loading weights:  18%|█▊        | 86/489 [00:06<00:15, 25.29it/s]Loading weights:  19%|█▊        | 91/489 [00:06<00:16, 24.43it/s]Loading weights:  20%|█▉        | 96/489 [00:06<00:15, 25.74it/s]Loading weights:  21%|██        | 101/489 [00:06<00:14, 26.35it/s]Loading weights:  21%|██▏       | 104/489 [00:06<00:14, 26.63it/s]Loading weights:  23%|██▎       | 111/489 [00:07<00:12, 29.70it/s]Loading weights:  23%|██▎       | 114/489 [00:07<00:16, 22.56it/s]Loading weights:  25%|██▍       | 122/489 [00:07<00:11, 32.25it/s]Loading weights:  26%|██▌       | 126/489 [00:07<00:14, 24.74it/s]Loading weights:  27%|██▋       | 132/489 [00:08<00:14, 25.11it/s]Loading weights:  28%|██▊       | 137/489 [00:08<00:12, 27.53it/s]Loading weights:  29%|██▉       | 141/489 [00:08<00:15, 22.09it/s]Loading weights:  30%|███       | 147/489 [00:08<00:13, 25.34it/s]Loading weights:  31%|███       | 151/489 [00:08<00:16, 21.05it/s]Loading weights:  32%|███▏      | 158/489 [00:09<00:12, 25.69it/s]Loading weights:  33%|███▎      | 163/489 [00:09<00:11, 28.42it/s]Loading weights:  34%|███▍      | 168/489 [00:09<00:12, 25.58it/s]Loading weights:  36%|███▌      | 174/489 [00:09<00:12, 24.32it/s]Loading weights:  37%|███▋      | 181/489 [00:09<00:11, 27.85it/s]Loading weights:  38%|███▊      | 186/489 [00:10<00:12, 25.02it/s]Loading weights:  39%|███▉      | 192/489 [00:10<00:10, 27.06it/s]Loading weights:  40%|████      | 197/489 [00:10<00:09, 30.90it/s]Loading weights:  41%|████      | 201/489 [00:10<00:10, 28.77it/s]Loading weights:  42%|████▏     | 205/489 [00:10<00:13, 21.61it/s]Loading weights:  44%|████▎     | 213/489 [00:11<00:10, 26.66it/s]Loading weights:  44%|████▍     | 217/489 [00:11<00:11, 23.50it/s]Loading weights:  46%|████▌     | 223/489 [00:11<00:11, 23.60it/s]Loading weights:  47%|████▋     | 231/489 [00:11<00:09, 27.50it/s]Loading weights:  49%|████▉     | 239/489 [00:12<00:09, 26.85it/s]Loading weights:  50%|████▉     | 244/489 [00:12<00:08, 28.12it/s]Loading weights:  51%|█████     | 249/489 [00:12<00:08, 27.99it/s]Loading weights:  52%|█████▏    | 252/489 [00:12<00:08, 27.08it/s]Loading weights:  53%|█████▎    | 258/489 [00:12<00:09, 25.13it/s]Loading weights:  54%|█████▍    | 263/489 [00:13<00:08, 27.77it/s]Loading weights:  55%|█████▍    | 267/489 [00:13<00:10, 20.45it/s]Loading weights:  56%|█████▋    | 276/489 [00:13<00:08, 26.45it/s]Loading weights:  57%|█████▋    | 280/489 [00:13<00:07, 27.71it/s]Loading weights:  58%|█████▊    | 285/489 [00:13<00:08, 25.11it/s]Loading weights:  62%|██████▏   | 301/489 [00:14<00:05, 36.67it/s]Loading weights:  64%|██████▍   | 312/489 [00:14<00:03, 45.64it/s]Loading weights:  65%|██████▌   | 319/489 [00:14<00:04, 37.60it/s]Loading weights:  68%|██████▊   | 333/489 [00:14<00:03, 48.67it/s]Loading weights:  71%|███████▏  | 349/489 [00:15<00:02, 52.32it/s]Loading weights:  73%|███████▎  | 359/489 [00:15<00:02, 52.46it/s]Loading weights:  75%|███████▌  | 369/489 [00:15<00:02, 46.21it/s]Loading weights:  79%|███████▉  | 386/489 [00:15<00:01, 63.21it/s]Loading weights:  81%|████████  | 394/489 [00:15<00:01, 63.29it/s]Loading weights:  82%|████████▏ | 402/489 [00:15<00:01, 65.89it/s]Loading weights:  84%|████████▍ | 413/489 [00:16<00:01, 59.95it/s]Loading weights:  87%|████████▋ | 423/489 [00:16<00:01, 63.19it/s]Loading weights:  88%|████████▊ | 431/489 [00:16<00:00, 64.92it/s]Loading weights:  91%|█████████ | 445/489 [00:16<00:00, 64.38it/s]Loading weights:  92%|█████████▏| 452/489 [00:16<00:00, 60.09it/s]Loading weights:  95%|█████████▍| 463/489 [00:16<00:00, 58.08it/s]Loading weights:  96%|█████████▌| 469/489 [00:17<00:00, 53.63it/s]Loading weights: 100%|██████████| 489/489 [00:17<00:00, 28.43it/s]
+Reducing the number of VLM layers to 16 ...
+Loading weights from local directory
+[0001] seed=20270121 cm00 x=0.220 success=1 max_lift=101.4mm clips=3
+[0002] seed=20270121 cm00 x=0.225 success=1 max_lift=103.3mm clips=7
+[0003] seed=20270121 cm00 x=0.230 success=1 max_lift=101.9mm clips=11
+[0004] seed=20270121 cm00 x=0.235 success=0 max_lift=25.1mm clips=66
+[0005] seed=20270121 cm00 x=0.240 success=1 max_lift=102.1mm clips=24
+[0006] seed=20270121 cm00 x=0.245 success=1 max_lift=101.4mm clips=14
+[0007] seed=20270121 cm00 x=0.250 success=1 max_lift=100.1mm clips=21
+[0008] seed=20270121 cm00 x=0.255 success=1 max_lift=99.2mm clips=8
+[0009] seed=20270121 cm00 x=0.260 success=1 max_lift=98.2mm clips=8
+[0010] seed=20270121 cm01 x=0.220 success=1 max_lift=100.4mm clips=1
+[0011] seed=20270121 cm01 x=0.225 success=1 max_lift=99.9mm clips=29
+[0012] seed=20270121 cm01 x=0.230 success=1 max_lift=100.4mm clips=6
+[0013] seed=20270121 cm01 x=0.235 success=1 max_lift=101.9mm clips=8
+[0014] seed=20270121 cm01 x=0.240 success=1 max_lift=100.6mm clips=9
+[0015] seed=20270121 cm01 x=0.245 success=1 max_lift=99.6mm clips=2
+[0016] seed=20270121 cm01 x=0.250 success=1 max_lift=99.1mm clips=6
+[0017] seed=20270121 cm01 x=0.255 success=1 max_lift=96.7mm clips=9
+[0018] seed=20270121 cm01 x=0.260 success=1 max_lift=96.1mm clips=30
+[0019] seed=20270121 cm02 x=0.220 success=1 max_lift=99.2mm clips=33
+[0020] seed=20270121 cm02 x=0.225 success=1 max_lift=102.6mm clips=45
+[0021] seed=20270121 cm02 x=0.230 success=1 max_lift=100.3mm clips=51
+[0022] seed=20270121 cm02 x=0.235 success=1 max_lift=100.1mm clips=46
+[0023] seed=20270121 cm02 x=0.240 success=1 max_lift=98.9mm clips=49
+[0024] seed=20270121 cm02 x=0.245 success=0 max_lift=9.5mm clips=118
+[0025] seed=20270121 cm02 x=0.250 success=0 max_lift=12.9mm clips=116
+[0026] seed=20270121 cm02 x=0.255 success=0 max_lift=12.3mm clips=121
+[0027] seed=20270121 cm02 x=0.260 success=0 max_lift=18.5mm clips=133
+[0028] seed=20270121 cm03 x=0.220 success=1 max_lift=103.6mm clips=42
+[0029] seed=20270121 cm03 x=0.225 success=0 max_lift=11.9mm clips=97
+[0030] seed=20270121 cm03 x=0.230 success=1 max_lift=101.9mm clips=52
+[0031] seed=20270121 cm03 x=0.235 success=1 max_lift=101.5mm clips=35
+[0032] seed=20270121 cm03 x=0.240 success=1 max_lift=99.3mm clips=38
+[0033] seed=20270121 cm03 x=0.245 success=1 max_lift=101.5mm clips=35
+[0034] seed=20270121 cm03 x=0.250 success=1 max_lift=102.7mm clips=38
+[0035] seed=20270121 cm03 x=0.255 success=1 max_lift=102.0mm clips=44
+[0036] seed=20270121 cm03 x=0.260 success=1 max_lift=98.8mm clips=46
+[0037] seed=20270121 cm04 x=0.220 success=1 max_lift=97.5mm clips=61
+[0038] seed=20270121 cm04 x=0.225 success=1 max_lift=96.0mm clips=47
+[0039] seed=20270121 cm04 x=0.230 success=0 max_lift=20.1mm clips=103
+[0040] seed=20270121 cm04 x=0.235 success=0 max_lift=7.9mm clips=99
+[0041] seed=20270121 cm04 x=0.240 success=0 max_lift=12.7mm clips=94
+[0042] seed=20270121 cm04 x=0.245 success=0 max_lift=10.6mm clips=93
+[0043] seed=20270121 cm04 x=0.250 success=0 max_lift=12.9mm clips=95
+[0044] seed=20270121 cm04 x=0.255 success=0 max_lift=11.6mm clips=92
+[0045] seed=20270121 cm04 x=0.260 success=0 max_lift=11.7mm clips=95
+[0046] seed=20270121 cm05 x=0.220 success=1 max_lift=103.3mm clips=37
+[0047] seed=20270121 cm05 x=0.225 success=0 max_lift=1.8mm clips=90
+[0048] seed=20270121 cm05 x=0.230 success=0 max_lift=-0.1mm clips=72
+[0049] seed=20270121 cm05 x=0.235 success=0 max_lift=0.0mm clips=72
+[0050] seed=20270121 cm05 x=0.240 success=0 max_lift=0.1mm clips=69
+[0051] seed=20270121 cm05 x=0.245 success=0 max_lift=1.2mm clips=57
+[0052] seed=20270121 cm05 x=0.250 success=1 max_lift=96.5mm clips=31
+[0053] seed=20270121 cm05 x=0.255 success=1 max_lift=102.8mm clips=36
+[0054] seed=20270121 cm05 x=0.260 success=1 max_lift=102.1mm clips=33
+[0055] seed=20270121 cm06 x=0.220 success=1 max_lift=101.6mm clips=23
+[0056] seed=20270121 cm06 x=0.225 success=0 max_lift=-0.1mm clips=80
+[0057] seed=20270121 cm06 x=0.230 success=0 max_lift=2.4mm clips=82
+[0058] seed=20270121 cm06 x=0.235 success=0 max_lift=1.2mm clips=79
+[0059] seed=20270121 cm06 x=0.240 success=0 max_lift=1.1mm clips=77
+[0060] seed=20270121 cm06 x=0.245 success=1 max_lift=95.8mm clips=19
+[0061] seed=20270121 cm06 x=0.250 success=1 max_lift=101.7mm clips=24
+[0062] seed=20270121 cm06 x=0.255 success=1 max_lift=102.0mm clips=22
+[0063] seed=20270121 cm06 x=0.260 success=1 max_lift=99.9mm clips=35
+[0064] seed=20270121 cm07 x=0.220 success=1 max_lift=98.4mm clips=28
+[0065] seed=20270121 cm07 x=0.225 success=1 max_lift=97.5mm clips=34
+[0066] seed=20270121 cm07 x=0.230 success=1 max_lift=95.5mm clips=28
+[0067] seed=20270121 cm07 x=0.235 success=0 max_lift=4.1mm clips=93
+[0068] seed=20270121 cm07 x=0.240 success=0 max_lift=4.4mm clips=99
+[0069] seed=20270121 cm07 x=0.245 success=0 max_lift=12.3mm clips=90
+[0070] seed=20270121 cm07 x=0.250 success=0 max_lift=9.0mm clips=88
+[0071] seed=20270121 cm07 x=0.255 success=0 max_lift=10.0mm clips=99
+[0072] seed=20270121 cm07 x=0.260 success=0 max_lift=12.3mm clips=100
+[0073] seed=20270121 cm08 x=0.220 success=1 max_lift=97.6mm clips=18
+[0074] seed=20270121 cm08 x=0.225 success=1 max_lift=98.6mm clips=42
+[0075] seed=20270121 cm08 x=0.230 success=1 max_lift=96.2mm clips=21
+[0076] seed=20270121 cm08 x=0.235 success=0 max_lift=21.8mm clips=80
+[0077] seed=20270121 cm08 x=0.240 success=0 max_lift=7.2mm clips=71
+[0078] seed=20270121 cm08 x=0.245 success=0 max_lift=12.9mm clips=80
+[0079] seed=20270121 cm08 x=0.250 success=0 max_lift=14.0mm clips=77
+[0080] seed=20270121 cm08 x=0.255 success=0 max_lift=10.2mm clips=76
+[0081] seed=20270121 cm08 x=0.260 success=0 max_lift=13.6mm clips=68
+[0082] seed=20270121 cm09 x=0.220 success=1 max_lift=103.9mm clips=6
+[0083] seed=20270121 cm09 x=0.225 success=1 max_lift=102.5mm clips=10
+[0084] seed=20270121 cm09 x=0.230 success=0 max_lift=14.1mm clips=23
+[0085] seed=20270121 cm09 x=0.235 success=0 max_lift=-0.0mm clips=18
+[0086] seed=20270121 cm09 x=0.240 success=0 max_lift=0.1mm clips=12
+[0087] seed=20270121 cm09 x=0.245 success=0 max_lift=2.7mm clips=12
+[0088] seed=20270121 cm09 x=0.250 success=0 max_lift=7.1mm clips=14
+[0089] seed=20270121 cm09 x=0.255 success=1 max_lift=103.0mm clips=4
+[0090] seed=20270121 cm09 x=0.260 success=1 max_lift=99.2mm clips=3
+[0091] seed=20270122 cm00 x=0.220 success=1 max_lift=102.7mm clips=10
+[0092] seed=20270122 cm00 x=0.225 success=1 max_lift=102.9mm clips=8
+[0093] seed=20270122 cm00 x=0.230 success=1 max_lift=99.5mm clips=14
+[0094] seed=20270122 cm00 x=0.235 success=0 max_lift=11.3mm clips=61
+[0095] seed=20270122 cm00 x=0.240 success=1 max_lift=99.4mm clips=6
+[0096] seed=20270122 cm00 x=0.245 success=1 max_lift=102.9mm clips=17
+[0097] seed=20270122 cm00 x=0.250 success=1 max_lift=101.6mm clips=10
+[0098] seed=20270122 cm00 x=0.255 success=1 max_lift=99.8mm clips=15
+[0099] seed=20270122 cm00 x=0.260 success=1 max_lift=98.7mm clips=2
+[0100] seed=20270122 cm01 x=0.220 success=1 max_lift=102.7mm clips=12
+[0101] seed=20270122 cm01 x=0.225 success=1 max_lift=99.8mm clips=32
+[0102] seed=20270122 cm01 x=0.230 success=1 max_lift=102.6mm clips=13
+[0103] seed=20270122 cm01 x=0.235 success=1 max_lift=103.0mm clips=15
+[0104] seed=20270122 cm01 x=0.240 success=1 max_lift=103.3mm clips=31
+[0105] seed=20270122 cm01 x=0.245 success=1 max_lift=101.5mm clips=39
+[0106] seed=20270122 cm01 x=0.250 success=1 max_lift=99.2mm clips=13
+[0107] seed=20270122 cm01 x=0.255 success=1 max_lift=98.7mm clips=13
+[0108] seed=20270122 cm01 x=0.260 success=1 max_lift=94.8mm clips=15
+[0109] seed=20270122 cm02 x=0.220 success=1 max_lift=98.1mm clips=39
+[0110] seed=20270122 cm02 x=0.225 success=1 max_lift=102.8mm clips=49
+[0111] seed=20270122 cm02 x=0.230 success=1 max_lift=101.6mm clips=60
+[0112] seed=20270122 cm02 x=0.235 success=1 max_lift=102.0mm clips=65
+[0113] seed=20270122 cm02 x=0.240 success=1 max_lift=101.5mm clips=63
+[0114] seed=20270122 cm02 x=0.245 success=1 max_lift=97.4mm clips=79
+[0115] seed=20270122 cm02 x=0.250 success=0 max_lift=32.8mm clips=131
+[0116] seed=20270122 cm02 x=0.255 success=0 max_lift=8.1mm clips=139
+[0117] seed=20270122 cm02 x=0.260 success=1 max_lift=97.6mm clips=86
+[0118] seed=20270122 cm03 x=0.220 success=1 max_lift=103.2mm clips=47
+[0119] seed=20270122 cm03 x=0.225 success=1 max_lift=98.5mm clips=48
+[0120] seed=20270122 cm03 x=0.230 success=1 max_lift=99.6mm clips=50
+[0121] seed=20270122 cm03 x=0.235 success=0 max_lift=10.5mm clips=105
+[0122] seed=20270122 cm03 x=0.240 success=0 max_lift=6.7mm clips=98
+[0123] seed=20270122 cm03 x=0.245 success=1 max_lift=102.2mm clips=53
+[0124] seed=20270122 cm03 x=0.250 success=1 max_lift=102.6mm clips=49
+[0125] seed=20270122 cm03 x=0.255 success=1 max_lift=103.5mm clips=46
+[0126] seed=20270122 cm03 x=0.260 success=1 max_lift=101.5mm clips=57
+[0127] seed=20270122 cm04 x=0.220 success=1 max_lift=97.2mm clips=52
+[0128] seed=20270122 cm04 x=0.225 success=1 max_lift=97.7mm clips=45
+[0129] seed=20270122 cm04 x=0.230 success=1 max_lift=95.0mm clips=59
+[0130] seed=20270122 cm04 x=0.235 success=0 max_lift=-0.1mm clips=103
+[0131] seed=20270122 cm04 x=0.240 success=0 max_lift=3.5mm clips=104
+[0132] seed=20270122 cm04 x=0.245 success=0 max_lift=12.4mm clips=117
+[0133] seed=20270122 cm04 x=0.250 success=0 max_lift=13.1mm clips=120
+[0134] seed=20270122 cm04 x=0.255 success=0 max_lift=9.4mm clips=124
+[0135] seed=20270122 cm04 x=0.260 success=0 max_lift=13.8mm clips=113
+[0136] seed=20270122 cm05 x=0.220 success=1 max_lift=103.6mm clips=36
+[0137] seed=20270122 cm05 x=0.225 success=0 max_lift=1.5mm clips=99
+[0138] seed=20270122 cm05 x=0.230 success=0 max_lift=12.6mm clips=57
+[0139] seed=20270122 cm05 x=0.235 success=0 max_lift=5.6mm clips=74
+[0140] seed=20270122 cm05 x=0.240 success=0 max_lift=-0.1mm clips=67
+[0141] seed=20270122 cm05 x=0.245 success=0 max_lift=2.6mm clips=57
+[0142] seed=20270122 cm05 x=0.250 success=0 max_lift=10.9mm clips=63
+[0143] seed=20270122 cm05 x=0.255 success=1 max_lift=102.4mm clips=40
+[0144] seed=20270122 cm05 x=0.260 success=1 max_lift=103.0mm clips=40
+[0145] seed=20270122 cm06 x=0.220 success=1 max_lift=100.2mm clips=46
+[0146] seed=20270122 cm06 x=0.225 success=0 max_lift=-0.1mm clips=99
+[0147] seed=20270122 cm06 x=0.230 success=0 max_lift=0.5mm clips=94
+[0148] seed=20270122 cm06 x=0.235 success=0 max_lift=1.6mm clips=80
+[0149] seed=20270122 cm06 x=0.240 success=0 max_lift=0.0mm clips=74
+[0150] seed=20270122 cm06 x=0.245 success=0 max_lift=3.8mm clips=75
+[0151] seed=20270122 cm06 x=0.250 success=1 max_lift=100.6mm clips=46
+[0152] seed=20270122 cm06 x=0.255 success=1 max_lift=103.6mm clips=40
+[0153] seed=20270122 cm06 x=0.260 success=1 max_lift=101.5mm clips=53
+[0154] seed=20270122 cm07 x=0.220 success=1 max_lift=98.0mm clips=35
+[0155] seed=20270122 cm07 x=0.225 success=1 max_lift=98.0mm clips=35
+[0156] seed=20270122 cm07 x=0.230 success=1 max_lift=95.0mm clips=26
+[0157] seed=20270122 cm07 x=0.235 success=0 max_lift=22.6mm clips=93
+[0158] seed=20270122 cm07 x=0.240 success=0 max_lift=2.6mm clips=93
+[0159] seed=20270122 cm07 x=0.245 success=0 max_lift=12.1mm clips=90
+[0160] seed=20270122 cm07 x=0.250 success=0 max_lift=12.0mm clips=98
+[0161] seed=20270122 cm07 x=0.255 success=0 max_lift=12.4mm clips=106
+[0162] seed=20270122 cm07 x=0.260 success=0 max_lift=13.2mm clips=103
+[0163] seed=20270122 cm08 x=0.220 success=1 max_lift=98.8mm clips=44
+[0164] seed=20270122 cm08 x=0.225 success=1 max_lift=99.4mm clips=54
+[0165] seed=20270122 cm08 x=0.230 success=1 max_lift=96.3mm clips=38
+[0166] seed=20270122 cm08 x=0.235 success=1 max_lift=93.7mm clips=55
+[0167] seed=20270122 cm08 x=0.240 success=0 max_lift=11.1mm clips=96
+[0168] seed=20270122 cm08 x=0.245 success=0 max_lift=13.2mm clips=101
+[0169] seed=20270122 cm08 x=0.250 success=0 max_lift=13.2mm clips=95
+[0170] seed=20270122 cm08 x=0.255 success=0 max_lift=10.2mm clips=102
+[0171] seed=20270122 cm08 x=0.260 success=0 max_lift=11.8mm clips=96
+[0172] seed=20270122 cm09 x=0.220 success=1 max_lift=102.3mm clips=2
+[0173] seed=20270122 cm09 x=0.225 success=1 max_lift=103.0mm clips=9
+[0174] seed=20270122 cm09 x=0.230 success=0 max_lift=1.2mm clips=45
+[0175] seed=20270122 cm09 x=0.235 success=0 max_lift=0.1mm clips=27
+[0176] seed=20270122 cm09 x=0.240 success=0 max_lift=-0.1mm clips=12
+[0177] seed=20270122 cm09 x=0.245 success=0 max_lift=0.8mm clips=12
+[0178] seed=20270122 cm09 x=0.250 success=0 max_lift=2.6mm clips=12
+[0179] seed=20270122 cm09 x=0.255 success=1 max_lift=102.1mm clips=2
+[0180] seed=20270122 cm09 x=0.260 success=1 max_lift=102.7mm clips=1
+[0181] seed=20270123 cm00 x=0.220 success=1 max_lift=102.8mm clips=16
+[0182] seed=20270123 cm00 x=0.225 success=0 max_lift=1.2mm clips=65
+[0183] seed=20270123 cm00 x=0.230 success=1 max_lift=98.8mm clips=31
+[0184] seed=20270123 cm00 x=0.235 success=0 max_lift=1.2mm clips=65
+[0185] seed=20270123 cm00 x=0.240 success=1 max_lift=100.3mm clips=13
+[0186] seed=20270123 cm00 x=0.245 success=1 max_lift=102.9mm clips=37
+[0187] seed=20270123 cm00 x=0.250 success=1 max_lift=101.4mm clips=29
+[0188] seed=20270123 cm00 x=0.255 success=1 max_lift=100.7mm clips=21
+[0189] seed=20270123 cm00 x=0.260 success=1 max_lift=99.7mm clips=29
+[0190] seed=20270123 cm01 x=0.220 success=1 max_lift=100.6mm clips=18
+[0191] seed=20270123 cm01 x=0.225 success=1 max_lift=100.5mm clips=36
+[0192] seed=20270123 cm01 x=0.230 success=1 max_lift=101.8mm clips=31
+[0193] seed=20270123 cm01 x=0.235 success=1 max_lift=102.6mm clips=38
+[0194] seed=20270123 cm01 x=0.240 success=1 max_lift=103.0mm clips=36
+[0195] seed=20270123 cm01 x=0.245 success=1 max_lift=101.5mm clips=59
+[0196] seed=20270123 cm01 x=0.250 success=1 max_lift=100.0mm clips=35
+[0197] seed=20270123 cm01 x=0.255 success=1 max_lift=99.9mm clips=21
+[0198] seed=20270123 cm01 x=0.260 success=1 max_lift=96.0mm clips=19
+[0199] seed=20270123 cm02 x=0.220 success=1 max_lift=98.8mm clips=68
+[0200] seed=20270123 cm02 x=0.225 success=1 max_lift=101.7mm clips=75
+[0201] seed=20270123 cm02 x=0.230 success=1 max_lift=99.3mm clips=72
+[0202] seed=20270123 cm02 x=0.235 success=1 max_lift=101.2mm clips=55
+[0203] seed=20270123 cm02 x=0.240 success=1 max_lift=97.1mm clips=65
+[0204] seed=20270123 cm02 x=0.245 success=1 max_lift=96.2mm clips=72
+[0205] seed=20270123 cm02 x=0.250 success=0 max_lift=5.5mm clips=144
+[0206] seed=20270123 cm02 x=0.255 success=0 max_lift=3.4mm clips=148
+[0207] seed=20270123 cm02 x=0.260 success=1 max_lift=95.2mm clips=122
+[0208] seed=20270123 cm03 x=0.220 success=1 max_lift=103.7mm clips=56
+[0209] seed=20270123 cm03 x=0.225 success=0 max_lift=2.0mm clips=111
+[0210] seed=20270123 cm03 x=0.230 success=1 max_lift=101.2mm clips=61
+[0211] seed=20270123 cm03 x=0.235 success=0 max_lift=2.2mm clips=111
+[0212] seed=20270123 cm03 x=0.240 success=0 max_lift=6.6mm clips=115
+[0213] seed=20270123 cm03 x=0.245 success=0 max_lift=10.6mm clips=113
+[0214] seed=20270123 cm03 x=0.250 success=1 max_lift=102.4mm clips=58
+[0215] seed=20270123 cm03 x=0.255 success=1 max_lift=102.1mm clips=62
+[0216] seed=20270123 cm03 x=0.260 success=1 max_lift=99.7mm clips=79
+[0217] seed=20270123 cm04 x=0.220 success=1 max_lift=97.6mm clips=79
+[0218] seed=20270123 cm04 x=0.225 success=1 max_lift=97.0mm clips=62
+[0219] seed=20270123 cm04 x=0.230 success=0 max_lift=9.6mm clips=116
+[0220] seed=20270123 cm04 x=0.235 success=0 max_lift=8.0mm clips=114
+[0221] seed=20270123 cm04 x=0.240 success=0 max_lift=12.5mm clips=112
+[0222] seed=20270123 cm04 x=0.245 success=0 max_lift=12.7mm clips=118
+[0223] seed=20270123 cm04 x=0.250 success=0 max_lift=12.6mm clips=115
+[0224] seed=20270123 cm04 x=0.255 success=0 max_lift=13.7mm clips=112
+[0225] seed=20270123 cm04 x=0.260 success=0 max_lift=13.6mm clips=109
+[0226] seed=20270123 cm05 x=0.220 success=1 max_lift=101.8mm clips=38
+[0227] seed=20270123 cm05 x=0.225 success=0 max_lift=2.1mm clips=97
+[0228] seed=20270123 cm05 x=0.230 success=0 max_lift=11.5mm clips=59
+[0229] seed=20270123 cm05 x=0.235 success=0 max_lift=5.2mm clips=76
+[0230] seed=20270123 cm05 x=0.240 success=0 max_lift=-0.1mm clips=70
+[0231] seed=20270123 cm05 x=0.245 success=0 max_lift=1.8mm clips=68
+[0232] seed=20270123 cm05 x=0.250 success=1 max_lift=100.0mm clips=40
+[0233] seed=20270123 cm05 x=0.255 success=1 max_lift=102.2mm clips=45
+[0234] seed=20270123 cm05 x=0.260 success=1 max_lift=101.8mm clips=40
+[0235] seed=20270123 cm06 x=0.220 success=1 max_lift=99.0mm clips=44
+[0236] seed=20270123 cm06 x=0.225 success=0 max_lift=1.5mm clips=88
+[0237] seed=20270123 cm06 x=0.230 success=0 max_lift=2.8mm clips=93
+[0238] seed=20270123 cm06 x=0.235 success=0 max_lift=-0.1mm clips=90
+[0239] seed=20270123 cm06 x=0.240 success=0 max_lift=2.7mm clips=87
+[0240] seed=20270123 cm06 x=0.245 success=0 max_lift=2.2mm clips=81
+[0241] seed=20270123 cm06 x=0.250 success=1 max_lift=98.0mm clips=42
+[0242] seed=20270123 cm06 x=0.255 success=1 max_lift=102.8mm clips=56
+[0243] seed=20270123 cm06 x=0.260 success=1 max_lift=100.7mm clips=60
+[0244] seed=20270123 cm07 x=0.220 success=1 max_lift=98.0mm clips=58
+[0245] seed=20270123 cm07 x=0.225 success=1 max_lift=98.1mm clips=60
+[0246] seed=20270123 cm07 x=0.230 success=0 max_lift=31.8mm clips=113
+[0247] seed=20270123 cm07 x=0.235 success=0 max_lift=5.9mm clips=112
+[0248] seed=20270123 cm07 x=0.240 success=0 max_lift=11.1mm clips=105
+[0249] seed=20270123 cm07 x=0.245 success=0 max_lift=0.4mm clips=108
+[0250] seed=20270123 cm07 x=0.250 success=0 max_lift=11.5mm clips=106
+[0251] seed=20270123 cm07 x=0.255 success=0 max_lift=13.5mm clips=123
+[0252] seed=20270123 cm07 x=0.260 success=0 max_lift=11.8mm clips=127
+[0253] seed=20270123 cm08 x=0.220 success=1 max_lift=99.6mm clips=41
+[0254] seed=20270123 cm08 x=0.225 success=1 max_lift=99.0mm clips=43
+[0255] seed=20270123 cm08 x=0.230 success=1 max_lift=98.1mm clips=41
+[0256] seed=20270123 cm08 x=0.235 success=1 max_lift=95.3mm clips=56
+[0257] seed=20270123 cm08 x=0.240 success=0 max_lift=0.6mm clips=112
+[0258] seed=20270123 cm08 x=0.245 success=0 max_lift=12.8mm clips=110
+[0259] seed=20270123 cm08 x=0.250 success=0 max_lift=9.8mm clips=108
+[0260] seed=20270123 cm08 x=0.255 success=0 max_lift=9.9mm clips=96
+[0261] seed=20270123 cm08 x=0.260 success=0 max_lift=11.1mm clips=104
+[0262] seed=20270123 cm09 x=0.220 success=1 max_lift=102.0mm clips=7
+[0263] seed=20270123 cm09 x=0.225 success=1 max_lift=102.1mm clips=21
+[0264] seed=20270123 cm09 x=0.230 success=0 max_lift=2.7mm clips=55
+[0265] seed=20270123 cm09 x=0.235 success=0 max_lift=0.5mm clips=28
+[0266] seed=20270123 cm09 x=0.240 success=0 max_lift=-0.1mm clips=16
+[0267] seed=20270123 cm09 x=0.245 success=0 max_lift=0.6mm clips=14
+[0268] seed=20270123 cm09 x=0.250 success=0 max_lift=2.2mm clips=14
+[0269] seed=20270123 cm09 x=0.255 success=1 max_lift=100.1mm clips=6
+[0270] seed=20270123 cm09 x=0.260 success=1 max_lift=100.8mm clips=8
+
+=== position summary ===
+x=0.220 y=0.000 train_anchor         baseline_y  30/ 30 rate=1.000 max_lift_mean=100.6mm
+x=0.225 y=0.000 unseen_interpolation baseline_y  21/ 30 rate=0.700 max_lift_mean=70.8mm
+x=0.230 y=0.000 train_anchor         baseline_y  18/ 30 rate=0.600 max_lift_mean=63.1mm
+x=0.235 y=0.000 unseen_interpolation baseline_y   9/ 30 rate=0.300 max_lift_mean=34.5mm
+x=0.240 y=0.000 train_anchor         baseline_y  10/ 30 rate=0.333 max_lift_mean=36.3mm
+x=0.245 y=0.000 unseen_interpolation baseline_y  11/ 30 rate=0.367 max_lift_mean=41.3mm
+x=0.250 y=0.000 train_anchor         baseline_y  14/ 30 rate=0.467 max_lift_mean=52.9mm
+x=0.255 y=0.000 unseen_interpolation baseline_y  18/ 30 rate=0.600 max_lift_mean=64.9mm
+x=0.260 y=0.000 train_anchor         baseline_y  20/ 30 rate=0.667 max_lift_mean=70.6mm
+
+completed trials: 270
+trial summary: /home/k-uryu/2026-graduation-thesis-2-uryu/results/x_local_kd_capability_map_v1/formal/frozen_smolvla/trial_summary.csv
+position summary: /home/k-uryu/2026-graduation-thesis-2-uryu/results/x_local_kd_capability_map_v1/formal/frozen_smolvla/position_summary.csv
+
+SMOLVLA CLOSED-LOOP BATCH EVALUATION PASSED
+
+========================================
+policy=matched_control_15
+========================================
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[transformers] Model config: pad_token_id must be `None` or an integer within the vocabulary (between 0 and 31999), got 128002. This may result in unexpected behavior.
+=== batch condition ===
+positions: [0.22, 0.225, 0.23, 0.235, 0.24, 0.245, 0.25, 0.255, 0.26]
+variations: 10
+seeds: [20270121, 20270122, 20270123]
+requested trials: 270
+already completed: 0
+
+=== load policy once ===
+Loading  HuggingFaceTB/SmolVLM2-500M-Video-Instruct weights ...
+Loading weights:   0%|          | 0/489 [00:00<?, ?it/s]Loading weights: 100%|██████████| 489/489 [00:00<00:00, 7072.61it/s]
+Reducing the number of VLM layers to 16 ...
+Loading weights from local directory
+[0001] seed=20270121 cm00 x=0.220 success=1 max_lift=102.3mm clips=9
+[0002] seed=20270121 cm00 x=0.225 success=1 max_lift=98.2mm clips=8
+[0003] seed=20270121 cm00 x=0.230 success=1 max_lift=102.2mm clips=19
+[0004] seed=20270121 cm00 x=0.235 success=1 max_lift=100.7mm clips=7
+[0005] seed=20270121 cm00 x=0.240 success=1 max_lift=103.2mm clips=24
+[0006] seed=20270121 cm00 x=0.245 success=1 max_lift=102.3mm clips=20
+[0007] seed=20270121 cm00 x=0.250 success=1 max_lift=100.7mm clips=27
+[0008] seed=20270121 cm00 x=0.255 success=1 max_lift=99.0mm clips=18
+[0009] seed=20270121 cm00 x=0.260 success=1 max_lift=99.4mm clips=4
+[0010] seed=20270121 cm01 x=0.220 success=1 max_lift=101.1mm clips=8
+[0011] seed=20270121 cm01 x=0.225 success=1 max_lift=100.5mm clips=13
+[0012] seed=20270121 cm01 x=0.230 success=1 max_lift=101.1mm clips=15
+[0013] seed=20270121 cm01 x=0.235 success=1 max_lift=102.1mm clips=14
+[0014] seed=20270121 cm01 x=0.240 success=1 max_lift=102.4mm clips=16
+[0015] seed=20270121 cm01 x=0.245 success=1 max_lift=100.3mm clips=22
+[0016] seed=20270121 cm01 x=0.250 success=1 max_lift=99.0mm clips=5
+[0017] seed=20270121 cm01 x=0.255 success=1 max_lift=97.9mm clips=8
+[0018] seed=20270121 cm01 x=0.260 success=1 max_lift=95.9mm clips=16
+[0019] seed=20270121 cm02 x=0.220 success=1 max_lift=100.4mm clips=41
+[0020] seed=20270121 cm02 x=0.225 success=1 max_lift=103.2mm clips=47
+[0021] seed=20270121 cm02 x=0.230 success=1 max_lift=101.3mm clips=46
+[0022] seed=20270121 cm02 x=0.235 success=1 max_lift=101.5mm clips=54
+[0023] seed=20270121 cm02 x=0.240 success=1 max_lift=99.4mm clips=63
+[0024] seed=20270121 cm02 x=0.245 success=1 max_lift=95.4mm clips=66
+[0025] seed=20270121 cm02 x=0.250 success=0 max_lift=7.9mm clips=137
+[0026] seed=20270121 cm02 x=0.255 success=0 max_lift=13.0mm clips=132
+[0027] seed=20270121 cm02 x=0.260 success=1 max_lift=96.9mm clips=80
+[0028] seed=20270121 cm03 x=0.220 success=1 max_lift=103.5mm clips=37
+[0029] seed=20270121 cm03 x=0.225 success=1 max_lift=100.8mm clips=39
+[0030] seed=20270121 cm03 x=0.230 success=1 max_lift=101.9mm clips=43
+[0031] seed=20270121 cm03 x=0.235 success=0 max_lift=1.7mm clips=95
+[0032] seed=20270121 cm03 x=0.240 success=1 max_lift=96.2mm clips=42
+[0033] seed=20270121 cm03 x=0.245 success=0 max_lift=4.7mm clips=98
+[0034] seed=20270121 cm03 x=0.250 success=1 max_lift=102.1mm clips=41
+[0035] seed=20270121 cm03 x=0.255 success=1 max_lift=102.9mm clips=39
+[0036] seed=20270121 cm03 x=0.260 success=1 max_lift=100.1mm clips=42
+[0037] seed=20270121 cm04 x=0.220 success=1 max_lift=97.4mm clips=63
+[0038] seed=20270121 cm04 x=0.225 success=1 max_lift=97.5mm clips=46
+[0039] seed=20270121 cm04 x=0.230 success=0 max_lift=76.3mm clips=89
+[0040] seed=20270121 cm04 x=0.235 success=0 max_lift=85.5mm clips=53
+[0041] seed=20270121 cm04 x=0.240 success=0 max_lift=12.0mm clips=111
+[0042] seed=20270121 cm04 x=0.245 success=0 max_lift=13.1mm clips=109
+[0043] seed=20270121 cm04 x=0.250 success=0 max_lift=10.6mm clips=104
+[0044] seed=20270121 cm04 x=0.255 success=0 max_lift=13.7mm clips=115
+[0045] seed=20270121 cm04 x=0.260 success=0 max_lift=13.3mm clips=98
+[0046] seed=20270121 cm05 x=0.220 success=1 max_lift=103.6mm clips=30
+[0047] seed=20270121 cm05 x=0.225 success=0 max_lift=0.2mm clips=94
+[0048] seed=20270121 cm05 x=0.230 success=0 max_lift=0.1mm clips=66
+[0049] seed=20270121 cm05 x=0.235 success=0 max_lift=-0.0mm clips=68
+[0050] seed=20270121 cm05 x=0.240 success=0 max_lift=-0.1mm clips=70
+[0051] seed=20270121 cm05 x=0.245 success=0 max_lift=1.2mm clips=59
+[0052] seed=20270121 cm05 x=0.250 success=1 max_lift=98.3mm clips=35
+[0053] seed=20270121 cm05 x=0.255 success=1 max_lift=103.3mm clips=54
+[0054] seed=20270121 cm05 x=0.260 success=1 max_lift=102.1mm clips=40
+[0055] seed=20270121 cm06 x=0.220 success=1 max_lift=97.5mm clips=29
+[0056] seed=20270121 cm06 x=0.225 success=0 max_lift=1.6mm clips=77
+[0057] seed=20270121 cm06 x=0.230 success=0 max_lift=0.2mm clips=82
+[0058] seed=20270121 cm06 x=0.235 success=0 max_lift=1.5mm clips=80
+[0059] seed=20270121 cm06 x=0.240 success=0 max_lift=0.7mm clips=82
+[0060] seed=20270121 cm06 x=0.245 success=1 max_lift=102.3mm clips=21
+[0061] seed=20270121 cm06 x=0.250 success=1 max_lift=102.7mm clips=29
+[0062] seed=20270121 cm06 x=0.255 success=1 max_lift=103.4mm clips=25
+[0063] seed=20270121 cm06 x=0.260 success=1 max_lift=100.6mm clips=43
+[0064] seed=20270121 cm07 x=0.220 success=1 max_lift=98.8mm clips=30
+[0065] seed=20270121 cm07 x=0.225 success=1 max_lift=98.5mm clips=41
+[0066] seed=20270121 cm07 x=0.230 success=1 max_lift=96.3mm clips=35
+[0067] seed=20270121 cm07 x=0.235 success=1 max_lift=96.1mm clips=32
+[0068] seed=20270121 cm07 x=0.240 success=0 max_lift=6.9mm clips=92
+[0069] seed=20270121 cm07 x=0.245 success=0 max_lift=7.1mm clips=92
+[0070] seed=20270121 cm07 x=0.250 success=0 max_lift=10.2mm clips=93
+[0071] seed=20270121 cm07 x=0.255 success=0 max_lift=9.2mm clips=99
+[0072] seed=20270121 cm07 x=0.260 success=0 max_lift=13.3mm clips=105
+[0073] seed=20270121 cm08 x=0.220 success=1 max_lift=99.2mm clips=24
+[0074] seed=20270121 cm08 x=0.225 success=1 max_lift=99.8mm clips=28
+[0075] seed=20270121 cm08 x=0.230 success=1 max_lift=96.7mm clips=35
+[0076] seed=20270121 cm08 x=0.235 success=0 max_lift=24.9mm clips=88
+[0077] seed=20270121 cm08 x=0.240 success=0 max_lift=10.0mm clips=88
+[0078] seed=20270121 cm08 x=0.245 success=0 max_lift=12.2mm clips=98
+[0079] seed=20270121 cm08 x=0.250 success=0 max_lift=13.7mm clips=88
+[0080] seed=20270121 cm08 x=0.255 success=0 max_lift=9.9mm clips=96
+[0081] seed=20270121 cm08 x=0.260 success=0 max_lift=13.9mm clips=88
+[0082] seed=20270121 cm09 x=0.220 success=1 max_lift=102.6mm clips=6
+[0083] seed=20270121 cm09 x=0.225 success=1 max_lift=102.8mm clips=4
+[0084] seed=20270121 cm09 x=0.230 success=0 max_lift=4.5mm clips=30
+[0085] seed=20270121 cm09 x=0.235 success=0 max_lift=0.2mm clips=31
+[0086] seed=20270121 cm09 x=0.240 success=0 max_lift=-0.1mm clips=13
+[0087] seed=20270121 cm09 x=0.245 success=0 max_lift=0.2mm clips=11
+[0088] seed=20270121 cm09 x=0.250 success=0 max_lift=12.7mm clips=13
+[0089] seed=20270121 cm09 x=0.255 success=1 max_lift=103.9mm clips=1
+[0090] seed=20270121 cm09 x=0.260 success=1 max_lift=101.9mm clips=5
+[0091] seed=20270122 cm00 x=0.220 success=1 max_lift=102.8mm clips=8
+[0092] seed=20270122 cm00 x=0.225 success=1 max_lift=102.3mm clips=8
+[0093] seed=20270122 cm00 x=0.230 success=1 max_lift=101.6mm clips=14
+[0094] seed=20270122 cm00 x=0.235 success=0 max_lift=5.8mm clips=62
+[0095] seed=20270122 cm00 x=0.240 success=1 max_lift=100.8mm clips=2
+[0096] seed=20270122 cm00 x=0.245 success=1 max_lift=103.3mm clips=14
+[0097] seed=20270122 cm00 x=0.250 success=1 max_lift=102.5mm clips=10
+[0098] seed=20270122 cm00 x=0.255 success=1 max_lift=101.2mm clips=21
+[0099] seed=20270122 cm00 x=0.260 success=1 max_lift=101.1mm clips=13
+[0100] seed=20270122 cm01 x=0.220 success=1 max_lift=103.5mm clips=28
+[0101] seed=20270122 cm01 x=0.225 success=1 max_lift=100.9mm clips=55
+[0102] seed=20270122 cm01 x=0.230 success=1 max_lift=103.7mm clips=21
+[0103] seed=20270122 cm01 x=0.235 success=1 max_lift=101.1mm clips=20
+[0104] seed=20270122 cm01 x=0.240 success=1 max_lift=103.5mm clips=27
+[0105] seed=20270122 cm01 x=0.245 success=1 max_lift=103.5mm clips=24
+[0106] seed=20270122 cm01 x=0.250 success=1 max_lift=100.9mm clips=20
+[0107] seed=20270122 cm01 x=0.255 success=1 max_lift=99.1mm clips=37
+[0108] seed=20270122 cm01 x=0.260 success=1 max_lift=96.3mm clips=41
+[0109] seed=20270122 cm02 x=0.220 success=1 max_lift=98.4mm clips=48
+[0110] seed=20270122 cm02 x=0.225 success=1 max_lift=103.4mm clips=58
+[0111] seed=20270122 cm02 x=0.230 success=1 max_lift=103.2mm clips=55
+[0112] seed=20270122 cm02 x=0.235 success=1 max_lift=103.7mm clips=79
+[0113] seed=20270122 cm02 x=0.240 success=1 max_lift=102.4mm clips=72
+[0114] seed=20270122 cm02 x=0.245 success=1 max_lift=101.8mm clips=67
+[0115] seed=20270122 cm02 x=0.250 success=1 max_lift=97.0mm clips=78
+[0116] seed=20270122 cm02 x=0.255 success=0 max_lift=10.2mm clips=139
+[0117] seed=20270122 cm02 x=0.260 success=1 max_lift=98.1mm clips=83
+[0118] seed=20270122 cm03 x=0.220 success=1 max_lift=102.7mm clips=50
+[0119] seed=20270122 cm03 x=0.225 success=0 max_lift=1.4mm clips=109
+[0120] seed=20270122 cm03 x=0.230 success=1 max_lift=102.6mm clips=62
+[0121] seed=20270122 cm03 x=0.235 success=0 max_lift=0.6mm clips=109
+[0122] seed=20270122 cm03 x=0.240 success=0 max_lift=0.8mm clips=99
+[0123] seed=20270122 cm03 x=0.245 success=0 max_lift=9.5mm clips=106
+[0124] seed=20270122 cm03 x=0.250 success=1 max_lift=101.0mm clips=49
+[0125] seed=20270122 cm03 x=0.255 success=1 max_lift=103.2mm clips=52
+[0126] seed=20270122 cm03 x=0.260 success=1 max_lift=102.2mm clips=53
+[0127] seed=20270122 cm04 x=0.220 success=1 max_lift=97.2mm clips=60
+[0128] seed=20270122 cm04 x=0.225 success=1 max_lift=97.8mm clips=61
+[0129] seed=20270122 cm04 x=0.230 success=0 max_lift=21.4mm clips=107
+[0130] seed=20270122 cm04 x=0.235 success=0 max_lift=7.8mm clips=121
+[0131] seed=20270122 cm04 x=0.240 success=0 max_lift=5.6mm clips=123
+[0132] seed=20270122 cm04 x=0.245 success=0 max_lift=13.1mm clips=115
+[0133] seed=20270122 cm04 x=0.250 success=0 max_lift=12.5mm clips=108
+[0134] seed=20270122 cm04 x=0.255 success=0 max_lift=13.1mm clips=112
+[0135] seed=20270122 cm04 x=0.260 success=0 max_lift=10.4mm clips=107
+[0136] seed=20270122 cm05 x=0.220 success=1 max_lift=103.1mm clips=38
+[0137] seed=20270122 cm05 x=0.225 success=0 max_lift=1.1mm clips=98
+[0138] seed=20270122 cm05 x=0.230 success=0 max_lift=9.6mm clips=58
+[0139] seed=20270122 cm05 x=0.235 success=0 max_lift=2.8mm clips=64
+[0140] seed=20270122 cm05 x=0.240 success=0 max_lift=3.5mm clips=67
+[0141] seed=20270122 cm05 x=0.245 success=0 max_lift=1.1mm clips=69
+[0142] seed=20270122 cm05 x=0.250 success=1 max_lift=95.6mm clips=44
+[0143] seed=20270122 cm05 x=0.255 success=1 max_lift=99.9mm clips=44
+[0144] seed=20270122 cm05 x=0.260 success=1 max_lift=103.2mm clips=47
+[0145] seed=20270122 cm06 x=0.220 success=1 max_lift=99.8mm clips=54
+[0146] seed=20270122 cm06 x=0.225 success=0 max_lift=-0.0mm clips=94
+[0147] seed=20270122 cm06 x=0.230 success=0 max_lift=11.6mm clips=85
+[0148] seed=20270122 cm06 x=0.235 success=0 max_lift=1.4mm clips=85
+[0149] seed=20270122 cm06 x=0.240 success=0 max_lift=4.2mm clips=81
+[0150] seed=20270122 cm06 x=0.245 success=1 max_lift=96.3mm clips=45
+[0151] seed=20270122 cm06 x=0.250 success=1 max_lift=102.5mm clips=63
+[0152] seed=20270122 cm06 x=0.255 success=1 max_lift=103.6mm clips=61
+[0153] seed=20270122 cm06 x=0.260 success=1 max_lift=102.7mm clips=60
+[0154] seed=20270122 cm07 x=0.220 success=1 max_lift=98.8mm clips=31
+[0155] seed=20270122 cm07 x=0.225 success=1 max_lift=97.6mm clips=42
+[0156] seed=20270122 cm07 x=0.230 success=1 max_lift=96.4mm clips=35
+[0157] seed=20270122 cm07 x=0.235 success=1 max_lift=94.9mm clips=30
+[0158] seed=20270122 cm07 x=0.240 success=0 max_lift=4.3mm clips=94
+[0159] seed=20270122 cm07 x=0.245 success=0 max_lift=11.7mm clips=93
+[0160] seed=20270122 cm07 x=0.250 success=0 max_lift=13.2mm clips=94
+[0161] seed=20270122 cm07 x=0.255 success=0 max_lift=13.0mm clips=109
+[0162] seed=20270122 cm07 x=0.260 success=0 max_lift=13.7mm clips=105
+[0163] seed=20270122 cm08 x=0.220 success=1 max_lift=99.9mm clips=43
+[0164] seed=20270122 cm08 x=0.225 success=1 max_lift=101.7mm clips=38
+[0165] seed=20270122 cm08 x=0.230 success=1 max_lift=97.0mm clips=52
+[0166] seed=20270122 cm08 x=0.235 success=1 max_lift=95.9mm clips=49
+[0167] seed=20270122 cm08 x=0.240 success=0 max_lift=8.7mm clips=104
+[0168] seed=20270122 cm08 x=0.245 success=0 max_lift=11.9mm clips=113
+[0169] seed=20270122 cm08 x=0.250 success=0 max_lift=11.0mm clips=104
+[0170] seed=20270122 cm08 x=0.255 success=0 max_lift=10.5mm clips=113
+[0171] seed=20270122 cm08 x=0.260 success=0 max_lift=14.0mm clips=120
+[0172] seed=20270122 cm09 x=0.220 success=1 max_lift=102.3mm clips=0
+[0173] seed=20270122 cm09 x=0.225 success=1 max_lift=103.5mm clips=4
+[0174] seed=20270122 cm09 x=0.230 success=0 max_lift=1.7mm clips=46
+[0175] seed=20270122 cm09 x=0.235 success=0 max_lift=0.9mm clips=31
+[0176] seed=20270122 cm09 x=0.240 success=0 max_lift=0.5mm clips=13
+[0177] seed=20270122 cm09 x=0.245 success=0 max_lift=-0.1mm clips=12
+[0178] seed=20270122 cm09 x=0.250 success=0 max_lift=0.8mm clips=12
+[0179] seed=20270122 cm09 x=0.255 success=1 max_lift=97.3mm clips=1
+[0180] seed=20270122 cm09 x=0.260 success=1 max_lift=103.4mm clips=2
+[0181] seed=20270123 cm00 x=0.220 success=1 max_lift=103.3mm clips=11
+[0182] seed=20270123 cm00 x=0.225 success=0 max_lift=1.1mm clips=63
+[0183] seed=20270123 cm00 x=0.230 success=0 max_lift=2.5mm clips=68
+[0184] seed=20270123 cm00 x=0.235 success=0 max_lift=2.3mm clips=63
+[0185] seed=20270123 cm00 x=0.240 success=1 max_lift=99.8mm clips=59
+[0186] seed=20270123 cm00 x=0.245 success=1 max_lift=102.4mm clips=26
+[0187] seed=20270123 cm00 x=0.250 success=1 max_lift=102.4mm clips=27
+[0188] seed=20270123 cm00 x=0.255 success=1 max_lift=100.8mm clips=33
+[0189] seed=20270123 cm00 x=0.260 success=1 max_lift=100.5mm clips=34
+[0190] seed=20270123 cm01 x=0.220 success=1 max_lift=103.2mm clips=25
+[0191] seed=20270123 cm01 x=0.225 success=1 max_lift=100.8mm clips=61
+[0192] seed=20270123 cm01 x=0.230 success=1 max_lift=102.9mm clips=21
+[0193] seed=20270123 cm01 x=0.235 success=1 max_lift=99.4mm clips=22
+[0194] seed=20270123 cm01 x=0.240 success=1 max_lift=100.5mm clips=47
+[0195] seed=20270123 cm01 x=0.245 success=1 max_lift=102.2mm clips=74
+[0196] seed=20270123 cm01 x=0.250 success=1 max_lift=101.0mm clips=78
+[0197] seed=20270123 cm01 x=0.255 success=1 max_lift=99.2mm clips=66
+[0198] seed=20270123 cm01 x=0.260 success=1 max_lift=97.4mm clips=29
+[0199] seed=20270123 cm02 x=0.220 success=1 max_lift=98.5mm clips=72
+[0200] seed=20270123 cm02 x=0.225 success=1 max_lift=102.5mm clips=64
+[0201] seed=20270123 cm02 x=0.230 success=1 max_lift=100.6mm clips=53
+[0202] seed=20270123 cm02 x=0.235 success=1 max_lift=101.6mm clips=65
+[0203] seed=20270123 cm02 x=0.240 success=1 max_lift=101.1mm clips=71
+[0204] seed=20270123 cm02 x=0.245 success=1 max_lift=97.0mm clips=89
+[0205] seed=20270123 cm02 x=0.250 success=1 max_lift=95.4mm clips=100
+[0206] seed=20270123 cm02 x=0.255 success=0 max_lift=6.4mm clips=144
+[0207] seed=20270123 cm02 x=0.260 success=1 max_lift=96.7mm clips=116
+[0208] seed=20270123 cm03 x=0.220 success=1 max_lift=101.6mm clips=56
+[0209] seed=20270123 cm03 x=0.225 success=0 max_lift=1.2mm clips=112
+[0210] seed=20270123 cm03 x=0.230 success=0 max_lift=4.9mm clips=112
+[0211] seed=20270123 cm03 x=0.235 success=0 max_lift=1.4mm clips=108
+[0212] seed=20270123 cm03 x=0.240 success=0 max_lift=1.3mm clips=106
+[0213] seed=20270123 cm03 x=0.245 success=1 max_lift=97.9mm clips=50
+[0214] seed=20270123 cm03 x=0.250 success=1 max_lift=102.1mm clips=55
+[0215] seed=20270123 cm03 x=0.255 success=1 max_lift=102.8mm clips=51
+[0216] seed=20270123 cm03 x=0.260 success=1 max_lift=101.5mm clips=58
+[0217] seed=20270123 cm04 x=0.220 success=1 max_lift=97.0mm clips=76
+[0218] seed=20270123 cm04 x=0.225 success=1 max_lift=96.4mm clips=61
+[0219] seed=20270123 cm04 x=0.230 success=0 max_lift=26.3mm clips=118
+[0220] seed=20270123 cm04 x=0.235 success=0 max_lift=-0.1mm clips=124
+[0221] seed=20270123 cm04 x=0.240 success=0 max_lift=13.1mm clips=117
+[0222] seed=20270123 cm04 x=0.245 success=0 max_lift=11.3mm clips=119
+[0223] seed=20270123 cm04 x=0.250 success=0 max_lift=13.0mm clips=116
+[0224] seed=20270123 cm04 x=0.255 success=0 max_lift=13.2mm clips=124
+[0225] seed=20270123 cm04 x=0.260 success=0 max_lift=13.1mm clips=113
+[0226] seed=20270123 cm05 x=0.220 success=1 max_lift=102.2mm clips=42
+[0227] seed=20270123 cm05 x=0.225 success=0 max_lift=-0.1mm clips=102
+[0228] seed=20270123 cm05 x=0.230 success=0 max_lift=-0.1mm clips=68
+[0229] seed=20270123 cm05 x=0.235 success=0 max_lift=2.7mm clips=67
+[0230] seed=20270123 cm05 x=0.240 success=0 max_lift=8.5mm clips=67
+[0231] seed=20270123 cm05 x=0.245 success=0 max_lift=0.5mm clips=69
+[0232] seed=20270123 cm05 x=0.250 success=1 max_lift=99.7mm clips=41
+[0233] seed=20270123 cm05 x=0.255 success=1 max_lift=101.1mm clips=39
+[0234] seed=20270123 cm05 x=0.260 success=1 max_lift=101.8mm clips=45
+[0235] seed=20270123 cm06 x=0.220 success=1 max_lift=97.1mm clips=56
+[0236] seed=20270123 cm06 x=0.225 success=0 max_lift=8.7mm clips=100
+[0237] seed=20270123 cm06 x=0.230 success=0 max_lift=5.7mm clips=101
+[0238] seed=20270123 cm06 x=0.235 success=0 max_lift=2.6mm clips=89
+[0239] seed=20270123 cm06 x=0.240 success=0 max_lift=0.5mm clips=92
+[0240] seed=20270123 cm06 x=0.245 success=0 max_lift=19.4mm clips=50
+[0241] seed=20270123 cm06 x=0.250 success=1 max_lift=101.8mm clips=40
+[0242] seed=20270123 cm06 x=0.255 success=1 max_lift=102.5mm clips=45
+[0243] seed=20270123 cm06 x=0.260 success=1 max_lift=101.7mm clips=40
+[0244] seed=20270123 cm07 x=0.220 success=1 max_lift=99.1mm clips=54
+[0245] seed=20270123 cm07 x=0.225 success=1 max_lift=98.8mm clips=61
+[0246] seed=20270123 cm07 x=0.230 success=1 max_lift=96.1mm clips=46
+[0247] seed=20270123 cm07 x=0.235 success=1 max_lift=94.9mm clips=56
+[0248] seed=20270123 cm07 x=0.240 success=0 max_lift=12.2mm clips=112
+[0249] seed=20270123 cm07 x=0.245 success=0 max_lift=12.8mm clips=112
+[0250] seed=20270123 cm07 x=0.250 success=0 max_lift=11.2mm clips=116
+[0251] seed=20270123 cm07 x=0.255 success=0 max_lift=11.9mm clips=116
+[0252] seed=20270123 cm07 x=0.260 success=0 max_lift=12.8mm clips=125
+[0253] seed=20270123 cm08 x=0.220 success=1 max_lift=99.7mm clips=40
+[0254] seed=20270123 cm08 x=0.225 success=1 max_lift=100.6mm clips=36
+[0255] seed=20270123 cm08 x=0.230 success=1 max_lift=97.5mm clips=37
+[0256] seed=20270123 cm08 x=0.235 success=0 max_lift=18.7mm clips=96
+[0257] seed=20270123 cm08 x=0.240 success=0 max_lift=9.1mm clips=102
+[0258] seed=20270123 cm08 x=0.245 success=0 max_lift=12.8mm clips=104
+[0259] seed=20270123 cm08 x=0.250 success=0 max_lift=13.9mm clips=116
+[0260] seed=20270123 cm08 x=0.255 success=0 max_lift=11.3mm clips=116
+[0261] seed=20270123 cm08 x=0.260 success=0 max_lift=13.7mm clips=114
+[0262] seed=20270123 cm09 x=0.220 success=0 max_lift=3.4mm clips=62
+[0263] seed=20270123 cm09 x=0.225 success=1 max_lift=103.0mm clips=10
+[0264] seed=20270123 cm09 x=0.230 success=0 max_lift=1.5mm clips=48
+[0265] seed=20270123 cm09 x=0.235 success=0 max_lift=5.4mm clips=28
+[0266] seed=20270123 cm09 x=0.240 success=0 max_lift=5.0mm clips=16
+[0267] seed=20270123 cm09 x=0.245 success=0 max_lift=-0.1mm clips=14
+[0268] seed=20270123 cm09 x=0.250 success=0 max_lift=1.5mm clips=14
+[0269] seed=20270123 cm09 x=0.255 success=1 max_lift=101.2mm clips=5
+[0270] seed=20270123 cm09 x=0.260 success=1 max_lift=101.9mm clips=4
+
+=== position summary ===
+x=0.220 y=0.000 train_anchor         baseline_y  29/ 30 rate=0.967 max_lift_mean=97.3mm
+x=0.225 y=0.000 unseen_interpolation baseline_y  21/ 30 rate=0.700 max_lift_mean=70.9mm
+x=0.230 y=0.000 train_anchor         baseline_y  16/ 30 rate=0.533 max_lift_mean=58.9mm
+x=0.235 y=0.000 unseen_interpolation baseline_y  11/ 30 rate=0.367 max_lift_mean=41.9mm
+x=0.240 y=0.000 train_anchor         baseline_y  10/ 30 rate=0.333 max_lift_mean=37.2mm
+x=0.245 y=0.000 unseen_interpolation baseline_y  12/ 30 rate=0.400 max_lift_mean=44.9mm
+x=0.250 y=0.000 train_anchor         baseline_y  17/ 30 rate=0.567 max_lift_mean=61.2mm
+x=0.255 y=0.000 unseen_interpolation baseline_y  18/ 30 rate=0.600 max_lift_mean=65.3mm
+x=0.260 y=0.000 train_anchor         baseline_y  21/ 30 rate=0.700 max_lift_mean=74.1mm
+
+completed trials: 270
+trial summary: /home/k-uryu/2026-graduation-thesis-2-uryu/results/x_local_kd_capability_map_v1/formal/matched_control_15/trial_summary.csv
+position summary: /home/k-uryu/2026-graduation-thesis-2-uryu/results/x_local_kd_capability_map_v1/formal/matched_control_15/position_summary.csv
+
+SMOLVLA CLOSED-LOOP BATCH EVALUATION PASSED
+
+========================================
+policy=naive_pointwise_kd_15
+========================================
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[transformers] Model config: pad_token_id must be `None` or an integer within the vocabulary (between 0 and 31999), got 128002. This may result in unexpected behavior.
+=== batch condition ===
+positions: [0.22, 0.225, 0.23, 0.235, 0.24, 0.245, 0.25, 0.255, 0.26]
+variations: 10
+seeds: [20270121, 20270122, 20270123]
+requested trials: 270
+already completed: 0
+
+=== load policy once ===
+Loading  HuggingFaceTB/SmolVLM2-500M-Video-Instruct weights ...
+Loading weights:   0%|          | 0/489 [00:00<?, ?it/s]Loading weights: 100%|██████████| 489/489 [00:00<00:00, 7132.48it/s]
+Reducing the number of VLM layers to 16 ...
+Loading weights from local directory
+[0001] seed=20270121 cm00 x=0.220 success=1 max_lift=100.6mm clips=2
+[0002] seed=20270121 cm00 x=0.225 success=1 max_lift=102.2mm clips=6
+[0003] seed=20270121 cm00 x=0.230 success=1 max_lift=102.0mm clips=6
+[0004] seed=20270121 cm00 x=0.235 success=1 max_lift=102.4mm clips=6
+[0005] seed=20270121 cm00 x=0.240 success=1 max_lift=101.1mm clips=6
+[0006] seed=20270121 cm00 x=0.245 success=1 max_lift=99.4mm clips=6
+[0007] seed=20270121 cm00 x=0.250 success=1 max_lift=98.4mm clips=3
+[0008] seed=20270121 cm00 x=0.255 success=1 max_lift=95.6mm clips=5
+[0009] seed=20270121 cm00 x=0.260 success=0 max_lift=80.8mm clips=41
+[0010] seed=20270121 cm01 x=0.220 success=1 max_lift=99.2mm clips=3
+[0011] seed=20270121 cm01 x=0.225 success=1 max_lift=98.3mm clips=13
+[0012] seed=20270121 cm01 x=0.230 success=1 max_lift=98.6mm clips=2
+[0013] seed=20270121 cm01 x=0.235 success=1 max_lift=99.3mm clips=2
+[0014] seed=20270121 cm01 x=0.240 success=1 max_lift=98.3mm clips=6
+[0015] seed=20270121 cm01 x=0.245 success=1 max_lift=97.7mm clips=5
+[0016] seed=20270121 cm01 x=0.250 success=1 max_lift=95.6mm clips=7
+[0017] seed=20270121 cm01 x=0.255 success=0 max_lift=21.8mm clips=69
+[0018] seed=20270121 cm01 x=0.260 success=0 max_lift=6.9mm clips=54
+[0019] seed=20270121 cm02 x=0.220 success=1 max_lift=97.5mm clips=50
+[0020] seed=20270121 cm02 x=0.225 success=1 max_lift=99.1mm clips=55
+[0021] seed=20270121 cm02 x=0.230 success=1 max_lift=96.1mm clips=49
+[0022] seed=20270121 cm02 x=0.235 success=1 max_lift=96.5mm clips=57
+[0023] seed=20270121 cm02 x=0.240 success=0 max_lift=12.4mm clips=105
+[0024] seed=20270121 cm02 x=0.245 success=0 max_lift=0.1mm clips=117
+[0025] seed=20270121 cm02 x=0.250 success=0 max_lift=13.3mm clips=128
+[0026] seed=20270121 cm02 x=0.255 success=0 max_lift=10.8mm clips=121
+[0027] seed=20270121 cm02 x=0.260 success=0 max_lift=12.8mm clips=128
+[0028] seed=20270121 cm03 x=0.220 success=1 max_lift=103.1mm clips=30
+[0029] seed=20270121 cm03 x=0.225 success=1 max_lift=102.2mm clips=34
+[0030] seed=20270121 cm03 x=0.230 success=1 max_lift=102.5mm clips=40
+[0031] seed=20270121 cm03 x=0.235 success=1 max_lift=102.0mm clips=27
+[0032] seed=20270121 cm03 x=0.240 success=1 max_lift=103.0mm clips=34
+[0033] seed=20270121 cm03 x=0.245 success=1 max_lift=102.1mm clips=40
+[0034] seed=20270121 cm03 x=0.250 success=1 max_lift=100.3mm clips=41
+[0035] seed=20270121 cm03 x=0.255 success=1 max_lift=98.3mm clips=48
+[0036] seed=20270121 cm03 x=0.260 success=1 max_lift=96.3mm clips=61
+[0037] seed=20270121 cm04 x=0.220 success=1 max_lift=96.8mm clips=51
+[0038] seed=20270121 cm04 x=0.225 success=1 max_lift=96.9mm clips=35
+[0039] seed=20270121 cm04 x=0.230 success=0 max_lift=9.4mm clips=92
+[0040] seed=20270121 cm04 x=0.235 success=0 max_lift=12.3mm clips=88
+[0041] seed=20270121 cm04 x=0.240 success=0 max_lift=13.9mm clips=85
+[0042] seed=20270121 cm04 x=0.245 success=0 max_lift=13.0mm clips=88
+[0043] seed=20270121 cm04 x=0.250 success=0 max_lift=9.7mm clips=88
+[0044] seed=20270121 cm04 x=0.255 success=0 max_lift=13.3mm clips=83
+[0045] seed=20270121 cm04 x=0.260 success=0 max_lift=13.6mm clips=85
+[0046] seed=20270121 cm05 x=0.220 success=1 max_lift=102.8mm clips=23
+[0047] seed=20270121 cm05 x=0.225 success=1 max_lift=96.0mm clips=28
+[0048] seed=20270121 cm05 x=0.230 success=0 max_lift=-0.1mm clips=82
+[0049] seed=20270121 cm05 x=0.235 success=0 max_lift=-0.1mm clips=71
+[0050] seed=20270121 cm05 x=0.240 success=0 max_lift=1.8mm clips=61
+[0051] seed=20270121 cm05 x=0.245 success=0 max_lift=9.8mm clips=76
+[0052] seed=20270121 cm05 x=0.250 success=1 max_lift=103.1mm clips=24
+[0053] seed=20270121 cm05 x=0.255 success=1 max_lift=102.8mm clips=35
+[0054] seed=20270121 cm05 x=0.260 success=1 max_lift=99.6mm clips=29
+[0055] seed=20270121 cm06 x=0.220 success=1 max_lift=102.4mm clips=18
+[0056] seed=20270121 cm06 x=0.225 success=0 max_lift=1.4mm clips=76
+[0057] seed=20270121 cm06 x=0.230 success=1 max_lift=97.1mm clips=17
+[0058] seed=20270121 cm06 x=0.235 success=0 max_lift=10.5mm clips=77
+[0059] seed=20270121 cm06 x=0.240 success=1 max_lift=100.1mm clips=16
+[0060] seed=20270121 cm06 x=0.245 success=1 max_lift=101.5mm clips=25
+[0061] seed=20270121 cm06 x=0.250 success=1 max_lift=101.9mm clips=23
+[0062] seed=20270121 cm06 x=0.255 success=1 max_lift=99.9mm clips=33
+[0063] seed=20270121 cm06 x=0.260 success=1 max_lift=95.6mm clips=40
+[0064] seed=20270121 cm07 x=0.220 success=1 max_lift=96.9mm clips=22
+[0065] seed=20270121 cm07 x=0.225 success=1 max_lift=96.4mm clips=25
+[0066] seed=20270121 cm07 x=0.230 success=1 max_lift=95.5mm clips=21
+[0067] seed=20270121 cm07 x=0.235 success=0 max_lift=7.1mm clips=84
+[0068] seed=20270121 cm07 x=0.240 success=0 max_lift=11.6mm clips=86
+[0069] seed=20270121 cm07 x=0.245 success=0 max_lift=10.9mm clips=81
+[0070] seed=20270121 cm07 x=0.250 success=0 max_lift=9.2mm clips=84
+[0071] seed=20270121 cm07 x=0.255 success=0 max_lift=11.7mm clips=83
+[0072] seed=20270121 cm07 x=0.260 success=0 max_lift=12.8mm clips=98
+[0073] seed=20270121 cm08 x=0.220 success=1 max_lift=96.8mm clips=12
+[0074] seed=20270121 cm08 x=0.225 success=1 max_lift=96.4mm clips=29
+[0075] seed=20270121 cm08 x=0.230 success=1 max_lift=94.3mm clips=25
+[0076] seed=20270121 cm08 x=0.235 success=0 max_lift=7.9mm clips=69
+[0077] seed=20270121 cm08 x=0.240 success=0 max_lift=12.8mm clips=69
+[0078] seed=20270121 cm08 x=0.245 success=0 max_lift=12.5mm clips=71
+[0079] seed=20270121 cm08 x=0.250 success=0 max_lift=9.3mm clips=75
+[0080] seed=20270121 cm08 x=0.255 success=0 max_lift=14.0mm clips=69
+[0081] seed=20270121 cm08 x=0.260 success=0 max_lift=13.3mm clips=68
+[0082] seed=20270121 cm09 x=0.220 success=1 max_lift=103.7mm clips=10
+[0083] seed=20270121 cm09 x=0.225 success=1 max_lift=100.2mm clips=4
+[0084] seed=20270121 cm09 x=0.230 success=1 max_lift=102.7mm clips=1
+[0085] seed=20270121 cm09 x=0.235 success=0 max_lift=2.1mm clips=35
+[0086] seed=20270121 cm09 x=0.240 success=0 max_lift=0.5mm clips=26
+[0087] seed=20270121 cm09 x=0.245 success=1 max_lift=97.5mm clips=0
+[0088] seed=20270121 cm09 x=0.250 success=1 max_lift=103.2mm clips=2
+[0089] seed=20270121 cm09 x=0.255 success=1 max_lift=100.0mm clips=9
+[0090] seed=20270121 cm09 x=0.260 success=1 max_lift=97.2mm clips=4
+[0091] seed=20270122 cm00 x=0.220 success=1 max_lift=101.3mm clips=3
+[0092] seed=20270122 cm00 x=0.225 success=1 max_lift=103.2mm clips=10
+[0093] seed=20270122 cm00 x=0.230 success=1 max_lift=103.2mm clips=11
+[0094] seed=20270122 cm00 x=0.235 success=0 max_lift=11.9mm clips=61
+[0095] seed=20270122 cm00 x=0.240 success=1 max_lift=102.7mm clips=9
+[0096] seed=20270122 cm00 x=0.245 success=1 max_lift=101.3mm clips=9
+[0097] seed=20270122 cm00 x=0.250 success=1 max_lift=99.8mm clips=8
+[0098] seed=20270122 cm00 x=0.255 success=1 max_lift=98.1mm clips=3
+[0099] seed=20270122 cm00 x=0.260 success=1 max_lift=97.0mm clips=1
+[0100] seed=20270122 cm01 x=0.220 success=1 max_lift=100.4mm clips=10
+[0101] seed=20270122 cm01 x=0.225 success=1 max_lift=99.1mm clips=23
+[0102] seed=20270122 cm01 x=0.230 success=1 max_lift=100.1mm clips=13
+[0103] seed=20270122 cm01 x=0.235 success=1 max_lift=100.7mm clips=10
+[0104] seed=20270122 cm01 x=0.240 success=1 max_lift=100.1mm clips=9
+[0105] seed=20270122 cm01 x=0.245 success=1 max_lift=100.1mm clips=15
+[0106] seed=20270122 cm01 x=0.250 success=1 max_lift=98.0mm clips=12
+[0107] seed=20270122 cm01 x=0.255 success=1 max_lift=95.2mm clips=4
+[0108] seed=20270122 cm01 x=0.260 success=0 max_lift=5.1mm clips=63
+[0109] seed=20270122 cm02 x=0.220 success=1 max_lift=96.5mm clips=59
+[0110] seed=20270122 cm02 x=0.225 success=1 max_lift=100.7mm clips=52
+[0111] seed=20270122 cm02 x=0.230 success=1 max_lift=98.0mm clips=54
+[0112] seed=20270122 cm02 x=0.235 success=1 max_lift=99.2mm clips=61
+[0113] seed=20270122 cm02 x=0.240 success=1 max_lift=95.9mm clips=56
+[0114] seed=20270122 cm02 x=0.245 success=0 max_lift=12.3mm clips=124
+[0115] seed=20270122 cm02 x=0.250 success=0 max_lift=12.7mm clips=136
+[0116] seed=20270122 cm02 x=0.255 success=0 max_lift=12.8mm clips=136
+[0117] seed=20270122 cm02 x=0.260 success=0 max_lift=8.0mm clips=143
+[0118] seed=20270122 cm03 x=0.220 success=1 max_lift=103.3mm clips=32
+[0119] seed=20270122 cm03 x=0.225 success=1 max_lift=101.5mm clips=38
+[0120] seed=20270122 cm03 x=0.230 success=1 max_lift=102.7mm clips=48
+[0121] seed=20270122 cm03 x=0.235 success=1 max_lift=101.4mm clips=38
+[0122] seed=20270122 cm03 x=0.240 success=1 max_lift=103.3mm clips=45
+[0123] seed=20270122 cm03 x=0.245 success=1 max_lift=103.1mm clips=48
+[0124] seed=20270122 cm03 x=0.250 success=1 max_lift=103.4mm clips=57
+[0125] seed=20270122 cm03 x=0.255 success=1 max_lift=101.7mm clips=62
+[0126] seed=20270122 cm03 x=0.260 success=1 max_lift=99.7mm clips=61
+[0127] seed=20270122 cm04 x=0.220 success=1 max_lift=97.8mm clips=54
+[0128] seed=20270122 cm04 x=0.225 success=1 max_lift=95.9mm clips=45
+[0129] seed=20270122 cm04 x=0.230 success=0 max_lift=9.8mm clips=96
+[0130] seed=20270122 cm04 x=0.235 success=0 max_lift=11.2mm clips=95
+[0131] seed=20270122 cm04 x=0.240 success=0 max_lift=12.7mm clips=94
+[0132] seed=20270122 cm04 x=0.245 success=0 max_lift=11.0mm clips=93
+[0133] seed=20270122 cm04 x=0.250 success=0 max_lift=11.8mm clips=92
+[0134] seed=20270122 cm04 x=0.255 success=0 max_lift=11.0mm clips=92
+[0135] seed=20270122 cm04 x=0.260 success=0 max_lift=11.5mm clips=95
+[0136] seed=20270122 cm05 x=0.220 success=1 max_lift=103.1mm clips=39
+[0137] seed=20270122 cm05 x=0.225 success=0 max_lift=1.3mm clips=97
+[0138] seed=20270122 cm05 x=0.230 success=0 max_lift=-0.1mm clips=77
+[0139] seed=20270122 cm05 x=0.235 success=0 max_lift=-0.1mm clips=71
+[0140] seed=20270122 cm05 x=0.240 success=0 max_lift=0.9mm clips=70
+[0141] seed=20270122 cm05 x=0.245 success=0 max_lift=2.8mm clips=63
+[0142] seed=20270122 cm05 x=0.250 success=1 max_lift=98.7mm clips=39
+[0143] seed=20270122 cm05 x=0.255 success=1 max_lift=103.3mm clips=36
+[0144] seed=20270122 cm05 x=0.260 success=1 max_lift=103.1mm clips=44
+[0145] seed=20270122 cm06 x=0.220 success=1 max_lift=102.9mm clips=37
+[0146] seed=20270122 cm06 x=0.225 success=0 max_lift=1.7mm clips=89
+[0147] seed=20270122 cm06 x=0.230 success=0 max_lift=3.0mm clips=98
+[0148] seed=20270122 cm06 x=0.235 success=0 max_lift=1.7mm clips=96
+[0149] seed=20270122 cm06 x=0.240 success=0 max_lift=2.4mm clips=90
+[0150] seed=20270122 cm06 x=0.245 success=1 max_lift=102.5mm clips=35
+[0151] seed=20270122 cm06 x=0.250 success=1 max_lift=104.2mm clips=47
+[0152] seed=20270122 cm06 x=0.255 success=1 max_lift=102.5mm clips=51
+[0153] seed=20270122 cm06 x=0.260 success=1 max_lift=98.2mm clips=65
+[0154] seed=20270122 cm07 x=0.220 success=1 max_lift=97.6mm clips=29
+[0155] seed=20270122 cm07 x=0.225 success=1 max_lift=97.1mm clips=28
+[0156] seed=20270122 cm07 x=0.230 success=0 max_lift=22.4mm clips=85
+[0157] seed=20270122 cm07 x=0.235 success=0 max_lift=7.2mm clips=84
+[0158] seed=20270122 cm07 x=0.240 success=0 max_lift=10.8mm clips=83
+[0159] seed=20270122 cm07 x=0.245 success=0 max_lift=13.7mm clips=88
+[0160] seed=20270122 cm07 x=0.250 success=0 max_lift=11.6mm clips=97
+[0161] seed=20270122 cm07 x=0.255 success=0 max_lift=12.7mm clips=103
+[0162] seed=20270122 cm07 x=0.260 success=0 max_lift=14.5mm clips=97
+[0163] seed=20270122 cm08 x=0.220 success=1 max_lift=97.8mm clips=38
+[0164] seed=20270122 cm08 x=0.225 success=1 max_lift=97.9mm clips=45
+[0165] seed=20270122 cm08 x=0.230 success=1 max_lift=95.9mm clips=26
+[0166] seed=20270122 cm08 x=0.235 success=0 max_lift=8.5mm clips=83
+[0167] seed=20270122 cm08 x=0.240 success=0 max_lift=12.8mm clips=101
+[0168] seed=20270122 cm08 x=0.245 success=0 max_lift=13.4mm clips=94
+[0169] seed=20270122 cm08 x=0.250 success=0 max_lift=13.4mm clips=98
+[0170] seed=20270122 cm08 x=0.255 success=0 max_lift=14.1mm clips=100
+[0171] seed=20270122 cm08 x=0.260 success=0 max_lift=13.1mm clips=95
+[0172] seed=20270122 cm09 x=0.220 success=1 max_lift=102.5mm clips=3
+[0173] seed=20270122 cm09 x=0.225 success=1 max_lift=102.4mm clips=5
+[0174] seed=20270122 cm09 x=0.230 success=1 max_lift=95.7mm clips=2
+[0175] seed=20270122 cm09 x=0.235 success=0 max_lift=1.6mm clips=34
+[0176] seed=20270122 cm09 x=0.240 success=0 max_lift=1.4mm clips=21
+[0177] seed=20270122 cm09 x=0.245 success=0 max_lift=2.3mm clips=15
+[0178] seed=20270122 cm09 x=0.250 success=1 max_lift=101.3mm clips=3
+[0179] seed=20270122 cm09 x=0.255 success=1 max_lift=103.5mm clips=3
+[0180] seed=20270122 cm09 x=0.260 success=1 max_lift=99.7mm clips=5
+[0181] seed=20270123 cm00 x=0.220 success=1 max_lift=101.9mm clips=10
+[0182] seed=20270123 cm00 x=0.225 success=1 max_lift=103.2mm clips=10
+[0183] seed=20270123 cm00 x=0.230 success=1 max_lift=103.3mm clips=27
+[0184] seed=20270123 cm00 x=0.235 success=1 max_lift=101.9mm clips=24
+[0185] seed=20270123 cm00 x=0.240 success=1 max_lift=102.5mm clips=34
+[0186] seed=20270123 cm00 x=0.245 success=1 max_lift=101.5mm clips=21
+[0187] seed=20270123 cm00 x=0.250 success=1 max_lift=100.5mm clips=22
+[0188] seed=20270123 cm00 x=0.255 success=1 max_lift=99.3mm clips=12
+[0189] seed=20270123 cm00 x=0.260 success=1 max_lift=98.5mm clips=5
+[0190] seed=20270123 cm01 x=0.220 success=1 max_lift=99.8mm clips=10
+[0191] seed=20270123 cm01 x=0.225 success=1 max_lift=98.6mm clips=31
+[0192] seed=20270123 cm01 x=0.230 success=1 max_lift=100.1mm clips=22
+[0193] seed=20270123 cm01 x=0.235 success=1 max_lift=100.3mm clips=16
+[0194] seed=20270123 cm01 x=0.240 success=1 max_lift=100.6mm clips=15
+[0195] seed=20270123 cm01 x=0.245 success=1 max_lift=99.9mm clips=18
+[0196] seed=20270123 cm01 x=0.250 success=1 max_lift=97.6mm clips=13
+[0197] seed=20270123 cm01 x=0.255 success=1 max_lift=96.6mm clips=7
+[0198] seed=20270123 cm01 x=0.260 success=0 max_lift=6.2mm clips=84
+[0199] seed=20270123 cm02 x=0.220 success=1 max_lift=96.6mm clips=59
+[0200] seed=20270123 cm02 x=0.225 success=1 max_lift=99.0mm clips=61
+[0201] seed=20270123 cm02 x=0.230 success=1 max_lift=97.7mm clips=59
+[0202] seed=20270123 cm02 x=0.235 success=1 max_lift=96.9mm clips=70
+[0203] seed=20270123 cm02 x=0.240 success=0 max_lift=9.2mm clips=136
+[0204] seed=20270123 cm02 x=0.245 success=0 max_lift=0.1mm clips=139
+[0205] seed=20270123 cm02 x=0.250 success=0 max_lift=12.9mm clips=145
+[0206] seed=20270123 cm02 x=0.255 success=0 max_lift=12.7mm clips=143
+[0207] seed=20270123 cm02 x=0.260 success=0 max_lift=0.9mm clips=145
+[0208] seed=20270123 cm03 x=0.220 success=1 max_lift=101.9mm clips=46
+[0209] seed=20270123 cm03 x=0.225 success=1 max_lift=102.7mm clips=63
+[0210] seed=20270123 cm03 x=0.230 success=1 max_lift=101.9mm clips=69
+[0211] seed=20270123 cm03 x=0.235 success=0 max_lift=7.8mm clips=109
+[0212] seed=20270123 cm03 x=0.240 success=1 max_lift=99.4mm clips=53
+[0213] seed=20270123 cm03 x=0.245 success=1 max_lift=101.7mm clips=63
+[0214] seed=20270123 cm03 x=0.250 success=1 max_lift=102.7mm clips=78
+[0215] seed=20270123 cm03 x=0.255 success=1 max_lift=99.6mm clips=62
+[0216] seed=20270123 cm03 x=0.260 success=1 max_lift=97.5mm clips=83
+[0217] seed=20270123 cm04 x=0.220 success=1 max_lift=96.6mm clips=74
+[0218] seed=20270123 cm04 x=0.225 success=1 max_lift=96.6mm clips=54
+[0219] seed=20270123 cm04 x=0.230 success=0 max_lift=1.3mm clips=111
+[0220] seed=20270123 cm04 x=0.235 success=0 max_lift=12.2mm clips=108
+[0221] seed=20270123 cm04 x=0.240 success=0 max_lift=13.5mm clips=106
+[0222] seed=20270123 cm04 x=0.245 success=0 max_lift=13.6mm clips=109
+[0223] seed=20270123 cm04 x=0.250 success=0 max_lift=11.4mm clips=110
+[0224] seed=20270123 cm04 x=0.255 success=0 max_lift=12.3mm clips=105
+[0225] seed=20270123 cm04 x=0.260 success=0 max_lift=11.6mm clips=107
+[0226] seed=20270123 cm05 x=0.220 success=1 max_lift=102.0mm clips=37
+[0227] seed=20270123 cm05 x=0.225 success=0 max_lift=-0.1mm clips=99
+[0228] seed=20270123 cm05 x=0.230 success=0 max_lift=2.2mm clips=79
+[0229] seed=20270123 cm05 x=0.235 success=0 max_lift=2.4mm clips=75
+[0230] seed=20270123 cm05 x=0.240 success=0 max_lift=0.4mm clips=78
+[0231] seed=20270123 cm05 x=0.245 success=0 max_lift=2.8mm clips=65
+[0232] seed=20270123 cm05 x=0.250 success=1 max_lift=95.4mm clips=43
+[0233] seed=20270123 cm05 x=0.255 success=1 max_lift=101.8mm clips=41
+[0234] seed=20270123 cm05 x=0.260 success=1 max_lift=101.5mm clips=41
+[0235] seed=20270123 cm06 x=0.220 success=1 max_lift=102.0mm clips=33
+[0236] seed=20270123 cm06 x=0.225 success=0 max_lift=0.1mm clips=93
+[0237] seed=20270123 cm06 x=0.230 success=0 max_lift=2.6mm clips=94
+[0238] seed=20270123 cm06 x=0.235 success=0 max_lift=2.3mm clips=96
+[0239] seed=20270123 cm06 x=0.240 success=0 max_lift=0.3mm clips=95
+[0240] seed=20270123 cm06 x=0.245 success=1 max_lift=100.1mm clips=39
+[0241] seed=20270123 cm06 x=0.250 success=1 max_lift=103.6mm clips=32
+[0242] seed=20270123 cm06 x=0.255 success=1 max_lift=101.5mm clips=47
+[0243] seed=20270123 cm06 x=0.260 success=1 max_lift=98.4mm clips=61
+[0244] seed=20270123 cm07 x=0.220 success=1 max_lift=97.7mm clips=49
+[0245] seed=20270123 cm07 x=0.225 success=1 max_lift=95.9mm clips=46
+[0246] seed=20270123 cm07 x=0.230 success=0 max_lift=7.3mm clips=100
+[0247] seed=20270123 cm07 x=0.235 success=0 max_lift=8.1mm clips=107
+[0248] seed=20270123 cm07 x=0.240 success=0 max_lift=2.9mm clips=103
+[0249] seed=20270123 cm07 x=0.245 success=0 max_lift=10.7mm clips=104
+[0250] seed=20270123 cm07 x=0.250 success=0 max_lift=10.0mm clips=101
+[0251] seed=20270123 cm07 x=0.255 success=0 max_lift=11.7mm clips=118
+[0252] seed=20270123 cm07 x=0.260 success=0 max_lift=14.3mm clips=118
+[0253] seed=20270123 cm08 x=0.220 success=1 max_lift=97.2mm clips=32
+[0254] seed=20270123 cm08 x=0.225 success=1 max_lift=97.4mm clips=33
+[0255] seed=20270123 cm08 x=0.230 success=1 max_lift=95.0mm clips=27
+[0256] seed=20270123 cm08 x=0.235 success=0 max_lift=9.9mm clips=89
+[0257] seed=20270123 cm08 x=0.240 success=0 max_lift=12.6mm clips=96
+[0258] seed=20270123 cm08 x=0.245 success=0 max_lift=13.0mm clips=101
+[0259] seed=20270123 cm08 x=0.250 success=0 max_lift=9.0mm clips=86
+[0260] seed=20270123 cm08 x=0.255 success=0 max_lift=11.2mm clips=97
+[0261] seed=20270123 cm08 x=0.260 success=0 max_lift=11.9mm clips=84
+[0262] seed=20270123 cm09 x=0.220 success=1 max_lift=103.4mm clips=11
+[0263] seed=20270123 cm09 x=0.225 success=1 max_lift=100.9mm clips=17
+[0264] seed=20270123 cm09 x=0.230 success=0 max_lift=2.3mm clips=57
+[0265] seed=20270123 cm09 x=0.235 success=0 max_lift=-0.1mm clips=35
+[0266] seed=20270123 cm09 x=0.240 success=0 max_lift=1.1mm clips=18
+[0267] seed=20270123 cm09 x=0.245 success=0 max_lift=0.9mm clips=15
+[0268] seed=20270123 cm09 x=0.250 success=1 max_lift=99.3mm clips=8
+[0269] seed=20270123 cm09 x=0.255 success=1 max_lift=101.5mm clips=8
+[0270] seed=20270123 cm09 x=0.260 success=1 max_lift=99.6mm clips=12
+
+=== position summary ===
+x=0.220 y=0.000 train_anchor         baseline_y  30/ 30 rate=1.000 max_lift_mean=100.1mm
+x=0.225 y=0.000 unseen_interpolation baseline_y  25/ 30 rate=0.833 max_lift_mean=82.8mm
+x=0.230 y=0.000 train_anchor         baseline_y  19/ 30 rate=0.633 max_lift_mean=64.7mm
+x=0.235 y=0.000 unseen_interpolation baseline_y  10/ 30 rate=0.333 max_lift_mean=37.5mm
+x=0.240 y=0.000 train_anchor         baseline_y  11/ 30 rate=0.367 max_lift_mean=41.4mm
+x=0.245 y=0.000 unseen_interpolation baseline_y  13/ 30 rate=0.433 max_lift_mean=48.4mm
+x=0.250 y=0.000 train_anchor         baseline_y  18/ 30 rate=0.600 max_lift_mean=64.7mm
+x=0.255 y=0.000 unseen_interpolation baseline_y  17/ 30 rate=0.567 max_lift_mean=62.4mm
+x=0.260 y=0.000 train_anchor         baseline_y  14/ 30 rate=0.467 max_lift_mean=54.0mm
+
+completed trials: 270
+trial summary: /home/k-uryu/2026-graduation-thesis-2-uryu/results/x_local_kd_capability_map_v1/formal/naive_pointwise_kd_15/trial_summary.csv
+position summary: /home/k-uryu/2026-graduation-thesis-2-uryu/results/x_local_kd_capability_map_v1/formal/naive_pointwise_kd_15/position_summary.csv
+
+SMOLVLA CLOSED-LOOP BATCH EVALUATION PASSED
+
+========================================
+policy=pi05_reference
+========================================
+WARNING:root:Vision embedding key might need handling: model.paligemma_with_expert.paligemma.model.vision_tower.vision_model.embeddings.patch_embedding.bias
+WARNING:root:Vision embedding key might need handling: model.paligemma_with_expert.paligemma.model.vision_tower.vision_model.embeddings.patch_embedding.weight
+=== batch condition ===
+positions: [0.22, 0.225, 0.23, 0.235, 0.24, 0.245, 0.25, 0.255, 0.26]
+variations: 10
+seeds: [20270121, 20270122, 20270123]
+requested trials: 270
+already completed: 0
+
+=== load policy once ===
+The PI05 model is a direct port of the OpenPI implementation. 
+This implementation follows the original OpenPI structure for compatibility. 
+Original implementation: https://github.com/Physical-Intelligence/openpi
+Loading model from: /home/k-uryu/2026-graduation-thesis-2-uryu/outputs/train/pi05_teacher_dense_x_v2/checkpoints/030000/pretrained_model
+✓ Loaded state dict from model.safetensors
+All keys loaded successfully!
+[0001] seed=20270121 cm00 x=0.220 success=1 max_lift=102.7mm clips=114
+[0002] seed=20270121 cm00 x=0.225 success=1 max_lift=103.6mm clips=121
+[0003] seed=20270121 cm00 x=0.230 success=1 max_lift=104.9mm clips=110
+[0004] seed=20270121 cm00 x=0.235 success=1 max_lift=104.8mm clips=122
+[0005] seed=20270121 cm00 x=0.240 success=1 max_lift=101.0mm clips=105
+[0006] seed=20270121 cm00 x=0.245 success=1 max_lift=97.9mm clips=112
+[0007] seed=20270121 cm00 x=0.250 success=0 max_lift=12.9mm clips=97
+[0008] seed=20270121 cm00 x=0.255 success=1 max_lift=96.8mm clips=117
+[0009] seed=20270121 cm00 x=0.260 success=1 max_lift=97.4mm clips=107
+[0010] seed=20270121 cm01 x=0.220 success=1 max_lift=102.7mm clips=104
+[0011] seed=20270121 cm01 x=0.225 success=1 max_lift=103.5mm clips=103
+[0012] seed=20270121 cm01 x=0.230 success=1 max_lift=103.4mm clips=112
+[0013] seed=20270121 cm01 x=0.235 success=1 max_lift=104.3mm clips=87
+[0014] seed=20270121 cm01 x=0.240 success=1 max_lift=100.1mm clips=107
+[0015] seed=20270121 cm01 x=0.245 success=1 max_lift=99.9mm clips=106
+[0016] seed=20270121 cm01 x=0.250 success=1 max_lift=96.7mm clips=112
+[0017] seed=20270121 cm01 x=0.255 success=1 max_lift=99.7mm clips=107
+[0018] seed=20270121 cm01 x=0.260 success=1 max_lift=98.7mm clips=99
+[0019] seed=20270121 cm02 x=0.220 success=1 max_lift=103.4mm clips=99
+[0020] seed=20270121 cm02 x=0.225 success=1 max_lift=101.7mm clips=90
+[0021] seed=20270121 cm02 x=0.230 success=1 max_lift=106.0mm clips=114
+[0022] seed=20270121 cm02 x=0.235 success=1 max_lift=100.8mm clips=105
+[0023] seed=20270121 cm02 x=0.240 success=0 max_lift=9.3mm clips=122
+[0024] seed=20270121 cm02 x=0.245 success=0 max_lift=8.1mm clips=122
+[0025] seed=20270121 cm02 x=0.250 success=0 max_lift=11.4mm clips=114
+[0026] seed=20270121 cm02 x=0.255 success=0 max_lift=12.9mm clips=95
+[0027] seed=20270121 cm02 x=0.260 success=0 max_lift=11.1mm clips=109
+[0028] seed=20270121 cm03 x=0.220 success=1 max_lift=104.1mm clips=99
+[0029] seed=20270121 cm03 x=0.225 success=1 max_lift=105.9mm clips=104
+[0030] seed=20270121 cm03 x=0.230 success=1 max_lift=103.1mm clips=111
+[0031] seed=20270121 cm03 x=0.235 success=1 max_lift=101.7mm clips=103
+[0032] seed=20270121 cm03 x=0.240 success=0 max_lift=13.8mm clips=103
+[0033] seed=20270121 cm03 x=0.245 success=0 max_lift=4.9mm clips=115
+[0034] seed=20270121 cm03 x=0.250 success=0 max_lift=13.5mm clips=96
+[0035] seed=20270121 cm03 x=0.255 success=0 max_lift=14.0mm clips=93
+[0036] seed=20270121 cm03 x=0.260 success=0 max_lift=13.8mm clips=98
+[0037] seed=20270121 cm04 x=0.220 success=1 max_lift=102.5mm clips=106
+[0038] seed=20270121 cm04 x=0.225 success=1 max_lift=102.0mm clips=103
+[0039] seed=20270121 cm04 x=0.230 success=1 max_lift=104.1mm clips=92
+[0040] seed=20270121 cm04 x=0.235 success=1 max_lift=105.2mm clips=99
+[0041] seed=20270121 cm04 x=0.240 success=0 max_lift=9.1mm clips=129
+[0042] seed=20270121 cm04 x=0.245 success=0 max_lift=14.9mm clips=107
+[0043] seed=20270121 cm04 x=0.250 success=0 max_lift=25.5mm clips=112
+[0044] seed=20270121 cm04 x=0.255 success=0 max_lift=7.8mm clips=112
+[0045] seed=20270121 cm04 x=0.260 success=0 max_lift=13.0mm clips=96
+[0046] seed=20270121 cm05 x=0.220 success=1 max_lift=104.1mm clips=112
+[0047] seed=20270121 cm05 x=0.225 success=1 max_lift=101.7mm clips=112
+[0048] seed=20270121 cm05 x=0.230 success=1 max_lift=102.8mm clips=117
+[0049] seed=20270121 cm05 x=0.235 success=1 max_lift=103.0mm clips=116
+[0050] seed=20270121 cm05 x=0.240 success=1 max_lift=100.3mm clips=103
+[0051] seed=20270121 cm05 x=0.245 success=1 max_lift=99.1mm clips=112
+[0052] seed=20270121 cm05 x=0.250 success=1 max_lift=99.0mm clips=107
+[0053] seed=20270121 cm05 x=0.255 success=1 max_lift=96.4mm clips=107
+[0054] seed=20270121 cm05 x=0.260 success=0 max_lift=5.6mm clips=123
+[0055] seed=20270121 cm06 x=0.220 success=1 max_lift=104.9mm clips=97
+[0056] seed=20270121 cm06 x=0.225 success=1 max_lift=105.3mm clips=99
+[0057] seed=20270121 cm06 x=0.230 success=1 max_lift=103.9mm clips=115
+[0058] seed=20270121 cm06 x=0.235 success=1 max_lift=100.2mm clips=129
+[0059] seed=20270121 cm06 x=0.240 success=0 max_lift=4.6mm clips=95
+[0060] seed=20270121 cm06 x=0.245 success=0 max_lift=12.2mm clips=96
+[0061] seed=20270121 cm06 x=0.250 success=0 max_lift=13.9mm clips=98
+[0062] seed=20270121 cm06 x=0.255 success=0 max_lift=13.3mm clips=101
+[0063] seed=20270121 cm06 x=0.260 success=0 max_lift=16.6mm clips=101
+[0064] seed=20270121 cm07 x=0.220 success=1 max_lift=102.2mm clips=92
+[0065] seed=20270121 cm07 x=0.225 success=1 max_lift=100.5mm clips=78
+[0066] seed=20270121 cm07 x=0.230 success=1 max_lift=105.6mm clips=72
+[0067] seed=20270121 cm07 x=0.235 success=1 max_lift=103.9mm clips=91
+[0068] seed=20270121 cm07 x=0.240 success=0 max_lift=20.5mm clips=93
+[0069] seed=20270121 cm07 x=0.245 success=1 max_lift=97.6mm clips=101
+[0070] seed=20270121 cm07 x=0.250 success=1 max_lift=96.3mm clips=88
+[0071] seed=20270121 cm07 x=0.255 success=1 max_lift=96.2mm clips=86
+[0072] seed=20270121 cm07 x=0.260 success=1 max_lift=93.7mm clips=94
+[0073] seed=20270121 cm08 x=0.220 success=1 max_lift=104.0mm clips=102
+[0074] seed=20270121 cm08 x=0.225 success=1 max_lift=103.6mm clips=88
+[0075] seed=20270121 cm08 x=0.230 success=1 max_lift=102.0mm clips=105
+[0076] seed=20270121 cm08 x=0.235 success=1 max_lift=101.0mm clips=94
+[0077] seed=20270121 cm08 x=0.240 success=0 max_lift=9.6mm clips=103
+[0078] seed=20270121 cm08 x=0.245 success=0 max_lift=13.9mm clips=94
+[0079] seed=20270121 cm08 x=0.250 success=0 max_lift=8.9mm clips=96
+[0080] seed=20270121 cm08 x=0.255 success=0 max_lift=10.4mm clips=87
+[0081] seed=20270121 cm08 x=0.260 success=0 max_lift=10.8mm clips=86
+[0082] seed=20270121 cm09 x=0.220 success=1 max_lift=105.4mm clips=99
+[0083] seed=20270121 cm09 x=0.225 success=1 max_lift=103.3mm clips=131
+[0084] seed=20270121 cm09 x=0.230 success=1 max_lift=104.5mm clips=116
+[0085] seed=20270121 cm09 x=0.235 success=1 max_lift=102.4mm clips=114
+[0086] seed=20270121 cm09 x=0.240 success=1 max_lift=101.0mm clips=127
+[0087] seed=20270121 cm09 x=0.245 success=1 max_lift=97.9mm clips=107
+[0088] seed=20270121 cm09 x=0.250 success=1 max_lift=99.3mm clips=106
+[0089] seed=20270121 cm09 x=0.255 success=1 max_lift=96.8mm clips=111
+[0090] seed=20270121 cm09 x=0.260 success=1 max_lift=95.2mm clips=126
+[0091] seed=20270122 cm00 x=0.220 success=1 max_lift=103.1mm clips=112
+[0092] seed=20270122 cm00 x=0.225 success=1 max_lift=102.3mm clips=99
+[0093] seed=20270122 cm00 x=0.230 success=1 max_lift=103.5mm clips=84
+[0094] seed=20270122 cm00 x=0.235 success=1 max_lift=102.5mm clips=90
+[0095] seed=20270122 cm00 x=0.240 success=1 max_lift=101.3mm clips=86
+[0096] seed=20270122 cm00 x=0.245 success=0 max_lift=30.4mm clips=81
+[0097] seed=20270122 cm00 x=0.250 success=0 max_lift=8.1mm clips=79
+[0098] seed=20270122 cm00 x=0.255 success=0 max_lift=29.1mm clips=71
+[0099] seed=20270122 cm00 x=0.260 success=1 max_lift=98.4mm clips=90
+[0100] seed=20270122 cm01 x=0.220 success=1 max_lift=101.8mm clips=98
+[0101] seed=20270122 cm01 x=0.225 success=1 max_lift=104.0mm clips=112
+[0102] seed=20270122 cm01 x=0.230 success=1 max_lift=105.7mm clips=94
+[0103] seed=20270122 cm01 x=0.235 success=1 max_lift=103.2mm clips=100
+[0104] seed=20270122 cm01 x=0.240 success=1 max_lift=101.9mm clips=87
+[0105] seed=20270122 cm01 x=0.245 success=1 max_lift=98.9mm clips=94
+[0106] seed=20270122 cm01 x=0.250 success=0 max_lift=11.2mm clips=78
+[0107] seed=20270122 cm01 x=0.255 success=0 max_lift=17.3mm clips=73
+[0108] seed=20270122 cm01 x=0.260 success=0 max_lift=10.7mm clips=75
+[0109] seed=20270122 cm02 x=0.220 success=1 max_lift=103.0mm clips=103
+[0110] seed=20270122 cm02 x=0.225 success=1 max_lift=102.6mm clips=115
+[0111] seed=20270122 cm02 x=0.230 success=1 max_lift=103.8mm clips=101
+[0112] seed=20270122 cm02 x=0.235 success=1 max_lift=104.6mm clips=100
+[0113] seed=20270122 cm02 x=0.240 success=1 max_lift=100.1mm clips=92
+[0114] seed=20270122 cm02 x=0.245 success=1 max_lift=100.3mm clips=92
+[0115] seed=20270122 cm02 x=0.250 success=1 max_lift=98.5mm clips=89
+[0116] seed=20270122 cm02 x=0.255 success=1 max_lift=97.6mm clips=78
+[0117] seed=20270122 cm02 x=0.260 success=0 max_lift=10.2mm clips=64
+[0118] seed=20270122 cm03 x=0.220 success=1 max_lift=103.6mm clips=94
+[0119] seed=20270122 cm03 x=0.225 success=1 max_lift=102.9mm clips=90
+[0120] seed=20270122 cm03 x=0.230 success=1 max_lift=105.6mm clips=78
+[0121] seed=20270122 cm03 x=0.235 success=1 max_lift=105.5mm clips=81
+[0122] seed=20270122 cm03 x=0.240 success=1 max_lift=104.2mm clips=91
+[0123] seed=20270122 cm03 x=0.245 success=1 max_lift=99.6mm clips=81
+[0124] seed=20270122 cm03 x=0.250 success=1 max_lift=97.4mm clips=94
+[0125] seed=20270122 cm03 x=0.255 success=1 max_lift=100.5mm clips=67
+[0126] seed=20270122 cm03 x=0.260 success=1 max_lift=97.8mm clips=82
+[0127] seed=20270122 cm04 x=0.220 success=1 max_lift=103.8mm clips=114
+[0128] seed=20270122 cm04 x=0.225 success=1 max_lift=102.3mm clips=103
+[0129] seed=20270122 cm04 x=0.230 success=1 max_lift=103.8mm clips=99
+[0130] seed=20270122 cm04 x=0.235 success=1 max_lift=106.4mm clips=88
+[0131] seed=20270122 cm04 x=0.240 success=1 max_lift=101.8mm clips=82
+[0132] seed=20270122 cm04 x=0.245 success=1 max_lift=100.6mm clips=89
+[0133] seed=20270122 cm04 x=0.250 success=1 max_lift=99.6mm clips=76
+[0134] seed=20270122 cm04 x=0.255 success=1 max_lift=98.5mm clips=75
+[0135] seed=20270122 cm04 x=0.260 success=0 max_lift=40.2mm clips=55
+[0136] seed=20270122 cm05 x=0.220 success=1 max_lift=102.9mm clips=101
+[0137] seed=20270122 cm05 x=0.225 success=1 max_lift=103.9mm clips=109
+[0138] seed=20270122 cm05 x=0.230 success=1 max_lift=106.0mm clips=102
+[0139] seed=20270122 cm05 x=0.235 success=1 max_lift=103.5mm clips=107
+[0140] seed=20270122 cm05 x=0.240 success=1 max_lift=100.3mm clips=84
+[0141] seed=20270122 cm05 x=0.245 success=1 max_lift=100.0mm clips=101
+[0142] seed=20270122 cm05 x=0.250 success=0 max_lift=7.6mm clips=88
+[0143] seed=20270122 cm05 x=0.255 success=0 max_lift=11.5mm clips=86
+[0144] seed=20270122 cm05 x=0.260 success=1 max_lift=100.8mm clips=107
+[0145] seed=20270122 cm06 x=0.220 success=1 max_lift=103.2mm clips=104
+[0146] seed=20270122 cm06 x=0.225 success=1 max_lift=101.8mm clips=100
+[0147] seed=20270122 cm06 x=0.230 success=1 max_lift=105.7mm clips=80
+[0148] seed=20270122 cm06 x=0.235 success=1 max_lift=104.8mm clips=84
+[0149] seed=20270122 cm06 x=0.240 success=1 max_lift=104.6mm clips=86
+[0150] seed=20270122 cm06 x=0.245 success=1 max_lift=103.4mm clips=94
+[0151] seed=20270122 cm06 x=0.250 success=1 max_lift=102.1mm clips=91
+[0152] seed=20270122 cm06 x=0.255 success=0 max_lift=30.2mm clips=95
+[0153] seed=20270122 cm06 x=0.260 success=0 max_lift=8.5mm clips=107
+[0154] seed=20270122 cm07 x=0.220 success=1 max_lift=103.3mm clips=90
+[0155] seed=20270122 cm07 x=0.225 success=1 max_lift=105.5mm clips=77
+[0156] seed=20270122 cm07 x=0.230 success=1 max_lift=105.7mm clips=74
+[0157] seed=20270122 cm07 x=0.235 success=1 max_lift=104.9mm clips=72
+[0158] seed=20270122 cm07 x=0.240 success=1 max_lift=102.0mm clips=70
+[0159] seed=20270122 cm07 x=0.245 success=1 max_lift=100.7mm clips=64
+[0160] seed=20270122 cm07 x=0.250 success=1 max_lift=98.1mm clips=65
+[0161] seed=20270122 cm07 x=0.255 success=0 max_lift=13.7mm clips=46
+[0162] seed=20270122 cm07 x=0.260 success=0 max_lift=15.2mm clips=50
+[0163] seed=20270122 cm08 x=0.220 success=1 max_lift=103.2mm clips=106
+[0164] seed=20270122 cm08 x=0.225 success=1 max_lift=103.0mm clips=104
+[0165] seed=20270122 cm08 x=0.230 success=1 max_lift=103.2mm clips=104
+[0166] seed=20270122 cm08 x=0.235 success=1 max_lift=104.3mm clips=107
+[0167] seed=20270122 cm08 x=0.240 success=1 max_lift=103.2mm clips=104
+[0168] seed=20270122 cm08 x=0.245 success=1 max_lift=100.2mm clips=97
+[0169] seed=20270122 cm08 x=0.250 success=0 max_lift=14.3mm clips=90
+[0170] seed=20270122 cm08 x=0.255 success=0 max_lift=9.4mm clips=78
+[0171] seed=20270122 cm08 x=0.260 success=0 max_lift=13.6mm clips=70
+[0172] seed=20270122 cm09 x=0.220 success=1 max_lift=102.2mm clips=115
+[0173] seed=20270122 cm09 x=0.225 success=1 max_lift=101.9mm clips=108
+[0174] seed=20270122 cm09 x=0.230 success=0 max_lift=14.1mm clips=123
+[0175] seed=20270122 cm09 x=0.235 success=1 max_lift=100.8mm clips=89
+[0176] seed=20270122 cm09 x=0.240 success=1 max_lift=104.2mm clips=105
+[0177] seed=20270122 cm09 x=0.245 success=1 max_lift=103.8mm clips=89
+[0178] seed=20270122 cm09 x=0.250 success=1 max_lift=101.7mm clips=91
+[0179] seed=20270122 cm09 x=0.255 success=1 max_lift=102.2mm clips=91
+[0180] seed=20270122 cm09 x=0.260 success=1 max_lift=100.5mm clips=89
+[0181] seed=20270123 cm00 x=0.220 success=1 max_lift=103.6mm clips=106
+[0182] seed=20270123 cm00 x=0.225 success=1 max_lift=105.2mm clips=101
+[0183] seed=20270123 cm00 x=0.230 success=1 max_lift=104.0mm clips=109
+[0184] seed=20270123 cm00 x=0.235 success=1 max_lift=104.9mm clips=114
+[0185] seed=20270123 cm00 x=0.240 success=1 max_lift=105.0mm clips=110
+[0186] seed=20270123 cm00 x=0.245 success=1 max_lift=105.0mm clips=110
+[0187] seed=20270123 cm00 x=0.250 success=1 max_lift=102.1mm clips=102
+[0188] seed=20270123 cm00 x=0.255 success=1 max_lift=103.1mm clips=100
+[0189] seed=20270123 cm00 x=0.260 success=1 max_lift=100.4mm clips=102
+[0190] seed=20270123 cm01 x=0.220 success=1 max_lift=102.2mm clips=97
+[0191] seed=20270123 cm01 x=0.225 success=1 max_lift=99.8mm clips=104
+[0192] seed=20270123 cm01 x=0.230 success=1 max_lift=104.1mm clips=106
+[0193] seed=20270123 cm01 x=0.235 success=1 max_lift=104.3mm clips=114
+[0194] seed=20270123 cm01 x=0.240 success=1 max_lift=102.5mm clips=111
+[0195] seed=20270123 cm01 x=0.245 success=1 max_lift=102.9mm clips=105
+[0196] seed=20270123 cm01 x=0.250 success=1 max_lift=100.4mm clips=108
+[0197] seed=20270123 cm01 x=0.255 success=1 max_lift=98.7mm clips=108
+[0198] seed=20270123 cm01 x=0.260 success=1 max_lift=99.4mm clips=114
+[0199] seed=20270123 cm02 x=0.220 success=1 max_lift=100.3mm clips=128
+[0200] seed=20270123 cm02 x=0.225 success=1 max_lift=104.3mm clips=111
+[0201] seed=20270123 cm02 x=0.230 success=1 max_lift=102.9mm clips=104
+[0202] seed=20270123 cm02 x=0.235 success=1 max_lift=104.4mm clips=97
+[0203] seed=20270123 cm02 x=0.240 success=1 max_lift=104.9mm clips=119
+[0204] seed=20270123 cm02 x=0.245 success=1 max_lift=101.6mm clips=116
+[0205] seed=20270123 cm02 x=0.250 success=1 max_lift=102.2mm clips=109
+[0206] seed=20270123 cm02 x=0.255 success=1 max_lift=100.0mm clips=117
+[0207] seed=20270123 cm02 x=0.260 success=1 max_lift=98.6mm clips=122
+[0208] seed=20270123 cm03 x=0.220 success=1 max_lift=105.9mm clips=106
+[0209] seed=20270123 cm03 x=0.225 success=1 max_lift=105.1mm clips=117
+[0210] seed=20270123 cm03 x=0.230 success=1 max_lift=104.8mm clips=81
+[0211] seed=20270123 cm03 x=0.235 success=1 max_lift=105.1mm clips=95
+[0212] seed=20270123 cm03 x=0.240 success=1 max_lift=101.0mm clips=103
+[0213] seed=20270123 cm03 x=0.245 success=1 max_lift=99.5mm clips=110
+[0214] seed=20270123 cm03 x=0.250 success=0 max_lift=12.5mm clips=126
+[0215] seed=20270123 cm03 x=0.255 success=0 max_lift=13.1mm clips=118
+[0216] seed=20270123 cm03 x=0.260 success=0 max_lift=12.6mm clips=121
+[0217] seed=20270123 cm04 x=0.220 success=1 max_lift=103.7mm clips=96
+[0218] seed=20270123 cm04 x=0.225 success=1 max_lift=101.1mm clips=90
+[0219] seed=20270123 cm04 x=0.230 success=1 max_lift=104.4mm clips=103
+[0220] seed=20270123 cm04 x=0.235 success=1 max_lift=104.0mm clips=105
+[0221] seed=20270123 cm04 x=0.240 success=1 max_lift=103.2mm clips=117
+[0222] seed=20270123 cm04 x=0.245 success=1 max_lift=101.6mm clips=128
+[0223] seed=20270123 cm04 x=0.250 success=1 max_lift=101.1mm clips=114
+[0224] seed=20270123 cm04 x=0.255 success=1 max_lift=98.9mm clips=108
+[0225] seed=20270123 cm04 x=0.260 success=1 max_lift=99.7mm clips=110
+[0226] seed=20270123 cm05 x=0.220 success=1 max_lift=104.8mm clips=114
+[0227] seed=20270123 cm05 x=0.225 success=1 max_lift=101.7mm clips=124
+[0228] seed=20270123 cm05 x=0.230 success=1 max_lift=105.4mm clips=126
+[0229] seed=20270123 cm05 x=0.235 success=1 max_lift=104.5mm clips=116
+[0230] seed=20270123 cm05 x=0.240 success=1 max_lift=103.4mm clips=117
+[0231] seed=20270123 cm05 x=0.245 success=1 max_lift=104.3mm clips=102
+[0232] seed=20270123 cm05 x=0.250 success=1 max_lift=100.2mm clips=113
+[0233] seed=20270123 cm05 x=0.255 success=1 max_lift=98.4mm clips=118
+[0234] seed=20270123 cm05 x=0.260 success=0 max_lift=8.8mm clips=141
+[0235] seed=20270123 cm06 x=0.220 success=1 max_lift=105.5mm clips=101
+[0236] seed=20270123 cm06 x=0.225 success=1 max_lift=104.9mm clips=79
+[0237] seed=20270123 cm06 x=0.230 success=1 max_lift=103.4mm clips=110
+[0238] seed=20270123 cm06 x=0.235 success=1 max_lift=103.0mm clips=106
+[0239] seed=20270123 cm06 x=0.240 success=1 max_lift=101.0mm clips=108
+[0240] seed=20270123 cm06 x=0.245 success=0 max_lift=12.7mm clips=122
+[0241] seed=20270123 cm06 x=0.250 success=0 max_lift=13.2mm clips=131
+[0242] seed=20270123 cm06 x=0.255 success=0 max_lift=13.3mm clips=117
+[0243] seed=20270123 cm06 x=0.260 success=0 max_lift=13.2mm clips=128
+[0244] seed=20270123 cm07 x=0.220 success=1 max_lift=102.2mm clips=99
+[0245] seed=20270123 cm07 x=0.225 success=1 max_lift=103.1mm clips=82
+[0246] seed=20270123 cm07 x=0.230 success=1 max_lift=105.1mm clips=85
+[0247] seed=20270123 cm07 x=0.235 success=1 max_lift=104.7mm clips=83
+[0248] seed=20270123 cm07 x=0.240 success=1 max_lift=102.7mm clips=101
+[0249] seed=20270123 cm07 x=0.245 success=1 max_lift=98.7mm clips=98
+[0250] seed=20270123 cm07 x=0.250 success=0 max_lift=22.2mm clips=106
+[0251] seed=20270123 cm07 x=0.255 success=0 max_lift=13.0mm clips=85
+[0252] seed=20270123 cm07 x=0.260 success=1 max_lift=96.1mm clips=96
+[0253] seed=20270123 cm08 x=0.220 success=1 max_lift=104.0mm clips=99
+[0254] seed=20270123 cm08 x=0.225 success=1 max_lift=104.1mm clips=105
+[0255] seed=20270123 cm08 x=0.230 success=1 max_lift=103.0mm clips=112
+[0256] seed=20270123 cm08 x=0.235 success=1 max_lift=100.8mm clips=116
+[0257] seed=20270123 cm08 x=0.240 success=0 max_lift=5.7mm clips=114
+[0258] seed=20270123 cm08 x=0.245 success=0 max_lift=11.4mm clips=121
+[0259] seed=20270123 cm08 x=0.250 success=0 max_lift=13.0mm clips=113
+[0260] seed=20270123 cm08 x=0.255 success=0 max_lift=14.4mm clips=129
+[0261] seed=20270123 cm08 x=0.260 success=0 max_lift=12.0mm clips=103
+[0262] seed=20270123 cm09 x=0.220 success=1 max_lift=105.7mm clips=138
+[0263] seed=20270123 cm09 x=0.225 success=1 max_lift=103.7mm clips=130
+[0264] seed=20270123 cm09 x=0.230 success=1 max_lift=104.6mm clips=140
+[0265] seed=20270123 cm09 x=0.235 success=1 max_lift=105.3mm clips=121
+[0266] seed=20270123 cm09 x=0.240 success=1 max_lift=101.8mm clips=137
+[0267] seed=20270123 cm09 x=0.245 success=1 max_lift=100.4mm clips=119
+[0268] seed=20270123 cm09 x=0.250 success=1 max_lift=97.7mm clips=129
+[0269] seed=20270123 cm09 x=0.255 success=1 max_lift=98.9mm clips=119
+[0270] seed=20270123 cm09 x=0.260 success=0 max_lift=22.4mm clips=125
+
+=== position summary ===
+x=0.220 y=0.000 train_anchor         baseline_y  30/ 30 rate=1.000 max_lift_mean=103.5mm
+x=0.225 y=0.000 unseen_interpolation baseline_y  30/ 30 rate=1.000 max_lift_mean=103.1mm
+x=0.230 y=0.000 train_anchor         baseline_y  29/ 30 rate=0.967 max_lift_mean=101.3mm
+x=0.235 y=0.000 unseen_interpolation baseline_y  30/ 30 rate=1.000 max_lift_mean=103.6mm
+x=0.240 y=0.000 train_anchor         baseline_y  23/ 30 rate=0.767 max_lift_mean=80.8mm
+x=0.245 y=0.000 unseen_interpolation baseline_y  22/ 30 rate=0.733 max_lift_mean=77.4mm
+x=0.250 y=0.000 train_anchor         baseline_y  16/ 30 rate=0.533 max_lift_mean=59.3mm
+x=0.255 y=0.000 unseen_interpolation baseline_y  15/ 30 rate=0.500 max_lift_mean=56.9mm
+x=0.260 y=0.000 train_anchor         baseline_y  13/ 30 rate=0.433 max_lift_mean=50.5mm
+
+completed trials: 270
+trial summary: /home/k-uryu/2026-graduation-thesis-2-uryu/results/x_local_kd_capability_map_v1/formal/pi05_reference/trial_summary.csv
+position summary: /home/k-uryu/2026-graduation-thesis-2-uryu/results/x_local_kd_capability_map_v1/formal/pi05_reference/position_summary.csv
+
+PI05 TEACHER CLOSED-LOOP BATCH EVALUATION PASSED
+
+CAPABILITY MAP V1 ROLLOUTS COMPLETE

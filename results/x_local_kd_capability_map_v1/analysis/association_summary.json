@@ -1,0 +1,53 @@
+{
+  "experiment_id": "x_local_kd_capability_map_v1",
+  "stage": "prospective_capability_mapping",
+  "positions_m": [
+    0.22,
+    0.225,
+    0.23,
+    0.235,
+    0.24,
+    0.245,
+    0.25,
+    0.255,
+    0.26
+  ],
+  "trials_per_position_per_policy": 30,
+  "total_formal_rollouts": 1080,
+  "teacher_advantage_definition": "pi05_reference_successes - frozen_smolvla_successes",
+  "kd_target_effect_definition": "naive_pointwise_kd_15_successes - matched_control_15_successes",
+  "teacher_advantage_counts": [
+    0,
+    9,
+    11,
+    21,
+    13,
+    11,
+    2,
+    -3,
+    -7
+  ],
+  "kd_target_effect_counts": [
+    1,
+    4,
+    3,
+    -1,
+    1,
+    1,
+    1,
+    -1,
+    -7
+  ],
+  "primary_association": {
+    "metric": "spearman_rank_correlation",
+    "value": 0.32926421852862914,
+    "n_x_positions": 9
+  },
+  "secondary_association": {
+    "pearson_correlation": 0.5046354744686905,
+    "sign_agreement_count": 7,
+    "sign_agreement_total": 9,
+    "sign_rule": "positive=1, negative=-1, zero=0; zero agrees only with zero"
+  },
+  "interpretation_limit": "This is a prospectively frozen capability-map analysis. The association is descriptive and does not establish causality or constitute a pass/fail confirmation."
+}
