@@ -1,0 +1,32 @@
+{
+  "checkpoint": "/home/k-uryu/2026-graduation-thesis-2-uryu/outputs/train/smolvla_baseline_v1/checkpoints/030000/pretrained_model",
+  "object_x_m": [
+    0.22,
+    0.235,
+    0.24,
+    0.245,
+    0.26
+  ],
+  "training_anchor_x_m": [
+    0.22,
+    0.24,
+    0.26
+  ],
+  "variation_ids": [
+    "v00",
+    "v05",
+    "v10"
+  ],
+  "noise_seeds": [
+    20260920
+  ],
+  "noise_pairing": "For each noise seed, the RNG is reset at the start of every rollout, so all positions and variations receive the same sequence of chunk noises.",
+  "frames": 210,
+  "fps": 30.0,
+  "success_minimum_lift_m": 0.07,
+  "success_hold_duration_s": 0.5,
+  "execution_horizon": 50,
+  "script_or_ik_during_rollout": false,
+  "action_execution": "SmolVLA postprocessed action; clipped only to MuJoCo actuator ctrlrange.",
+  "completed_trials": 15
+}
