@@ -1,0 +1,81 @@
+{
+  "experiment_id": "x_local_kd_selective_retention_v2_independent_evaluation",
+  "interpretation_limit": "Selective+Retention v2 was designed after the earlier capability-map and Selective-v1 results. This confirmation uses fresh ret00-ret09 trajectory variations and fresh policy-noise seeds. Directional outcomes are descriptive; no separately calibrated significance test was preregistered.",
+  "overall_success_counts": {
+    "frozen_smolvla": 188,
+    "matched_control_15": 181,
+    "naive_pointwise_kd_15": 178,
+    "pi05_reference": 158,
+    "selective_kd_15": 183,
+    "selective_retention_v2_15": 181
+  },
+  "primary_outcomes": {
+    "overall_retention_effect": {
+      "difference_count": -2,
+      "difference_rate_points": -0.7407407407407408,
+      "direction_observed": false,
+      "directional_hypothesis": "selective_retention_v2_15 > selective_kd_15",
+      "retention_v2_successes": 181,
+      "selective_v1_successes": 183
+    },
+    "teacher_disadvantage_protection": {
+      "difference_count": -2,
+      "difference_rate_points": -3.3333333333333335,
+      "direction_observed": false,
+      "directional_hypothesis": "selective_retention_v2_15 > selective_kd_15",
+      "positions_m": [
+        0.255,
+        0.26
+      ],
+      "retention_v2_successes": 34,
+      "selective_v1_successes": 36
+    }
+  },
+  "secondary_outcomes": {
+    "gated_anchor_success_counts": {
+      "frozen_smolvla": 38,
+      "matched_control_15": 34,
+      "naive_pointwise_kd_15": 40,
+      "pi05_reference": 44,
+      "selective_kd_15": 38,
+      "selective_retention_v2_15": 37
+    },
+    "gated_training_anchor_positions_m": [
+      0.23,
+      0.24
+    ],
+    "overall_retention_v2_vs_frozen_count": -7,
+    "overall_retention_v2_vs_matched_count": 0,
+    "overall_retention_v2_vs_naive_count": 3,
+    "paired_bundle_overall": {
+      "mean_difference": -0.06666666666666667,
+      "negative_bundles": 4,
+      "positive_bundles": 2,
+      "sum_difference": -2,
+      "tie_bundles": 24
+    },
+    "paired_bundle_protection": {
+      "mean_difference": -0.06666666666666667,
+      "negative_bundles": 2,
+      "positive_bundles": 0,
+      "sum_difference": -2,
+      "tie_bundles": 28
+    },
+    "ungated_anchor_success_counts": {
+      "frozen_smolvla": 68,
+      "matched_control_15": 71,
+      "naive_pointwise_kd_15": 58,
+      "pi05_reference": 41,
+      "selective_kd_15": 66,
+      "selective_retention_v2_15": 65
+    },
+    "ungated_training_anchor_positions_m": [
+      0.22,
+      0.25,
+      0.26
+    ]
+  },
+  "stage": "fresh_selective_retention_v2_confirmation",
+  "total_formal_rollouts": 1620,
+  "trials_per_policy": 270
+}

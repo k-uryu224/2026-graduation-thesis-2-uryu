@@ -1,0 +1,10 @@
+object_x_m,position_type,frozen_successes,matched_successes,naive_kd_successes,selective_v1_successes,retention_v2_successes,pi05_successes,retention_v2_vs_selective_v1_count,retention_v2_vs_matched_count,retention_v2_vs_naive_count,retention_v2_vs_frozen_count,teacher_advantage_count
+0.22,train_anchor,29,28,28,29,29,30,0,1,1,0,1
+0.225,unseen_interpolation,23,20,27,22,22,30,0,2,-5,-1,7
+0.23,train_anchor,19,18,19,18,17,29,-1,-1,-2,-2,10
+0.235,unseen_interpolation,17,13,19,14,15,26,1,2,-4,-2,9
+0.24,train_anchor,19,16,21,20,20,15,0,4,-1,1,-4
+0.245,unseen_interpolation,21,21,21,22,22,11,0,1,1,1,-10
+0.25,train_anchor,23,24,19,22,22,8,0,-2,3,-1,-15
+0.255,unseen_interpolation,21,22,13,21,20,6,-1,-2,7,-1,-15
+0.26,train_anchor,16,19,11,15,14,3,-1,-5,3,-2,-13
