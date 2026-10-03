@@ -1,0 +1,148 @@
+{
+  "experiment_id": "x_local_kd_selective_retention_v2_independent_evaluation",
+  "stage": "pre_outcome_evaluation_protocol",
+
+  "design_basis": {
+    "selective_v1_independent_result_tag": "x-local-kd-selective-v1-independent-evaluation-results",
+    "selective_retention_v2_training_result_tag": "x-local-kd-selective-retention-v2-training-results",
+    "question": "Does frozen-student retention improve Selective KD under fresh evaluation conditions, especially in the previously identified teacher-disadvantage region?"
+  },
+
+  "positions_m": [
+    0.220,
+    0.225,
+    0.230,
+    0.235,
+    0.240,
+    0.245,
+    0.250,
+    0.255,
+    0.260
+  ],
+
+  "position_types": {
+    "training_anchor_m": [
+      0.220,
+      0.230,
+      0.240,
+      0.250,
+      0.260
+    ],
+    "unseen_interpolation_m": [
+      0.225,
+      0.235,
+      0.245,
+      0.255
+    ],
+    "teacher_disadvantage_protection_m": [
+      0.255,
+      0.260
+    ],
+    "gated_training_anchor_m": [
+      0.230,
+      0.240
+    ],
+    "ungated_training_anchor_m": [
+      0.220,
+      0.250,
+      0.260
+    ]
+  },
+
+  "fresh_variations": {
+    "ids": [
+      "ret00",
+      "ret01",
+      "ret02",
+      "ret03",
+      "ret04",
+      "ret05",
+      "ret06",
+      "ret07",
+      "ret08",
+      "ret09"
+    ],
+    "generation_seed": 20270301,
+    "numpy_bit_generator": "PCG64",
+    "pregrasp_z_offset_m_distribution": "Uniform[-0.005, +0.005]",
+    "home_joint_offset_deg_distribution": "Five independent Uniform[-2.0, +2.0]",
+    "count": 10,
+    "resampling": false,
+    "must_not_reuse_sel00_sel09": true
+  },
+
+  "policy_noise_seeds": [
+    20270321,
+    20270322,
+    20270323
+  ],
+
+  "frames_per_trial": 210,
+  "trials_per_position_per_policy": 30,
+  "trials_per_policy": 270,
+  "policy_count": 6,
+  "total_formal_rollouts": 1620,
+
+  "policies": {
+    "frozen_smolvla": {
+      "checkpoint": "outputs/train/smolvla_baseline_dense_x_v2/checkpoints/030000/pretrained_model"
+    },
+    "matched_control_15": {
+      "checkpoint": "outputs/train/x_local_kd_retention_safe_v2/matched_control/checkpoints/000015/pretrained_model"
+    },
+    "naive_pointwise_kd_15": {
+      "checkpoint": "outputs/train/x_local_kd_screening_v2/naive_pointwise_kd/checkpoints/000015/pretrained_model"
+    },
+    "selective_kd_15": {
+      "checkpoint": "outputs/train/x_local_kd_selective_v1/selective_kd/checkpoints/000015/pretrained_model"
+    },
+    "selective_retention_v2_15": {
+      "checkpoint": "outputs/train/x_local_kd_selective_retention_v2/selective_retention/checkpoints/000015/pretrained_model"
+    },
+    "pi05_reference": {
+      "checkpoint": "outputs/train/pi05_teacher_dense_x_v2/checkpoints/030000/pretrained_model"
+    }
+  },
+
+  "primary_outcomes": {
+    "overall_retention_effect": {
+      "comparison": "selective_retention_v2_15 - selective_kd_15",
+      "population": "all 9 positions, 270 trials per policy",
+      "directional_hypothesis": "selective_retention_v2_15 > selective_kd_15"
+    },
+    "teacher_disadvantage_protection": {
+      "comparison": "selective_retention_v2_15 - selective_kd_15",
+      "positions_m": [
+        0.255,
+        0.260
+      ],
+      "population": "60 trials per policy",
+      "directional_hypothesis": "selective_retention_v2_15 > selective_kd_15"
+    }
+  },
+
+  "secondary_outcomes": [
+    "overall selective_retention_v2_15 versus matched_control_15",
+    "overall selective_retention_v2_15 versus naive_pointwise_kd_15",
+    "overall selective_retention_v2_15 versus frozen_smolvla",
+    "per-position success-count differences",
+    "gated training anchors 0.230 and 0.240",
+    "ungated training anchors 0.220, 0.250 and 0.260",
+    "paired bundle comparison over the 30 variation_id x noise_seed bundles",
+    "paired bundle comparison at 0.255 and 0.260"
+  ],
+
+  "interpretation_rules": [
+    "The two primary directional outcomes are fixed before any ret00-ret09 rollout is observed.",
+    "The formal Selective+Retention checkpoint is step 15 only.",
+    "Do not select step 5 or step 10 using evaluation outcomes.",
+    "Do not change lambda_retention after observing evaluation outcomes.",
+    "Do not change the selective gate after observing evaluation outcomes.",
+    "Do not drop positions, variations, seeds or failed trials after observing outcomes.",
+    "The earlier capability map and Selective v1 results are method-design data, not independent confirmation data.",
+    "This evaluation uses fresh trajectory variations and fresh policy-noise seeds.",
+    "Directional outcomes are descriptive; no separately calibrated significance test is preregistered.",
+    "If Selective+Retention improves over Selective v1 but remains below matched-control, report both facts.",
+    "If either primary directional hypothesis fails, report the failure without retuning on this evaluation set."
+  ]
+}
