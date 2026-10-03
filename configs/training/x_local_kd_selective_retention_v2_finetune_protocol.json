@@ -1,0 +1,72 @@
+{
+  "experiment_id": "x_local_kd_selective_retention_v2",
+  "stage": "pre_outcome_training_protocol",
+  "design_basis": {
+    "selective_v1_results_commit": "f51abf3",
+    "principle": "Add frozen-student retention to selective KD without changing the selective gate, training observations, teacher targets, optimizer, trainable scope, or formal training step."
+  },
+  "base_checkpoint": "outputs/train/smolvla_baseline_dense_x_v2/checkpoints/030000/pretrained_model",
+  "frozen_retention_reference_checkpoint": "outputs/train/smolvla_baseline_dense_x_v2/checkpoints/030000/pretrained_model",
+  "teacher_checkpoint": "outputs/train/pi05_teacher_dense_x_v2/checkpoints/030000/pretrained_model",
+  "training_data": "results/x_local_kd_selective_v1/training_data/training_samples_selective_kd.npz",
+  "selective_target_key": "target_selective_kd",
+  "sample_count": 25,
+  "gate": {
+    "inherit_from_selective_v1": true,
+    "teacher_positions_m": [0.230, 0.240],
+    "student_demo_positions_m": [0.220, 0.250, 0.260],
+    "teacher_target_samples": 10,
+    "demo_target_samples": 15,
+    "gate_must_not_be_changed": true
+  },
+  "objective": {
+    "total": "L_selective + lambda_retention * L_retention",
+    "selective_loss": "Existing native SmolVLA training loss using target_selective_kd.",
+    "retention_loss": "Mean squared difference between current-model and frozen-base flow-velocity predictions on ungated samples only.",
+    "retention_positions_m": [0.220, 0.250, 0.260],
+    "same_observation": true,
+    "same_flow_time_t": true,
+    "same_noise": true,
+    "same_noised_action": true,
+    "same_native_action_mask": true,
+    "frozen_reference_stop_gradient": true,
+    "frozen_reference_eval_mode": true,
+    "lambda_retention": 1.0,
+    "lambda_sweep": false,
+    "loss_reduction": "Compute the native selective loss and the ungated retention loss as independently normalized means, then add them with lambda_retention=1.0."
+  },
+  "optimization": {
+    "optimizer": "AdamW",
+    "learning_rate": 2.5e-6,
+    "schedule": "constant",
+    "betas": [0.9, 0.95],
+    "eps": 1e-8,
+    "weight_decay": 1e-10,
+    "gradient_clip_norm": 10.0,
+    "micro_batch_size": 5,
+    "gradient_accumulation_steps": 5,
+    "effective_batch_size": 25,
+    "shuffle": false,
+    "seed": 20261110
+  },
+  "training": {
+    "candidate_checkpoint_steps": [5, 10, 15],
+    "formal_checkpoint_step": 15,
+    "checkpoint_selection": false,
+    "evaluation_based_selection": false,
+    "expected_total_parameters": 450046176,
+    "expected_trainable_parameters": 99880992,
+    "trainable_scope": "Exactly the same trainable/frozen parameter scope as matched-control15 and selective-kd-v1."
+  },
+  "prohibited_post_outcome_changes": [
+    "change_gate",
+    "change_lambda_retention",
+    "change_learning_rate",
+    "change_training_steps",
+    "change_training_positions",
+    "regenerate_teacher_targets",
+    "select_checkpoint_by_evaluation",
+    "add_lprd_loss",
+    "add_on_policy_data"
+  ]
+}
