@@ -309,7 +309,9 @@ def retention_sum_and_count(
 
     reference = (
         reference_velocity[
-            local_retention_mask,
+            local_retention_mask
+            .detach()
+            .cpu(),
             :,
             :action_dim,
         ]

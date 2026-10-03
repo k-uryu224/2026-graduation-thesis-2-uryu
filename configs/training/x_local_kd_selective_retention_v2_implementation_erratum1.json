@@ -1,0 +1,15 @@
+{
+  "experiment_id": "x_local_kd_selective_retention_v2",
+  "erratum": 1,
+  "original_implementation_commit": "f6488a4",
+  "issue": "Frozen retention velocities are cached on CPU, but the CUDA retention mask was used directly to index the CPU tensor.",
+  "failure_point": "First training micro-batch, before backward and before optimizer.step.",
+  "optimizer_updates_before_failure": 0,
+  "experimental_outcomes_observed_before_fix": false,
+  "fix": "Move only the retention mask used to index the cached CPU reference velocity to CPU before indexing.",
+  "protocol_changed": false,
+  "gate_changed": false,
+  "lambda_changed": false,
+  "training_data_changed": false,
+  "optimization_changed": false
+}
