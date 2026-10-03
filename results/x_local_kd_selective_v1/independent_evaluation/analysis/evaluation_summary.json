@@ -1,0 +1,80 @@
+{
+  "experiment_id": "x_local_kd_selective_v1_independent_evaluation",
+  "stage": "fresh_selective_kd_confirmation",
+  "total_formal_rollouts": 1350,
+  "trials_per_policy": 270,
+  "overall_success_counts": {
+    "frozen_smolvla": 182,
+    "matched_control_15": 188,
+    "naive_pointwise_kd_15": 164,
+    "selective_kd_15": 171,
+    "pi05_reference": 204
+  },
+  "primary_outcomes": {
+    "overall_selective_vs_naive": {
+      "selective_successes": 171,
+      "naive_successes": 164,
+      "difference_count": 7,
+      "difference_rate_points": 2.5925925925925926,
+      "directional_hypothesis": "selective > naive",
+      "direction_observed": true
+    },
+    "teacher_disadvantage_protection": {
+      "positions_m": [
+        0.255,
+        0.26
+      ],
+      "selective_successes": 23,
+      "naive_successes": 19,
+      "difference_count": 4,
+      "difference_rate_points": 6.666666666666667,
+      "directional_hypothesis": "selective > naive",
+      "direction_observed": true
+    }
+  },
+  "secondary_outcomes": {
+    "overall_selective_vs_matched_count": -17,
+    "gated_training_anchor_positions_m": [
+      0.23,
+      0.24
+    ],
+    "gated_anchor_success_counts": {
+      "frozen_smolvla": 40,
+      "matched_control_15": 40,
+      "naive_pointwise_kd_15": 41,
+      "selective_kd_15": 40,
+      "pi05_reference": 55
+    },
+    "gated_selective_vs_matched_count": 0,
+    "gated_selective_vs_naive_count": -1,
+    "ungated_training_anchor_positions_m": [
+      0.22,
+      0.25,
+      0.26
+    ],
+    "ungated_anchor_success_counts": {
+      "frozen_smolvla": 63,
+      "matched_control_15": 69,
+      "naive_pointwise_kd_15": 52,
+      "selective_kd_15": 56,
+      "pi05_reference": 56
+    },
+    "ungated_selective_vs_matched_count": -13,
+    "ungated_selective_vs_naive_count": 4,
+    "paired_bundle_overall": {
+      "positive_bundles": 15,
+      "tie_bundles": 8,
+      "negative_bundles": 7,
+      "sum_difference": 7,
+      "mean_difference": 0.23333333333333334
+    },
+    "paired_bundle_protection": {
+      "positive_bundles": 5,
+      "tie_bundles": 24,
+      "negative_bundles": 1,
+      "sum_difference": 4,
+      "mean_difference": 0.13333333333333333
+    }
+  },
+  "interpretation_limit": "The gate was designed using the earlier capability map. This evaluation uses fresh trajectory variations and policy-noise seeds. Directional outcomes are descriptive and are not a separately calibrated significance test."
+}
