@@ -16,6 +16,19 @@ import torch
 
 ROOT = Path(__file__).resolve().parents[1]
 
+SRC = ROOT / "src"
+
+if str(SRC) not in sys.path:
+    sys.path.insert(
+        0,
+        str(SRC),
+    )
+
+from so101_vla_response.benchmark.tasks import (
+    build_task_adapter,
+)
+
+
 BASE_SCRIPT = (
     ROOT
     / "scripts/evaluate_smolvla_action_response.py"
@@ -68,6 +81,16 @@ def load_base_module():
 
 def parse_args():
     parser = argparse.ArgumentParser()
+
+    parser.add_argument(
+        "--checkpoint",
+        type=Path,
+        default=None,
+        help=(
+            "Policy checkpoint. If omitted, "
+            "use the evaluator's legacy default."
+        ),
+    )
 
     parser.add_argument(
         "--output-dir",
@@ -183,24 +206,6 @@ def run_rollout(
         task["phases"]["timing"]["rate_hz"]
     )
 
-    minimum_lift_m = float(
-        task["success"][
-            "minimum_lift_delta_m"
-        ]
-    )
-
-    hold_duration_s = float(
-        task["success"][
-            "hold_duration_s"
-        ]
-    )
-
-    hold_frames = int(
-        math.ceil(
-            hold_duration_s * fps
-        )
-    )
-
     physics_rate_hz = (
         1.0
         / float(
@@ -234,11 +239,16 @@ def run_rollout(
         .astype(np.float32)
     )
 
-    initial_object_z = float(
-        data.site_xpos[
-            object_site_id,
-            2,
-        ]
+    task_adapter = build_task_adapter(
+        task=task,
+        resources={
+            "object_site_id":
+                int(object_site_id),
+        },
+    )
+
+    task_adapter.reset(
+        data=data,
     )
 
     # Reset for every rollout.
@@ -269,10 +279,6 @@ def run_rollout(
 
     physics_step_count = 0
 
-    consecutive_hold = 0
-    maximum_hold = 0
-    success_frame = None
-
     total_clipped_values = 0
     max_clip_delta = 0.0
 
@@ -285,9 +291,6 @@ def run_rollout(
         6,
         dtype=np.float64,
     )
-
-    final_lift_m = 0.0
-    max_lift_m = -np.inf
 
     for frame_index in range(frames):
         if (
@@ -454,40 +457,10 @@ def run_rollout(
                 f"frame={frame_index}"
             )
 
-        object_z = float(
-            data.site_xpos[
-                object_site_id,
-                2,
-            ]
+        task_adapter.update(
+            data=data,
+            frame_index=frame_index,
         )
-
-        lift_m = (
-            object_z
-            - initial_object_z
-        )
-
-        final_lift_m = lift_m
-        max_lift_m = max(
-            max_lift_m,
-            lift_m,
-        )
-
-        if lift_m >= minimum_lift_m:
-            consecutive_hold += 1
-        else:
-            consecutive_hold = 0
-
-        maximum_hold = max(
-            maximum_hold,
-            consecutive_hold,
-        )
-
-        if (
-            success_frame is None
-            and consecutive_hold
-            >= hold_frames
-        ):
-            success_frame = frame_index
 
     expected_time = (
         frames / fps
@@ -503,9 +476,44 @@ def run_rollout(
             f"{data.time:.9f}"
         )
 
-    success = (
-        maximum_hold
-        >= hold_frames
+    task_outcome = (
+        task_adapter.finalize()
+    )
+
+    task_metrics = (
+        task_outcome.metrics
+    )
+
+    success = bool(
+        task_outcome.success
+    )
+
+    success_frame = (
+        task_outcome.success_frame
+    )
+
+    initial_object_z = float(
+        task_metrics[
+            "initial_object_z_m"
+        ]
+    )
+
+    final_lift_m = float(
+        task_metrics[
+            "final_lift_m"
+        ]
+    )
+
+    max_lift_m = float(
+        task_metrics[
+            "max_lift_m"
+        ]
+    )
+
+    maximum_hold = int(
+        task_metrics[
+            "maximum_hold_frames"
+        ]
     )
 
     result = {
@@ -965,7 +973,11 @@ def main():
         base.SmolVLAPolicy
         .from_pretrained(
             str(
-                base.CHECKPOINT
+                (
+                    args.checkpoint
+                    if args.checkpoint is not None
+                    else base.CHECKPOINT
+                )
             )
         )
     )
@@ -1345,7 +1357,11 @@ def main():
     metadata = {
         "checkpoint":
             str(
-                base.CHECKPOINT
+                (
+                    args.checkpoint
+                    if args.checkpoint is not None
+                    else base.CHECKPOINT
+                )
             ),
         "object_x_m":
             object_xs,
