@@ -1,0 +1,44 @@
+{
+  "experiment_id": "x_local_kd_selective_v1",
+  "source_data": "results/x_local_kd_screening_v2/pointwise_kd_targets/training_samples_with_pointwise_kd.npz",
+  "target_key": "target_selective_kd",
+  "gate_rule": "teacher target iff capability-map teacher advantage >= 3",
+  "teacher_positions_m": [
+    0.23,
+    0.24
+  ],
+  "matched_positions_m": [
+    0.22,
+    0.25,
+    0.26
+  ],
+  "teacher_target_sample_count": 10,
+  "matched_target_sample_count": 15,
+  "per_position": {
+    "0.220": {
+      "sample_count": 5,
+      "teacher_target_count": 0,
+      "matched_target_count": 5
+    },
+    "0.230": {
+      "sample_count": 5,
+      "teacher_target_count": 5,
+      "matched_target_count": 0
+    },
+    "0.240": {
+      "sample_count": 5,
+      "teacher_target_count": 5,
+      "matched_target_count": 0
+    },
+    "0.250": {
+      "sample_count": 5,
+      "teacher_target_count": 0,
+      "matched_target_count": 5
+    },
+    "0.260": {
+      "sample_count": 5,
+      "teacher_target_count": 0,
+      "matched_target_count": 5
+    }
+  }
+}
