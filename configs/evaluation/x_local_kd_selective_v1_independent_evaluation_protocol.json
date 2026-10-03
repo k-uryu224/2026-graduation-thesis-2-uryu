@@ -1,0 +1,148 @@
+{
+  "experiment_id": "x_local_kd_selective_v1_independent_evaluation",
+  "stage": "fresh_selective_kd_confirmation",
+  "purpose": "Evaluate whether capability-gated selective KD reduces the local losses of naive point-wise KD while retaining useful KD effects, using trajectory variations and policy-noise seeds not used for method design.",
+  "method_design_source": {
+    "experiment": "x_local_kd_capability_map_v1",
+    "result_tag": "x-local-kd-capability-map-v1-results",
+    "important_limit": "The capability map was used to design the gate. Its cm00-cm09 variations and policy-noise seeds must not be reused in this evaluation."
+  },
+  "selective_training_source": {
+    "result_tag": "x-local-kd-selective-v1-training-results",
+    "formal_checkpoint": "outputs/train/x_local_kd_selective_v1/selective_kd/checkpoints/000015/pretrained_model",
+    "teacher_target_training_positions_m": [
+      0.23,
+      0.24
+    ],
+    "matched_target_training_positions_m": [
+      0.22,
+      0.25,
+      0.26
+    ],
+    "gate_threshold_teacher_advantage_count": 3
+  },
+  "positions_m": [
+    0.22,
+    0.225,
+    0.23,
+    0.235,
+    0.24,
+    0.245,
+    0.25,
+    0.255,
+    0.26
+  ],
+  "position_types": {
+    "0.220": "train_anchor",
+    "0.225": "unseen_interpolation",
+    "0.230": "train_anchor",
+    "0.235": "unseen_interpolation",
+    "0.240": "train_anchor",
+    "0.245": "unseen_interpolation",
+    "0.250": "train_anchor",
+    "0.255": "unseen_interpolation",
+    "0.260": "train_anchor"
+  },
+  "trajectory_variations": {
+    "ids": [
+      "sel00",
+      "sel01",
+      "sel02",
+      "sel03",
+      "sel04",
+      "sel05",
+      "sel06",
+      "sel07",
+      "sel08",
+      "sel09"
+    ],
+    "generation_seed": 20270201,
+    "rng": "numpy.random.default_rng/PCG64",
+    "distribution": {
+      "pregrasp_z_offset_m": "Uniform[-0.005, +0.005]",
+      "five_home_joint_offsets": "independently Uniform[-2.0, +2.0]"
+    },
+    "generation_rule": "Generate all 10 variations exactly once in sel00-sel09 order. No dropping, replacement, resampling, or post-generation selection."
+  },
+  "policy_noise_seeds": [
+    20270221,
+    20270222,
+    20270223
+  ],
+  "policies": {
+    "frozen_smolvla": "outputs/train/smolvla_baseline_dense_x_v2/checkpoints/030000/pretrained_model",
+    "matched_control_15": "outputs/train/x_local_kd_retention_safe_v2/matched_control/checkpoints/000015/pretrained_model",
+    "naive_pointwise_kd_15": "outputs/train/x_local_kd_screening_v2/naive_pointwise_kd/checkpoints/000015/pretrained_model",
+    "selective_kd_15": "outputs/train/x_local_kd_selective_v1/selective_kd/checkpoints/000015/pretrained_model",
+    "pi05_reference": "outputs/train/pi05_teacher_dense_x_v2/checkpoints/030000/pretrained_model"
+  },
+  "trial_design": {
+    "object_y_m": 0.0,
+    "variations_per_position": 10,
+    "noise_seeds_per_variation": 3,
+    "trials_per_position_per_policy": 30,
+    "positions_per_policy": 9,
+    "trials_per_policy": 270,
+    "policy_count": 5,
+    "total_formal_rollouts": 1350,
+    "frames_per_trial": 210
+  },
+  "primary_outcomes": {
+    "overall_selective_vs_naive": {
+      "definition": "Selective KD successes minus naive KD successes across all nine x positions.",
+      "trial_count_per_policy": 270,
+      "directional_hypothesis": "selective_kd_15 > naive_pointwise_kd_15"
+    },
+    "teacher_disadvantage_protection": {
+      "positions_m": [
+        0.255,
+        0.26
+      ],
+      "definition": "Selective KD successes minus naive KD successes at the two positions where the frozen capability map showed pi0.5 below frozen SmolVLA.",
+      "trial_count_per_policy": 60,
+      "directional_hypothesis": "selective_kd_15 > naive_pointwise_kd_15"
+    }
+  },
+  "secondary_outcomes": {
+    "per_position_selective_vs_naive": "Report all nine position-wise success-count differences.",
+    "overall_selective_vs_matched": "Selective KD successes minus matched-control successes.",
+    "gated_training_anchor_effect": {
+      "positions_m": [
+        0.23,
+        0.24
+      ],
+      "report": [
+        "selective_kd_15 - matched_control_15",
+        "selective_kd_15 - naive_pointwise_kd_15"
+      ]
+    },
+    "ungated_training_anchor_effect": {
+      "positions_m": [
+        0.22,
+        0.25,
+        0.26
+      ],
+      "report": [
+        "selective_kd_15 - matched_control_15",
+        "selective_kd_15 - naive_pointwise_kd_15"
+      ]
+    },
+    "paired_bundle_analysis": {
+      "bundle_key": [
+        "variation_id",
+        "noise_seed"
+      ],
+      "bundle_count": 30,
+      "overall_bundle_score": "For each bundle, sum successes over all nine x positions and compare selective against naive.",
+      "protection_bundle_score": "For each bundle, sum successes over x=0.255 and x=0.260 and compare selective against naive."
+    }
+  },
+  "interpretation_rules": [
+    "The capability-map data used to design the selective gate are not confirmation data.",
+    "This evaluation uses only fresh sel00-sel09 variations and fresh policy-noise seeds.",
+    "Do not change the gate threshold, target allocation, checkpoint, positions, variations, seeds, or analysis after observing evaluation outcomes.",
+    "Do not drop failed or inconvenient trials.",
+    "Do not select among 5/10/15-step selective checkpoints; step 15 is the only formal selective checkpoint.",
+    "Report the full position-wise result even if the directional hypotheses are not supported."
+  ]
+}
