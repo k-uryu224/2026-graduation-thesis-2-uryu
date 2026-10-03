@@ -1,0 +1,39 @@
+{
+  "status": "diagnostic_only_not_formal_task_success",
+  "target_formally_frozen": false,
+  "gripper_mapping": "high_to_low",
+  "source_object_center_m": [
+    0.24,
+    0.0,
+    0.065
+  ],
+  "candidate_target_center_m": [
+    0.28,
+    0.0,
+    0.065
+  ],
+  "final_object_center_m": [
+    0.26854630148543884,
+    -0.0021104963225935126,
+    0.06489224457978393
+  ],
+  "final_xy_error_mm": 11.64651898165893,
+  "final_xyz_error_mm": 11.647017456015412,
+  "final_z_error_mm": -0.10775542021607132,
+  "max_lift_mm": 99.84615947204853,
+  "source_pick_lift_mm": 98.97422428555394,
+  "source_pick_lift_ok": true,
+  "released_at_end": true,
+  "final_gripper_contact": false,
+  "settle_motion_mm": 2.8375641165675327e-08,
+  "frames": {
+    "source_pick": 210,
+    "transport": 30,
+    "descent": 45,
+    "release": 15,
+    "retract": 45,
+    "settle": 30,
+    "total": 375
+  },
+  "diagnostic_timing_note": "Placement timing is diagnostic and not yet frozen."
+}
