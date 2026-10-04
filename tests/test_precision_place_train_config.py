@@ -3,7 +3,6 @@ from pathlib import Path
 
 import yaml
 
-
 ROOT = Path(__file__).resolve().parents[1]
 
 PROTOCOL_PATH = ROOT / "configs/dataset/precision_place_train_v1.yaml"
