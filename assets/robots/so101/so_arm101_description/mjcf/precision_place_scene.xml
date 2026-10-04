@@ -38,8 +38,8 @@
       name="precision_target_x_min"
       type="box"
       pos="0.250 0.000 0.05030"
-      size="0.001 0.030 0.00025"
-      rgba="0.95 0.75 0.10 1"
+      size="0.002 0.030 0.00025"
+      rgba="1.0 0.9 0.0 1"
       contype="0"
       conaffinity="0"
     />
@@ -47,8 +47,8 @@
       name="precision_target_x_max"
       type="box"
       pos="0.310 0.000 0.05030"
-      size="0.001 0.030 0.00025"
-      rgba="0.95 0.75 0.10 1"
+      size="0.002 0.030 0.00025"
+      rgba="1.0 0.9 0.0 1"
       contype="0"
       conaffinity="0"
     />
@@ -56,8 +56,8 @@
       name="precision_target_y_min"
       type="box"
       pos="0.280 -0.030 0.05030"
-      size="0.030 0.001 0.00025"
-      rgba="0.95 0.75 0.10 1"
+      size="0.030 0.002 0.00025"
+      rgba="1.0 0.9 0.0 1"
       contype="0"
       conaffinity="0"
     />
@@ -65,8 +65,8 @@
       name="precision_target_y_max"
       type="box"
       pos="0.280 0.030 0.05030"
-      size="0.030 0.001 0.00025"
-      rgba="0.95 0.75 0.10 1"
+      size="0.030 0.002 0.00025"
+      rgba="1.0 0.9 0.0 1"
       contype="0"
       conaffinity="0"
     />
