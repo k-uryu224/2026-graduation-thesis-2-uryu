@@ -1,0 +1,52 @@
+version: 1
+
+id: precision_place_train_v1
+frozen: true
+
+task_config:
+  path: configs/task/precision_place.yaml
+
+dataset_config:
+  path: configs/dataset/so101_precision_place_top_wrist.yaml
+
+variation_fixture:
+  path: configs/trajectory/precision_place_variations_v1.json
+  ids: v00-v19
+  count: 20
+
+train:
+  source_positions_m:
+    - [0.220, 0.0, 0.065]
+    - [0.240, 0.0, 0.065]
+    - [0.260, 0.0, 0.065]
+
+  episodes_per_position: 20
+  total_episodes: 60
+
+evaluation:
+  unseen_interpolation_source_positions_m:
+    - [0.230, 0.0, 0.065]
+    - [0.250, 0.0, 0.065]
+
+  excluded_from_training: true
+
+target:
+  use_frozen_task_config: true
+
+scripted_controller_calibration:
+  command_offset_m:
+    - 0.012
+    - 0.0
+    - 0.0
+
+  note: >-
+    Controller calibration compensation only.
+    This offset is not part of the formal success criterion.
+
+episode:
+  fps: 30
+  expected_frame_count: 406
+
+formal_validation:
+  task_adapter: precision_place
+  require_success_before_save: true
