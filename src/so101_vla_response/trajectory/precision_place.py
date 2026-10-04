@@ -156,12 +156,14 @@ def build_precision_place_trajectory(
     placement_task: dict[str, Any],
     physics: Any,
     screen: Any,
+    pre_grasp_z_offset_m: float = 0.0,
 ) -> PrecisionPlaceTrajectory:
     source_trajectory = physics.build_waypoint_trajectory(
         model=model,
         initial_qpos=initial_qpos,
         object_position=source_center,
         task=pick_task,
+        pre_grasp_z_offset_m=float(pre_grasp_z_offset_m),
     )
 
     rate_hz = float(source_trajectory.rate_hz)
