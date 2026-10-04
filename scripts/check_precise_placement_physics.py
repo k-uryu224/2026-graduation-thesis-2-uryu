@@ -17,12 +17,16 @@ from so101_vla_response.configuration import (
     ConfigError,
     load_experiment_bundle,
 )
+from so101_vla_response.evaluation.placement import (
+    PlacementObservation,
+    PlacementSpec,
+    PlacementSuccessEvaluator,
+)
 from so101_vla_response.ik import SO101MinkIK
 from so101_vla_response.simulation import (
     MujocoEnvironment,
     SimulationError,
 )
-
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -257,6 +261,14 @@ def main() -> int:
     )
 
     parser.add_argument(
+        "--placement-task-config",
+        default=(
+            "configs/task/"
+            "precision_place.yaml"
+        ),
+    )
+
+    parser.add_argument(
         "--repo-root",
         default=".",
     )
@@ -271,6 +283,18 @@ def main() -> int:
         "--target-y",
         type=float,
         default=0.000,
+    )
+
+    parser.add_argument(
+        "--command-offset-x",
+        type=float,
+        default=0.0,
+    )
+
+    parser.add_argument(
+        "--command-offset-y",
+        type=float,
+        default=0.0,
     )
 
     parser.add_argument(
@@ -340,6 +364,12 @@ def main() -> int:
         )
     )["task"]
 
+    placement_task = physics.load_yaml(
+        Path(
+            args.placement_task_config
+        )
+    )["task"]
+
     source_center = np.asarray(
         scene[
             "object"
@@ -361,6 +391,22 @@ def main() -> int:
 
     target_center[1] = float(
         args.target_y
+    )
+
+    command_center = (
+        target_center
+        + np.asarray(
+            [
+                float(
+                    args.command_offset_x
+                ),
+                float(
+                    args.command_offset_y
+                ),
+                0.0,
+            ],
+            dtype=float,
+        )
     )
 
     object_site_id = mujoco.mj_name2id(
@@ -706,7 +752,7 @@ def main() -> int:
         result = screen.solve_phase(
             solver=solver,
             qpos=full_qpos,
-            object_center=target_center,
+            object_center=command_center,
             phase=phase,
             tilt_reference=(
                 tilt_reference
@@ -770,14 +816,77 @@ def main() -> int:
         )
     )
 
-    # Diagnostic timing only, not frozen task timing.
+    placement_success = placement_task[
+        "success"
+    ]
+
+    placement_spec = PlacementSpec(
+        object_footprint_m=tuple(
+            float(value)
+            for value in placement_success[
+                "object_footprint_m"
+            ]
+        ),
+        target_footprint_m=tuple(
+            float(value)
+            for value in placement_success[
+                "target_footprint_m"
+            ]
+        ),
+        stability_duration_s=float(
+            placement_success[
+                "stability"
+            ][
+                "duration_s"
+            ]
+        ),
+        yaw_symmetry_deg=float(
+            placement_success[
+                "yaw_symmetry_deg"
+            ]
+        ),
+        numerical_tolerance_m=float(
+            placement_success[
+                "containment"
+            ][
+                "numerical_tolerance_m"
+            ]
+        ),
+    )
+
+    placement_evaluator = (
+        PlacementSuccessEvaluator(
+            placement_spec
+        )
+    )
+
+    target_yaw_rad = math.radians(
+        float(
+            placement_task[
+                "target"
+            ][
+                "yaw_deg"
+            ]
+        )
+    )
+
+    # Diagnostic trajectory timing.
+    # The final settle window is derived from the
+    # fixed formal stability requirement.
     rate_hz = 30.0
 
     transport_frames = 30
     descent_frames = 45
     release_frames = 15
     retract_frames = 45
-    settle_frames = 30
+
+    settle_frames = (
+        math.ceil(
+            placement_spec.stability_duration_s
+            * rate_hz
+        )
+        + 1
+    )
 
     transport_arm = (
         interpolate_segment(
@@ -954,6 +1063,8 @@ def main() -> int:
         + retract_frames
     )
 
+    formal_metrics = None
+
     for frame_index in range(
         arm_qpos.shape[0]
     ):
@@ -1053,10 +1164,14 @@ def main() -> int:
                 or fixed_contact
             )
 
-        object_positions.append(
+        current_object_position = (
             data.site_xpos[
                 object_site_id
             ].copy()
+        )
+
+        object_positions.append(
+            current_object_position
         )
 
         moving_contact_frames.append(
@@ -1065,6 +1180,64 @@ def main() -> int:
 
         fixed_contact_frames.append(
             frame_fixed
+        )
+
+        object_rotation = np.asarray(
+            data.xmat[
+                target_box_body_id
+            ],
+            dtype=float,
+        ).reshape(3, 3)
+
+        object_yaw_rad = math.atan2(
+            float(
+                object_rotation[1, 0]
+            ),
+            float(
+                object_rotation[0, 0]
+            ),
+        )
+
+        frame_released = not (
+            frame_moving
+            or frame_fixed
+        )
+
+        formal_metrics = (
+            placement_evaluator.update(
+                PlacementObservation(
+                    time_s=(
+                        float(frame_index + 1)
+                        / rate_hz
+                    ),
+                    object_xy_m=(
+                        float(
+                            current_object_position[0]
+                        ),
+                        float(
+                            current_object_position[1]
+                        ),
+                    ),
+                    object_yaw_rad=(
+                        object_yaw_rad
+                    ),
+                    target_xy_m=(
+                        float(target_center[0]),
+                        float(target_center[1]),
+                    ),
+                    target_yaw_rad=(
+                        target_yaw_rad
+                    ),
+                    released=(
+                        frame_released
+                    ),
+                )
+            )
+        )
+
+    if formal_metrics is None:
+        raise RuntimeError(
+            "No placement evaluation frames."
         )
 
     object_positions = np.asarray(
@@ -1186,15 +1359,39 @@ def main() -> int:
 
     result = {
         "status":
-            "diagnostic_only_not_formal_task_success",
+            "formal_success_criterion_check",
+        "benchmark_version":
+            placement_task[
+                "benchmark"
+            ][
+                "version"
+            ],
         "target_formally_frozen":
-            False,
+            bool(
+                placement_task[
+                    "benchmark"
+                ][
+                    "frozen"
+                ]
+            ),
         "gripper_mapping":
             mapping_name,
         "source_object_center_m":
             initial_object_center.tolist(),
         "candidate_target_center_m":
             target_center.tolist(),
+        "commanded_placement_reference_m":
+            command_center.tolist(),
+        "command_offset_m":
+            [
+                float(
+                    args.command_offset_x
+                ),
+                float(
+                    args.command_offset_y
+                ),
+                0.0,
+            ],
         "final_object_center_m":
             final_position.tolist(),
         "final_xy_error_mm":
@@ -1224,6 +1421,21 @@ def main() -> int:
             ),
         "settle_motion_mm":
             settle_motion_mm,
+        "formal_success": {
+            "criterion":
+                "contained_and_released_and_stable",
+            "stability_required_s":
+                placement_spec.stability_duration_s,
+            "object_footprint_m":
+                list(
+                    placement_spec.object_footprint_m
+                ),
+            "target_footprint_m":
+                list(
+                    placement_spec.target_footprint_m
+                ),
+            **formal_metrics.to_dict(),
+        },
         "frames": {
             "source_pick":
                 source_frames,
@@ -1244,8 +1456,9 @@ def main() -> int:
         },
         "diagnostic_timing_note":
             (
-                "Placement timing is diagnostic "
-                "and not yet frozen."
+                "Scripted motion timing remains diagnostic; "
+                "target geometry and formal success criterion "
+                "are frozen before policy evaluation."
             ),
     }
 
@@ -1272,6 +1485,14 @@ def main() -> int:
         "target:",
         np.round(
             target_center,
+            6,
+        ),
+    )
+
+    print(
+        "command reference:",
+        np.round(
+            command_center,
             6,
         ),
     )
@@ -1312,6 +1533,41 @@ def main() -> int:
     )
 
     print(
+        "formal contained:",
+        int(
+            formal_metrics.contained
+        ),
+    )
+
+    print(
+        "formal released:",
+        int(
+            formal_metrics.released
+        ),
+    )
+
+    print(
+        "formal stable:",
+        int(
+            formal_metrics.stable
+        ),
+        "duration=",
+        f"{formal_metrics.stable_duration_s:.3f} s",
+    )
+
+    print(
+        "formal yaw error:",
+        f"{formal_metrics.final_yaw_error_deg:.3f} deg",
+    )
+
+    print(
+        "FORMAL SUCCESS:",
+        int(
+            formal_metrics.success
+        ),
+    )
+
+    print(
         "output:",
         args.output_json,
     )
@@ -1319,6 +1575,7 @@ def main() -> int:
     if (
         not source_pick_lift_ok
         or not released_at_end
+        or not formal_metrics.success
     ):
         print(
             "PHYSICS DIAGNOSTIC FAILED"

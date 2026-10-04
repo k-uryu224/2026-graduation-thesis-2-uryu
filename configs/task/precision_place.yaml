@@ -1,0 +1,58 @@
+task:
+  id: precision_place_box_v0
+
+  benchmark:
+    version: v1
+    frozen: true
+    scope: target_geometry_and_success_criterion
+
+  instruction: Place the object inside the target region.
+  target_object_id: box_50x50x30mm
+
+  target:
+    center_m:
+      - 0.280
+      - 0.0
+      - 0.065
+
+    yaw_deg: 0.0
+
+    region_size_m:
+      - 0.060
+      - 0.060
+
+    status: frozen_before_policy_evaluation
+
+  success:
+    metric: contained_released_stable
+
+    object_footprint_m:
+      - 0.050
+      - 0.050
+
+    target_footprint_m:
+      - 0.060
+      - 0.060
+
+    containment:
+      method: all_footprint_corners_inside_target
+      numerical_tolerance_m: 1.0e-9
+
+    release:
+      required: true
+
+    stability:
+      required: true
+      duration_s: 2.0
+      method: containment_maintained_after_release
+
+    yaw_symmetry_deg: 90.0
+
+    secondary_metrics:
+      - final_x_error_mm
+      - final_y_error_mm
+      - final_xy_error_mm
+      - final_yaw_error_deg
+      - post_release_xy_excursion_mm
+
+    status: frozen_before_policy_evaluation
