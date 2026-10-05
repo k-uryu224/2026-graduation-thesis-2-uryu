@@ -1,0 +1,67 @@
+#!/usr/bin/env python3
+"""Closed-loop pi0.5 evaluation for frozen precision placement v1."""
+
+from __future__ import annotations
+
+import argparse
+
+try:
+    from . import precision_place_eval_common as common
+except ImportError:
+    import precision_place_eval_common as common
+
+DEFAULT_CHECKPOINT = (
+    common.ROOT / "outputs/train/pi05_precision_place_v1/checkpoints/030000/pretrained_model"
+)
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__)
+    common.add_common_cli(parser, default_checkpoint=DEFAULT_CHECKPOINT)
+    return parser.parse_args()
+
+
+def load_policy(config: common.EvalConfig, device):
+    from lerobot.policies.pi05.modeling_pi05 import PI05Policy
+
+    policy = PI05Policy.from_pretrained(str(config.checkpoint))
+    policy = policy.to(device)
+    policy.eval()
+
+    preprocessor, postprocessor = common.build_processors(
+        policy=policy,
+        checkpoint=config.checkpoint,
+        device=device,
+    )
+
+    return policy, preprocessor, postprocessor
+
+
+def predict_chunk(batch, policy, noise_generator):
+    import torch
+
+    noise_shape = (
+        1,
+        policy.config.chunk_size,
+        policy.config.max_action_dim,
+    )
+    chunk_noise = torch.randn(
+        noise_shape,
+        generator=noise_generator,
+        device=next(policy.parameters()).device,
+        dtype=torch.float32,
+    )
+    return policy.predict_action_chunk(batch, noise=chunk_noise)
+
+
+def main() -> None:
+    common.run_evaluation(
+        args=parse_args(),
+        model_name="pi05",
+        load_policy=load_policy,
+        predict_chunk=predict_chunk,
+    )
+
+
+if __name__ == "__main__":
+    main()
