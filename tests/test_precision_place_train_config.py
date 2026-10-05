@@ -7,6 +7,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 PROTOCOL_PATH = ROOT / "configs/dataset/precision_place_train_v1.yaml"
 
+PROTOCOL_V2_NO_MSAA_PATH = ROOT / "configs/dataset/precision_place_train_v2_no_msaa.yaml"
+
 PRECISION_VARIATIONS_PATH = ROOT / "configs/trajectory/precision_place_variations_v1.json"
 
 SOURCE_VARIATIONS_PATH = ROOT / "configs/trajectory/grasp_variations_v1.json"
@@ -126,3 +128,54 @@ def test_precision_place_training_execution_contract() -> None:
         "task_adapter": "precision_place",
         "require_success_before_save": True,
     }
+
+
+def test_precision_place_train_v1_keeps_scene_render_default() -> None:
+    protocol = load_yaml(PROTOCOL_PATH)
+
+    assert "render" not in protocol
+
+
+def test_precision_place_train_v2_no_msaa_matches_v1_except_render() -> None:
+    v1 = load_yaml(PROTOCOL_PATH)
+    v2 = load_yaml(PROTOCOL_V2_NO_MSAA_PATH)
+
+    assert v2["version"] == 2
+    assert v2["id"] == "precision_place_train_v2_no_msaa"
+    assert v2["frozen"] is True
+    assert v2["render"] == {
+        "offsamples": 0,
+    }
+
+    for key in [
+        "task_config",
+        "dataset_config",
+        "variation_fixture",
+        "train",
+        "evaluation",
+        "target",
+        "scripted_controller_calibration",
+        "episode",
+        "formal_validation",
+    ]:
+        assert v2[key] == v1[key]
+
+
+def test_precision_place_v2_keeps_formal_success_and_scripted_offset_scope() -> None:
+    protocol = load_yaml(PROTOCOL_V2_NO_MSAA_PATH)
+    task = load_yaml(ROOT / protocol["task_config"]["path"])["task"]
+
+    assert task["success"]["metric"] == "contained_released_stable"
+    assert task["success"]["stability"]["duration_s"] == 2.0
+    assert protocol["formal_validation"] == {
+        "task_adapter": "precision_place",
+        "require_success_before_save": True,
+    }
+    assert protocol["scripted_controller_calibration"]["command_offset_m"] == [
+        0.012,
+        0.0,
+        0.0,
+    ]
+    assert "not part of the formal success criterion" in (
+        protocol["scripted_controller_calibration"]["note"]
+    )

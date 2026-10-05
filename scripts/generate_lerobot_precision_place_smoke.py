@@ -87,6 +87,12 @@ def parse_args() -> argparse.Namespace:
         action="store_true",
     )
 
+    parser.add_argument(
+        "--offsamples",
+        type=int,
+        default=None,
+    )
+
     return parser.parse_args()
 
 
@@ -231,6 +237,11 @@ def main() -> None:
 
     model = mujoco.MjModel.from_xml_path(str(SCENE_PATH))
 
+    if args.offsamples is not None:
+        model.vis.quality.offsamples = int(args.offsamples)
+
+    render_offsamples = int(model.vis.quality.offsamples)
+
     data = mujoco.MjData(model)
 
     source_center = np.asarray(
@@ -369,6 +380,11 @@ def main() -> None:
     print(
         "scripted command reference:",
         command_center,
+    )
+
+    print(
+        "render offsamples:",
+        render_offsamples,
     )
 
     height = int(dataset_config["images"]["height"])
@@ -604,6 +620,7 @@ def main() -> None:
             "physics_duration_s": expected_physics_time_s,
             "physics_steps": expected_physics_steps,
             "physics_timestep_s": float(model.opt.timestep),
+            "render_offsamples": render_offsamples,
             "instruction": placement_task["instruction"],
             "source_center_m": source_center.tolist(),
             "formal_target_center_m": target_center.tolist(),

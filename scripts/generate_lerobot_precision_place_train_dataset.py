@@ -61,6 +61,8 @@ DEFAULT_OUTPUT_ROOT = ROOT / ("results/lerobot_datasets/so101_precision_place_tr
 
 DEFAULT_REPO_ID = "local/so101_precision_place_train_v1_60eps"
 
+DEFAULT_PROTOCOL_PATH = ROOT / "configs/dataset/precision_place_train_v1.yaml"
+
 COMMAND_OFFSET_X_M = 0.012
 COMMAND_OFFSET_Y_M = 0.0
 
@@ -80,6 +82,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--repo-id",
         default=DEFAULT_REPO_ID,
+    )
+
+    parser.add_argument(
+        "--protocol-config",
+        type=Path,
+        default=DEFAULT_PROTOCOL_PATH,
     )
 
     parser.add_argument(
@@ -201,7 +209,10 @@ def required_id(
 def main() -> None:
     args = parse_args()
 
-    protocol_path = ROOT / "configs/dataset/precision_place_train_v1.yaml"
+    protocol_path = args.protocol_config
+
+    if not protocol_path.is_absolute():
+        protocol_path = ROOT / protocol_path
 
     variation_path = ROOT / "configs/trajectory/precision_place_variations_v1.json"
 
@@ -224,7 +235,10 @@ def main() -> None:
 
     variations_payload = json.loads(variation_path.read_text(encoding="utf-8"))
 
-    if protocol["id"] != "precision_place_train_v1":
+    if protocol["id"] not in {
+        "precision_place_train_v1",
+        "precision_place_train_v2_no_msaa",
+    }:
         raise RuntimeError("Unexpected training protocol.")
 
     if not bool(protocol["frozen"]):
@@ -288,6 +302,16 @@ def main() -> None:
     features = build_lerobot_features(dataset_config)
 
     model = mujoco.MjModel.from_xml_path(str(SCENE_PATH))
+
+    if "render" in protocol and "offsamples" in protocol["render"]:
+        model.vis.quality.offsamples = int(protocol["render"]["offsamples"])
+
+    render_offsamples = int(model.vis.quality.offsamples)
+
+    print(
+        "render offsamples:",
+        render_offsamples,
+    )
 
     data = mujoco.MjData(model)
 
@@ -417,6 +441,7 @@ def main() -> None:
             "status": status,
             "protocol_id": protocol["id"],
             "frozen_protocol": bool(protocol["frozen"]),
+            "render_offsamples": render_offsamples,
             "planned_episode_count": frozen_total,
             "execution_episode_count": len(execution_specs),
             "completed_episode_count": len(manifest_rows),
