@@ -1,0 +1,133 @@
+{
+  "version": 3,
+  "experiment_id": "precision_place_direct_response_kd_v3",
+
+  "stage": "feasibility_before_lambda_selection_and_before_v3_training",
+
+  "predecessor": {
+    "experiment_id": "precision_place_cross_anchor_response_kd_v2",
+    "closure_lock": "configs/evaluation/locks/precision_place_cross_anchor_response_kd_v2_closure.sha256",
+    "reason_for_new_method": "Response-informed target construction did not establish an improvement over matched control in the independent v2 final evaluation."
+  },
+
+  "base_checkpoint": "outputs/train/smolvla_precision_place_v2_no_msaa/checkpoints/030000/pretrained_model",
+
+  "source_training_data": "results/precision_place_cross_anchor_response_kd_v2/targets/training_samples_with_cross_anchor_response_kd.npz",
+
+  "training_positions_m": [
+    0.220,
+    0.240,
+    0.260
+  ],
+
+  "forbidden_training_positions_m": [
+    0.230,
+    0.250
+  ],
+
+  "direct_response_pair": {
+    "reference_x_m": 0.240,
+    "target_x_m": 0.260,
+    "pair_by": "variation_id",
+    "variation_ids": [
+      "v00",
+      "v01",
+      "v02",
+      "v03",
+      "v04",
+      "v05",
+      "v06",
+      "v07",
+      "v08",
+      "v09",
+      "v10",
+      "v11",
+      "v12",
+      "v13",
+      "v14",
+      "v15",
+      "v16",
+      "v17",
+      "v18",
+      "v19"
+    ]
+  },
+
+  "loss": {
+    "base_loss": "original SmolVLA flow-matching demonstration loss",
+    "base_target_key": "target_matched_control",
+
+    "teacher_response": "Normalized target_cross_response_alpha100 at x=0.260 minus normalized target_matched_control at x=0.240 for the same variation",
+
+    "student_response": "Differentiable SmolVLA model-level sampled action chunk at x=0.260 minus sampled action chunk at x=0.240",
+
+    "student_pair_noise": "identical initial Gaussian denoising noise within each x=0.240/x=0.260 pair",
+
+    "response_action_steps": 50,
+    "response_action_dims": 6,
+
+    "response_loss": "mean_squared_error(student_response, teacher_response)",
+
+    "total_loss": "L_demo + lambda * L_direct_response"
+  },
+
+  "teacher_usage": {
+    "training_only": true,
+    "teacher_model_used_during_deployment": false,
+    "teacher_response_is_frozen_from_pre_v3_training_artifacts": true
+  },
+
+  "lambda_design": {
+    "status": "not_selected",
+    "selection_must_not_use_rollout_results": true,
+    "calibration": "Compute base-checkpoint gradient norms of L_demo and unweighted L_direct_response, then define lambda_ref = grad_norm_demo / grad_norm_response.",
+    "candidate_multipliers_of_lambda_ref": [
+      0.25,
+      0.5,
+      1.0
+    ]
+  },
+
+  "optimization": {
+    "optimizer": "adamw",
+    "learning_rate": 0.0000025,
+    "betas": [
+      0.9,
+      0.95
+    ],
+    "eps": 1e-8,
+    "weight_decay": 1e-10,
+    "grad_clip_norm": 10.0,
+    "scheduler": "constant",
+    "steps": 10,
+    "training_seed": 20261110,
+    "response_noise_seed_base": 20270110,
+    "response_noise_rule": "Use a separate deterministic response-noise generator so response-loss sampling does not alter the existing demonstration flow-noise/time RNG schedule."
+  },
+
+  "matched_control": {
+    "intended_equivalence": "lambda=0 reproduces the existing 10-step matched-control update.",
+    "reference_checkpoint": "outputs/train/precision_place_cross_anchor_response_kd_v2/matched_control/checkpoints/000010/pretrained_model",
+    "must_verify_equivalence_before_v3_rollout_selection": true
+  },
+
+  "feasibility_gate": {
+    "required": [
+      "student sampled action requires gradients",
+      "direct response loss is finite",
+      "direct response gradient norm is finite and non-zero",
+      "one paired action-response backward pass fits GPU memory"
+    ],
+    "if_failed": "Do not silently change the method. Create a separately named flow-response experiment instead."
+  },
+
+  "constraints": [
+    "Do not alter any v2 artifact.",
+    "Do not use x=0.230 or x=0.250 in training, response construction, lambda calibration, or feasibility tests.",
+    "Do not use v2 final success outcomes to choose lambda.",
+    "Do not construct a new teacher action target from the response in v3.",
+    "The original demonstration target remains unchanged.",
+    "The teacher response is used only in the auxiliary direct-response loss.",
+    "A fresh v3 development fixture and a separate fresh v3 final fixture will be generated before candidate training."
+  ]
+}
