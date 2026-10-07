@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "experiment_id": "precision_place_kd_v1_matched_control",
+
+  "purpose": "Determine the largest retention-safe continued-finetuning update budget for precision-place v2 before running naive or selective point-wise KD.",
+
+  "base_checkpoint": "outputs/train/smolvla_precision_place_v2_no_msaa/checkpoints/030000/pretrained_model",
+
+  "training_data": "results/precision_place_kd_v1/training_data/training_samples.npz",
+
+  "mode": {
+    "name": "matched_control",
+    "target_key": "target_matched_control",
+    "teacher_used": false
+  },
+
+  "task": {
+    "instruction": "Place the object inside the target region.",
+    "robot_type": "so101_mujoco"
+  },
+
+  "data": {
+    "sample_count": 60,
+    "positions_m": [
+      0.220,
+      0.240,
+      0.260
+    ],
+    "samples_per_position": 20,
+    "forbidden_positions_m": [
+      0.230,
+      0.250
+    ],
+    "effective_batch_size": 60,
+    "micro_batch_size": 5,
+    "gradient_accumulation_steps": 12,
+    "full_dataset_per_optimizer_step": true,
+    "shuffle": false
+  },
+
+  "optimization": {
+    "candidate_checkpoint_steps": [
+      5,
+      10,
+      15
+    ],
+    "maximum_steps": 15,
+    "optimizer": "adamw",
+    "learning_rate": 0.0000025,
+    "betas": [
+      0.9,
+      0.95
+    ],
+    "eps": 1e-8,
+    "weight_decay": 1e-10,
+    "grad_clip_norm": 10.0,
+    "scheduler": "constant",
+    "training_seed": 20261110
+  },
+
+  "expected_policy_scope": {
+    "freeze_vision_encoder": true,
+    "train_expert_only": true,
+    "train_state_proj": true
+  },
+
+  "retention_screen": {
+    "candidate_steps": [
+      5,
+      10,
+      15
+    ],
+    "overall_allowed_drop_trials": 8,
+    "overall_allowed_drop_rate_points": 4.0,
+    "per_position_allowed_drop_trials": 4,
+    "per_position_allowed_drop_rate_points": 10.0,
+    "selection_rule": "Select the largest candidate satisfying both overall and every-position retention guards relative to frozen SmolVLA.",
+    "no_candidate_rule": "Stop before naive and selective KD if no candidate satisfies all retention guards."
+  },
+
+  "constraints": [
+    "Use exactly the frozen 60 matched-control observations.",
+    "Do not use pi0.5 outputs during matched-control training.",
+    "Do not use x=0.230 or x=0.250 during training.",
+    "All 5, 10, and 15 step candidates must be checkpoints on one continuous optimization trajectory.",
+    "Do not select a checkpoint from training loss.",
+    "Do not modify the learning rate after observing retention results."
+  ]
+}
