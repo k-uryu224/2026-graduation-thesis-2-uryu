@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "id": "precision_place_kd_v1_confirmatory_evaluation",
+
+  "status": "frozen_before_naive_or_selective_policy_rollout_evaluation",
+
+  "reason": "The v00-v19 nuisance variations were already used in the precision-place training dataset and in the matched-control retention screen. Therefore they are treated as development conditions rather than an independent confirmatory evaluation set.",
+
+  "does_not_change": [
+    "training data",
+    "teacher targets",
+    "selective gate",
+    "selected 10-step update budget",
+    "optimizer",
+    "task success criterion",
+    "object-x positions"
+  ],
+
+  "conditions": {
+    "positions_m": [
+      0.220,
+      0.230,
+      0.240,
+      0.250,
+      0.260
+    ],
+
+    "training_positions_m": [
+      0.220,
+      0.240,
+      0.260
+    ],
+
+    "unseen_interpolation_positions_m": [
+      0.230,
+      0.250
+    ],
+
+    "variation_fixture": "configs/trajectory/precision_place_variations_kd_confirm_v1.json",
+
+    "variation_ids": [
+      "c00",
+      "c01",
+      "c02",
+      "c03",
+      "c04",
+      "c05",
+      "c06",
+      "c07",
+      "c08",
+      "c09",
+      "c10",
+      "c11",
+      "c12",
+      "c13",
+      "c14",
+      "c15",
+      "c16",
+      "c17",
+      "c18",
+      "c19"
+    ],
+
+    "policy_noise_seeds": [
+      20261025,
+      20261026,
+      20261027,
+      20261028,
+      20261029
+    ],
+
+    "trials_per_policy": 500,
+
+    "frames": 406,
+    "fps": 30,
+    "render_offsamples": 0
+  },
+
+  "policies": {
+    "frozen": "outputs/train/smolvla_precision_place_v2_no_msaa/checkpoints/030000/pretrained_model",
+
+    "matched_control_10": "outputs/train/precision_place_kd_v1/matched_control/checkpoints/000010/pretrained_model",
+
+    "naive_pointwise_kd_10": "outputs/train/precision_place_kd_v1/naive_pointwise_kd/checkpoints/000010/pretrained_model",
+
+    "selective_pointwise_kd_10": "outputs/train/precision_place_kd_v1/selective_pointwise_kd/checkpoints/000010/pretrained_model",
+
+    "pi05_reference": "outputs/train/pi05_precision_place_v2_no_msaa/checkpoints/030000/pretrained_model"
+  },
+
+  "primary_comparison": "Frozen vs Matched-Control-10 vs Naive-Pointwise-KD-10 vs Selective-Pointwise-KD-10",
+
+  "teacher_reference": "pi0.5 is evaluated on exactly the same confirmatory trials.",
+
+  "constraint": "No checkpoint, gate, variation, position, or noise seed may be changed after observing Naive-KD or Selective-KD confirmatory rollout results."
+}
