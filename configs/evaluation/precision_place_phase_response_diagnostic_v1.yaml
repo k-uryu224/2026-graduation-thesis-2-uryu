@@ -1,0 +1,165 @@
+version: 1
+
+id: precision_place_phase_response_diagnostic_v1
+frozen: true
+status: frozen_before_phase_response_diagnostic_execution
+
+purpose: >-
+  Diagnose whether the teacher-student action-response gap becomes
+  materially larger later in the matched-control pre-contact trajectory,
+  before considering any additional phase-dependent response distillation.
+
+scene:
+  path: assets/robots/so101/so_arm101_description/mjcf/precision_place_scene.xml
+
+render:
+  offsamples: 0
+
+task:
+  path: configs/task/precision_place.yaml
+
+dataset:
+  path: configs/dataset/so101_precision_place_top_wrist.yaml
+
+source_rollout:
+  model: matched_control
+
+  checkpoint: >-
+    outputs/train/precision_place_direct_response_kd_v3/matched_control/checkpoints/000010/pretrained_model
+
+  object_x_m: 0.240
+
+  variations:
+    fixture: configs/trajectory/precision_place_variations_phase_response_diagnostic_v1.json
+    fixture_seed: 20270210
+    ids:
+      - m00
+      - m01
+      - m02
+      - m03
+      - m04
+      - m05
+      - m06
+      - m07
+      - m08
+      - m09
+
+  policy_noise_seeds:
+    - 20270211
+    - 20270212
+    - 20270213
+
+  fps: 30
+  frames: 406
+
+  snapshot_fields:
+    - qpos
+    - qvel
+    - act
+    - ctrl
+    - time
+
+  contact_definition: >-
+    First MuJoCo contact between any target-object geom and any
+    moving or fixed gripper geom.
+
+phase_definition:
+  precontact_T: first_contact_frame
+
+  invalid_if:
+    T_le: 3
+
+  indices:
+    t0: "0"
+    t1: "floor((T - 1) / 3)"
+    t2: "floor(2 * (T - 1) / 3)"
+    t3: "T - 1"
+
+counterfactual_response:
+  object_x_m:
+    - 0.240
+    - 0.260
+
+  noise_seeds:
+    - 20270211
+    - 20270212
+    - 20270213
+
+  same_noise_tensor_within_x_pair: true
+
+  restore_before_each_render:
+    - qpos
+    - qvel
+    - act
+    - ctrl
+    - time
+
+  modify_only:
+    target_object_freejoint_x: true
+
+  response_formula: >-
+    R_model = A_model(x=0.260) - A_model(x=0.240)
+
+  action_space: >-
+    Postprocessed physical action before MuJoCo actuator clipping.
+
+models:
+  student:
+    name: smolvla_matched_control
+    checkpoint: >-
+      outputs/train/precision_place_direct_response_kd_v3/matched_control/checkpoints/000010/pretrained_model
+
+  teacher:
+    name: pi05
+    checkpoint: >-
+      outputs/train/pi05_precision_place_v2_no_msaa/checkpoints/030000/pretrained_model
+
+summary:
+  response_error: >-
+    E_k = RMS(R_student - R_teacher), pooled over valid source trials,
+    response noise seeds, action steps, and six action dimensions.
+
+  teacher_signal: >-
+    RMS of the teacher response after averaging the same source state
+    over the three response-noise seeds.
+
+  teacher_noise: >-
+    RMS deviation of each teacher response from its same-source-state
+    three-seed mean.
+
+  teacher_snr: >-
+    teacher_signal_rms / teacher_noise_rms
+
+gate:
+  selected_late_phase: >-
+    argmax over t1, t2, t3 of teacher-student response error E_k.
+
+  late_error_ratio_min: 1.25
+  teacher_snr_min: 2.0
+
+  pass_rule: >-
+    E_selected >= 1.25 * E_t0 AND TeacherSNR_selected >= 2.0.
+
+  pass_decision: PROCEED_TO_FRESH_N_CONFIRMATION
+  fail_decision: STOP_PHASE_RESPONSE_DIRECTION
+
+followup_only_if_gate_passes:
+  fixture_seed: 20270220
+  variation_ids: n00-n19
+
+  policy_noise_seeds:
+    - 20270221
+    - 20270222
+    - 20270223
+    - 20270224
+    - 20270225
+
+constraints:
+  reuse_g_fixture: false
+  reuse_h_fixture: false
+  use_previous_final_outcomes_for_selection: false
+  change_gate_after_results: false
+  change_seeds_after_results: false
+  change_variations_after_results: false
+
+output_dir: results/precision_place_phase_response_diagnostic_v1

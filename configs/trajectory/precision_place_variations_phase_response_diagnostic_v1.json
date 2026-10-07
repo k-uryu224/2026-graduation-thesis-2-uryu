@@ -1,0 +1,128 @@
+{
+  "id": "precision_place_variations_phase_response_diagnostic_v1",
+  "sampling": {
+    "method": "latin_hypercube",
+    "seed": 20270210,
+    "count": 10,
+    "dimension": 5,
+    "generator": "numpy_manual_randomized_lhs_v1"
+  },
+  "purpose": "Fresh nuisance fixture for the pre-contact phase-response diagnostic. Generated before diagnostic outcomes.",
+  "pairing": "The same m00-m09 variations are used for all source rollout seeds and both models.",
+  "active_factors_only": true,
+  "joint_order": [
+    "shoulder_pan_joint",
+    "shoulder_lift_joint",
+    "elbow_flex_joint",
+    "wrist_flex_joint",
+    "wrist_roll_joint"
+  ],
+  "ranges": {
+    "home_joint_offset_deg": [
+      -2.0,
+      2.0
+    ]
+  },
+  "variations": [
+    {
+      "id": "m00",
+      "home_joint_offsets_deg": [
+        1.929078,
+        -0.017419,
+        -1.908448,
+        -1.207312,
+        -0.144636
+      ]
+    },
+    {
+      "id": "m01",
+      "home_joint_offsets_deg": [
+        0.929621,
+        -0.913249,
+        1.602119,
+        1.872181,
+        1.771798
+      ]
+    },
+    {
+      "id": "m02",
+      "home_joint_offsets_deg": [
+        0.516692,
+        0.828345,
+        -0.587388,
+        1.46788,
+        -0.429132
+      ]
+    },
+    {
+      "id": "m03",
+      "home_joint_offsets_deg": [
+        0.084728,
+        -1.226583,
+        -0.026854,
+        -0.87356,
+        0.92913
+      ]
+    },
+    {
+      "id": "m04",
+      "home_joint_offsets_deg": [
+        -0.595967,
+        1.493801,
+        -1.445028,
+        0.822086,
+        1.446752
+      ]
+    },
+    {
+      "id": "m05",
+      "home_joint_offsets_deg": [
+        -1.038992,
+        -1.638871,
+        0.567463,
+        0.66741,
+        -1.626275
+      ]
+    },
+    {
+      "id": "m06",
+      "home_joint_offsets_deg": [
+        -1.202569,
+        -0.770063,
+        1.461101,
+        -0.224461,
+        -1.439569
+      ]
+    },
+    {
+      "id": "m07",
+      "home_joint_offsets_deg": [
+        1.542244,
+        0.520831,
+        0.873896,
+        0.152284,
+        0.614877
+      ]
+    },
+    {
+      "id": "m08",
+      "home_joint_offsets_deg": [
+        -1.897154,
+        0.384255,
+        -1.156368,
+        -0.793537,
+        -1.188851
+      ]
+    },
+    {
+      "id": "m09",
+      "home_joint_offsets_deg": [
+        -0.110938,
+        1.787848,
+        0.04518,
+        -1.912213,
+        0.180916
+      ]
+    }
+  ]
+}
