@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "experiment_id": "precision_place_direct_response_kd_v3",
+  "stage": "feasibility",
+  "amendment_id": "float32_position_lookup_fix1",
+
+  "parent_design_lock": "configs/evaluation/locks/precision_place_direct_response_kd_v3_feasibility_design.sha256",
+
+  "failure_observed": {
+    "type": "data_lookup_failure_before_model_forward",
+    "requested_pair": {
+      "object_x_m": 0.240,
+      "variation_id": "v00"
+    },
+    "exception": "RuntimeError: (0.24, 'v00', [])"
+  },
+
+  "root_cause": "object_x_m is stored as float32 while the frozen diagnostic used atol=1e-9 with rtol=0 for position matching.",
+
+  "change": {
+    "field": "np.isclose atol",
+    "old_value": 1e-9,
+    "new_value": 1e-6
+  },
+
+  "scientific_scope": {
+    "loss_definition_changed": false,
+    "teacher_response_changed": false,
+    "student_response_changed": false,
+    "training_data_changed": false,
+    "model_changed": false,
+    "weights_updated": false,
+    "lambda_selected": false,
+    "rollout_results_used": false
+  }
+}
