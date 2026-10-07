@@ -1,0 +1,105 @@
+version: 1
+
+id: precision_place_cross_anchor_response_kd_v2_final
+frozen: true
+status: frozen_before_v2_final_policy_evaluation
+
+selection:
+  source: results/precision_place_cross_anchor_response_kd_v2/development_selection.json
+  selected_policy: cross_response_alpha100
+  selected_alpha: 1.0
+  selected_from_development_only: true
+
+task:
+  path: configs/task/precision_place.yaml
+  id: precision_place_box_v0
+
+scene:
+  path: assets/robots/so101/so_arm101_description/mjcf/precision_place_scene.xml
+
+render:
+  offsamples: 0
+
+dataset:
+  path: configs/dataset/so101_precision_place_top_wrist.yaml
+
+positions:
+  ordered_x_m:
+    - 0.220
+    - 0.230
+    - 0.240
+    - 0.250
+    - 0.260
+
+  training_x_m:
+    - 0.220
+    - 0.240
+    - 0.260
+
+  unseen_interpolation_x_m:
+    - 0.230
+    - 0.250
+
+variations:
+  fixture: configs/trajectory/precision_place_variations_cross_anchor_response_kd_v2_final.json
+  ids:
+    - f00
+    - f01
+    - f02
+    - f03
+    - f04
+    - f05
+    - f06
+    - f07
+    - f08
+    - f09
+    - f10
+    - f11
+    - f12
+    - f13
+    - f14
+    - f15
+    - f16
+    - f17
+    - f18
+    - f19
+
+policy_noise_seeds:
+  - 20261211
+  - 20261212
+  - 20261213
+  - 20261214
+  - 20261215
+
+rollout:
+  fps: 30
+  frames: 406
+  horizon_s: 13.533333333333333
+  policy_reset_each_rollout: true
+
+formal_evaluation:
+  task_adapter: precision_place
+  primary_metric: success
+  success_definition: contained_released_stable
+
+  primary_comparison:
+    policy_a: matched_control
+    policy_b: cross_response_alpha100
+    scope: overall
+
+  secondary_scopes:
+    - training_positions
+    - unseen_interpolation_positions
+    - per_position
+
+  statistical_test:
+    name: exact_paired_mcnemar
+    sidedness: two_sided
+    note: trial_level_paired_analysis
+
+controller_calibration:
+  apply_scripted_command_offset_to_policy: false
+  note: >-
+    The +12 mm scripted-controller calibration used to generate
+    demonstrations is not applied to learned-policy actions or
+    the formal success criterion.
