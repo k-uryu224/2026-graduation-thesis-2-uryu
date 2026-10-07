@@ -1,0 +1,250 @@
+{
+  "id": "precision_place_variations_response_kd_confirm_v1",
+  "sampling": {
+    "method": "latin_hypercube",
+    "seed": 20261120,
+    "count": 20,
+    "generator": "numpy_manual_randomized_lhs_v1"
+  },
+  "purpose": "Independent confirmatory nuisance fixture generated before Response-KD target generation, student training, or Response-KD rollout evaluation.",
+  "pairing": "The same confirmatory variation IDs are reused for every evaluated policy and every object-x position.",
+  "joint_order": [
+    "shoulder_pan_joint",
+    "shoulder_lift_joint",
+    "elbow_flex_joint",
+    "wrist_flex_joint",
+    "wrist_roll_joint"
+  ],
+  "ranges": {
+    "home_joint_offset_deg": [
+      -2.0,
+      2.0
+    ],
+    "pregrasp_z_offset_m": [
+      -0.005,
+      0.005
+    ]
+  },
+  "variations": [
+    {
+      "id": "d00",
+      "home_joint_offsets_deg": [
+        1.74059,
+        1.141463,
+        -1.149145,
+        0.724717,
+        -1.548768
+      ],
+      "pregrasp_z_offset_m": 3.1921e-05
+    },
+    {
+      "id": "d01",
+      "home_joint_offsets_deg": [
+        -1.433314,
+        0.973788,
+        -1.215705,
+        0.455455,
+        1.751005
+      ],
+      "pregrasp_z_offset_m": 0.00096844
+    },
+    {
+      "id": "d02",
+      "home_joint_offsets_deg": [
+        -0.614976,
+        0.032761,
+        -1.728758,
+        0.873822,
+        -0.893413
+      ],
+      "pregrasp_z_offset_m": 0.00151106
+    },
+    {
+      "id": "d03",
+      "home_joint_offsets_deg": [
+        0.073919,
+        1.597802,
+        0.838347,
+        -1.255341,
+        -0.705967
+      ],
+      "pregrasp_z_offset_m": -0.00217375
+    },
+    {
+      "id": "d04",
+      "home_joint_offsets_deg": [
+        0.950865,
+        -0.411065,
+        -1.874581,
+        1.867658,
+        -1.261251
+      ],
+      "pregrasp_z_offset_m": -0.00394982
+    },
+    {
+      "id": "d05",
+      "home_joint_offsets_deg": [
+        -1.852593,
+        1.328824,
+        1.523237,
+        -1.444558,
+        1.525797
+      ],
+      "pregrasp_z_offset_m": 0.004763983
+    },
+    {
+      "id": "d06",
+      "home_joint_offsets_deg": [
+        -1.069422,
+        -1.030408,
+        -0.211793,
+        0.201487,
+        0.715761
+      ],
+      "pregrasp_z_offset_m": 0.002763494
+    },
+    {
+      "id": "d07",
+      "home_joint_offsets_deg": [
+        1.561309,
+        0.412209,
+        0.303368,
+        -1.696795,
+        1.804502
+      ],
+      "pregrasp_z_offset_m": 0.003713793
+    },
+    {
+      "id": "d08",
+      "home_joint_offsets_deg": [
+        -1.281981,
+        -1.562241,
+        -1.544314,
+        -1.196491,
+        0.997384
+      ],
+      "pregrasp_z_offset_m": -0.000536459
+    },
+    {
+      "id": "d09",
+      "home_joint_offsets_deg": [
+        -0.10871,
+        1.7779,
+        1.275214,
+        -1.910963,
+        -1.617836
+      ],
+      "pregrasp_z_offset_m": -0.003362378
+    },
+    {
+      "id": "d10",
+      "home_joint_offsets_deg": [
+        0.571728,
+        -0.121215,
+        0.684594,
+        1.399485,
+        1.275977
+      ],
+      "pregrasp_z_offset_m": -9.8468e-05
+    },
+    {
+      "id": "d11",
+      "home_joint_offsets_deg": [
+        0.28146,
+        1.95441,
+        -0.106852,
+        -0.315858,
+        -0.51956
+      ],
+      "pregrasp_z_offset_m": -0.004390244
+    },
+    {
+      "id": "d12",
+      "home_joint_offsets_deg": [
+        -1.770033,
+        0.71436,
+        1.603344,
+        -0.016029,
+        -0.318586
+      ],
+      "pregrasp_z_offset_m": 0.004056862
+    },
+    {
+      "id": "d13",
+      "home_joint_offsets_deg": [
+        1.373924,
+        -0.898966,
+        1.132973,
+        -0.446289,
+        -0.114922
+      ],
+      "pregrasp_z_offset_m": -0.002686808
+    },
+    {
+      "id": "d14",
+      "home_joint_offsets_deg": [
+        1.0353,
+        0.212823,
+        0.590592,
+        1.039212,
+        -1.079891
+      ],
+      "pregrasp_z_offset_m": -0.004649278
+    },
+    {
+      "id": "d15",
+      "home_joint_offsets_deg": [
+        1.801065,
+        -1.80414,
+        -0.587783,
+        -0.833566,
+        0.414009
+      ],
+      "pregrasp_z_offset_m": 0.002092859
+    },
+    {
+      "id": "d16",
+      "home_joint_offsets_deg": [
+        -0.52017,
+        -0.684489,
+        1.80502,
+        1.517564,
+        0.277261
+      ],
+      "pregrasp_z_offset_m": -0.001419516
+    },
+    {
+      "id": "d17",
+      "home_joint_offsets_deg": [
+        -0.389573,
+        -0.211265,
+        -0.935283,
+        1.677,
+        1.031015
+      ],
+      "pregrasp_z_offset_m": -0.001691529
+    },
+    {
+      "id": "d18",
+      "home_joint_offsets_deg": [
+        0.64213,
+        -1.327732,
+        -0.634657,
+        -0.614921,
+        0.008046
+      ],
+      "pregrasp_z_offset_m": 0.001187719
+    },
+    {
+      "id": "d19",
+      "home_joint_offsets_deg": [
+        -0.917683,
+        -1.743351,
+        0.05325,
+        0.148627,
+        -1.856916
+      ],
+      "pregrasp_z_offset_m": 0.00343383
+    }
+  ]
+}

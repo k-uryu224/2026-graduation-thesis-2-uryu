@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "id": "precision_place_response_kd_v1_confirmatory_evaluation",
+
+  "status": "frozen_before_response_target_generation_and_student_training",
+
+  "purpose": "Independent final evaluation of local matched-control, local point-wise KD, and local response KD using nuisance variations and policy-noise seeds not used in the previous KD confirmatory evaluation.",
+
+  "predecessor": {
+    "response_kd_protocol": "configs/training/precision_place_response_kd_v1_protocol.json",
+    "response_kd_protocol_lock": "configs/evaluation/locks/precision_place_response_kd_v1_protocol.sha256",
+    "previous_confirmatory_fixture": "configs/trajectory/precision_place_variations_kd_confirm_v1.json",
+    "previous_confirmatory_fixture_is_not_primary_final_evaluation": true,
+    "reason": "Outcomes on c00-c19 have already been observed during the point-wise KD study."
+  },
+
+  "does_not_change": [
+    "precision-place task",
+    "formal success criterion",
+    "object-x benchmark positions",
+    "render offsamples",
+    "rollout length",
+    "base SmolVLA checkpoint",
+    "pi0.5 reference checkpoint",
+    "Response-KD training protocol",
+    "Response-KD update budget"
+  ],
+
+  "conditions": {
+    "positions_m": [
+      0.220,
+      0.230,
+      0.240,
+      0.250,
+      0.260
+    ],
+
+    "training_positions_m": [
+      0.220,
+      0.240,
+      0.260
+    ],
+
+    "unseen_interpolation_positions_m": [
+      0.230,
+      0.250
+    ],
+
+    "variation_fixture": "configs/trajectory/precision_place_variations_response_kd_confirm_v1.json",
+
+    "variation_ids": [
+      "d00", "d01", "d02", "d03", "d04",
+      "d05", "d06", "d07", "d08", "d09",
+      "d10", "d11", "d12", "d13", "d14",
+      "d15", "d16", "d17", "d18", "d19"
+    ],
+
+    "policy_noise_seeds": [
+      20261121,
+      20261122,
+      20261123,
+      20261124,
+      20261125
+    ],
+
+    "trials_per_policy": 500,
+    "frames": 406,
+    "fps": 30,
+    "render_offsamples": 0
+  },
+
+  "planned_policy_roles": {
+    "frozen": "outputs/train/smolvla_precision_place_v2_no_msaa/checkpoints/030000/pretrained_model",
+
+    "local_matched_control_10": "outputs/train/precision_place_response_kd_v1/local_matched_control/checkpoints/000010/pretrained_model",
+
+    "local_pointwise_kd_10": "outputs/train/precision_place_response_kd_v1/local_pointwise_kd/checkpoints/000010/pretrained_model",
+
+    "local_response_kd_10": "outputs/train/precision_place_response_kd_v1/local_response_kd/checkpoints/000010/pretrained_model",
+
+    "pi05_reference": "outputs/train/pi05_precision_place_v2_no_msaa/checkpoints/030000/pretrained_model"
+  },
+
+  "primary_ablation": "Local-Matched-Control-10 vs Local-Pointwise-KD-10 vs Local-Response-KD-10",
+
+  "context_references": [
+    "Frozen SmolVLA",
+    "pi0.5 reference"
+  ],
+
+  "evaluation_firewall": {
+    "d00_d19_used_for_training": false,
+    "d00_d19_used_for_teacher_target_generation": false,
+    "d00_d19_used_for_checkpoint_selection": false,
+    "policy_noise_seeds_used_for_training": false,
+    "no_checkpoint_selection_from_confirmatory_results": true
+  },
+
+  "constraint": "No training target, checkpoint, response delta, evaluation variation, object-x position, policy-noise seed, or success criterion may be changed after observing Response-KD confirmatory rollout outcomes."
+}
