@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "experiment_id": "precision_place_cross_anchor_response_kd_v2_finetune",
+
+  "parent_protocol": "configs/training/precision_place_cross_anchor_response_kd_v2_protocol.json",
+
+  "base_checkpoint": "outputs/train/smolvla_precision_place_v2_no_msaa/checkpoints/030000/pretrained_model",
+
+  "training_data": "results/precision_place_cross_anchor_response_kd_v2/targets/training_samples_with_cross_anchor_response_kd.npz",
+
+  "task": {
+    "instruction": "Place the object inside the target region.",
+    "robot_type": "so101_mujoco"
+  },
+
+  "target_modes": {
+    "target_matched_control": {
+      "name": "matched_control",
+      "teacher_used": false,
+      "selective_gate_used": false,
+      "alpha": 0.0
+    },
+
+    "target_cross_response_alpha025": {
+      "name": "cross_response_alpha025",
+      "teacher_used": true,
+      "selective_gate_used": true,
+      "alpha": 0.25
+    },
+
+    "target_cross_response_alpha050": {
+      "name": "cross_response_alpha050",
+      "teacher_used": true,
+      "selective_gate_used": true,
+      "alpha": 0.50
+    },
+
+    "target_cross_response_alpha100": {
+      "name": "cross_response_alpha100",
+      "teacher_used": true,
+      "selective_gate_used": true,
+      "alpha": 1.00
+    }
+  },
+
+  "data": {
+    "sample_count": 60,
+    "positions_m": [
+      0.220,
+      0.240,
+      0.260
+    ],
+    "samples_per_position": 20,
+    "forbidden_positions_m": [
+      0.230,
+      0.250
+    ],
+    "effective_batch_size": 60,
+    "micro_batch_size": 5,
+    "gradient_accumulation_steps": 12,
+    "full_dataset_per_optimizer_step": true,
+    "shuffle": false
+  },
+
+  "optimization": {
+    "candidate_checkpoint_steps": [
+      10
+    ],
+    "maximum_steps": 10,
+    "optimizer": "adamw",
+    "learning_rate": 0.0000025,
+    "betas": [
+      0.9,
+      0.95
+    ],
+    "eps": 1e-8,
+    "weight_decay": 1e-10,
+    "grad_clip_norm": 10.0,
+    "scheduler": "constant",
+    "training_seed": 20261110
+  },
+
+  "expected_policy_scope": {
+    "freeze_vision_encoder": true,
+    "train_expert_only": true,
+    "train_state_proj": true
+  },
+
+  "constraints": [
+    "All four conditions start from the identical frozen SmolVLA v2 checkpoint.",
+    "All four conditions use the identical 60 observations.",
+    "All four conditions use exactly 10 optimizer steps.",
+    "All four conditions use the same optimizer, learning rate, training seed, batch construction, flow-noise schedule, and time schedule.",
+    "The only intended difference among the four conditions is the action target.",
+    "Teacher-derived correction is applied only at x=0.260.",
+    "Do not use x=0.230 or x=0.250 during training.",
+    "Do not select checkpoints using rollout results."
+  ]
+}
