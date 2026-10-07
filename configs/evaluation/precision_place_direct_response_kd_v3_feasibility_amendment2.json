@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "experiment_id": "precision_place_direct_response_kd_v3",
+  "stage": "feasibility",
+  "amendment_id": "helper_loader_fix2",
+
+  "parent_fix_lock": "configs/evaluation/locks/precision_place_direct_response_kd_v3_feasibility_fix1.sha256",
+
+  "failure_observed": {
+    "type": "helper_module_attribute_error_before_response_forward",
+    "exception": "AttributeError: module 'precision_place_old_trainer' has no attribute 'build_training_batch'"
+  },
+
+  "root_cause": "The diagnostic imported train_smolvla_precision_place_kd_v1.py and treated that wrapper as the reusable helper. The established precision-place trainer instead calls its load_old_trainer() function to obtain train_smolvla_lprd_poc_v1.py, which contains build_training_batch().",
+
+  "change": {
+    "old_behavior": "return imported precision-place trainer wrapper",
+    "new_behavior": "call wrapper.load_old_trainer() and return the established underlying helper"
+  },
+
+  "scientific_scope": {
+    "loss_definition_changed": false,
+    "teacher_response_changed": false,
+    "student_response_changed": false,
+    "training_data_changed": false,
+    "model_changed": false,
+    "weights_updated": false,
+    "lambda_selected": false,
+    "rollout_results_used": false
+  }
+}
