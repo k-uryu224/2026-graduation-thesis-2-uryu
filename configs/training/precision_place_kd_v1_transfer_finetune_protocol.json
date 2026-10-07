@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "experiment_id": "precision_place_kd_v1_pointwise_transfer",
+
+  "purpose": "Compare naive point-wise KD and selective point-wise KD using the update budget selected only by the matched-control retention screen.",
+
+  "base_checkpoint": "outputs/train/smolvla_precision_place_v2_no_msaa/checkpoints/030000/pretrained_model",
+
+  "training_data": "results/precision_place_kd_v1/selective_kd_targets/training_samples_with_selective_kd.npz",
+
+  "task": {
+    "instruction": "Place the object inside the target region.",
+    "robot_type": "so101_mujoco"
+  },
+
+  "target_modes": {
+    "target_naive_pointwise_kd": {
+      "name": "naive_pointwise_kd",
+      "teacher_used": true,
+      "selective_gate_used": false
+    },
+    "target_selective_pointwise_kd": {
+      "name": "selective_pointwise_kd",
+      "teacher_used": true,
+      "selective_gate_used": true
+    }
+  },
+
+  "selected_update_budget": {
+    "step": 10,
+    "source": "results/precision_place_kd_v1/matched_control_screen/retention_selection.json",
+    "selected_before_naive_or_selective_training": true
+  },
+
+  "data": {
+    "sample_count": 60,
+    "positions_m": [
+      0.220,
+      0.240,
+      0.260
+    ],
+    "samples_per_position": 20,
+    "forbidden_positions_m": [
+      0.230,
+      0.250
+    ],
+    "effective_batch_size": 60,
+    "micro_batch_size": 5,
+    "gradient_accumulation_steps": 12,
+    "full_dataset_per_optimizer_step": true,
+    "shuffle": false
+  },
+
+  "optimization": {
+    "candidate_checkpoint_steps": [
+      10
+    ],
+    "maximum_steps": 10,
+    "optimizer": "adamw",
+    "learning_rate": 0.0000025,
+    "betas": [
+      0.9,
+      0.95
+    ],
+    "eps": 1e-8,
+    "weight_decay": 1e-10,
+    "grad_clip_norm": 10.0,
+    "scheduler": "constant",
+    "training_seed": 20261110
+  },
+
+  "expected_policy_scope": {
+    "freeze_vision_encoder": true,
+    "train_expert_only": true,
+    "train_state_proj": true
+  },
+
+  "constraints": [
+    "Both KD conditions start from the identical frozen SmolVLA v2 checkpoint.",
+    "Both KD conditions use exactly 10 optimizer steps.",
+    "Both KD conditions use the same 60 observations.",
+    "Both KD conditions use the same optimizer, learning rate, batch construction, training seed, flow-noise schedule, and time schedule.",
+    "The only intended target difference is naive teacher targets everywhere versus selective teacher targets only at x=0.260.",
+    "Do not use x=0.230 or x=0.250 during KD training.",
+    "Do not select a checkpoint from KD evaluation results."
+  ]
+}
