@@ -883,7 +883,7 @@ def run_evaluation(
 
     device = torch.device("cuda")
 
-    print("=== precision placement v1 condition ===")
+    print(f"=== {config.protocol['id']} condition ===")
     print("model:", model_name)
     print("checkpoint:", config.checkpoint)
     print("positions:", config.object_xs)
@@ -891,13 +891,13 @@ def run_evaluation(
     print("seeds:", config.noise_seeds)
     print("frames:", config.frames)
     print("fps:", config.fps)
-    print("render offsamples:", render_offsamples)
     print("already completed:", len(completed))
 
     policy, preprocessor, postprocessor, loaded_model_state_sha256 = load_policy(config, device)
 
     model = mujoco.MjModel.from_xml_path(str(ROOT / config.protocol["scene"]["path"]))
     render_offsamples = apply_render_config(model, config.protocol)
+    print("render offsamples:", render_offsamples)
     data = mujoco.MjData(model)
     renderer = mujoco.Renderer(
         model,
