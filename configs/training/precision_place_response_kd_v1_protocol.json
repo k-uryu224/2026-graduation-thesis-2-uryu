@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "experiment_id": "precision_place_response_kd_v1",
+
+  "status": "frozen_before_response_target_generation_and_student_training",
+
+  "purpose": "Test whether transferring the teacher's local action response around the previously frozen selective-KD anchor x=0.260 improves SmolVLA more effectively than absolute point-wise teacher actions.",
+
+  "predecessor": {
+    "pointwise_kd_protocol": "configs/evaluation/precision_place_kd_v1_protocol.json",
+    "pointwise_confirmatory_analysis_lock": "configs/evaluation/locks/precision_place_kd_v1_confirmatory_analysis.sha256",
+    "frozen_selective_gate_x_m": [
+      0.260
+    ],
+    "gate_is_not_redefined_from_confirmatory_results": true
+  },
+
+  "base_checkpoint": "outputs/train/smolvla_precision_place_v2_no_msaa/checkpoints/030000/pretrained_model",
+
+  "task": {
+    "instruction": "Place the object inside the target region.",
+    "robot_type": "so101_mujoco"
+  },
+
+  "local_response_design": {
+    "axis": "object_x_m",
+    "anchor_x_m": 0.260,
+    "perturbation_delta_m": 0.005,
+    "positions_m": [
+      0.255,
+      0.260,
+      0.265
+    ],
+    "position_ids": [
+      "x_m005",
+      "anchor",
+      "x_p005"
+    ],
+    "reason_for_delta": "Reuse the previously frozen plus/minus 5 mm local x-response design rather than choosing delta from the precision-place confirmatory outcomes.",
+    "variation_ids": [
+      "v00", "v01", "v02", "v03", "v04",
+      "v05", "v06", "v07", "v08", "v09",
+      "v10", "v11", "v12", "v13", "v14",
+      "v15", "v16", "v17", "v18", "v19"
+    ],
+    "anchor_source_training_data": "results/precision_place_kd_v1/training_data/training_samples.npz",
+    "anchor_source_sample_indices": {
+      "first": 40,
+      "last": 59
+    },
+    "anchor_demo_target_key": "target_matched_control",
+    "observation_construction": "Hold the variation-specific robot initial state fixed and move only the object x coordinate. Render all three local positions with the precision-place no-MSAA observation pipeline.",
+    "required_anchor_preflight": "The re-rendered x=0.260 robot observation state must match the stored x=0.260 anchor state before local target generation."
+  },
+
+  "teacher_response": {
+    "teacher_model": "pi05",
+    "teacher_checkpoint": "outputs/train/pi05_precision_place_v2_no_msaa/checkpoints/030000/pretrained_model",
+    "action_space": "postprocessed physical action before SmolVLA preprocessing and before MuJoCo actuator clipping",
+    "chunk_size": 50,
+    "action_dim": 6,
+    "noise_seeds": [
+      20261101,
+      20261102,
+      20261103,
+      20261104
+    ],
+    "same_noise_tensor_for_anchor_and_perturbed_observations_within_seed": true,
+    "same_noise_tensor_for_all_variations_within_seed": true,
+    "response_formula": "R_T(x,epsilon) = A_T(x,epsilon) - A_T(0.260,epsilon)",
+    "aggregation_order": "Compute same-noise response first, then arithmetic-mean the four responses across teacher seeds.",
+    "teacher_action_aggregation": "Arithmetic mean across the same four teacher seeds.",
+    "target_clipping": "none",
+    "target_clipping_reason": "Match the existing precision_place_kd_v1 point-wise target convention; target clipping must not differ between local point-wise KD and local response KD."
+  },
+
+  "target_modes": {
+    "target_local_matched_control": {
+      "name": "local_matched_control",
+      "teacher_used": false,
+      "definition": "For x=0.255, 0.260, and 0.265, use the variation-matched original demo action from the x=0.260 anchor."
+    },
+    "target_local_pointwise_kd": {
+      "name": "local_pointwise_kd",
+      "teacher_used": true,
+      "definition": "At every local position, use the arithmetic mean of the four same-seed teacher action chunks at that observation."
+    },
+    "target_local_response_kd": {
+      "name": "local_response_kd",
+      "teacher_used": true,
+      "definition": "At x=0.255 and x=0.265 use anchor demo action plus mean same-noise teacher response; at x=0.260 use the anchor demo action exactly."
+    }
+  },
+
+  "data": {
+    "sample_count": 60,
+    "samples_per_position": 20,
+    "effective_batch_size": 60,
+    "micro_batch_size": 5,
+    "gradient_accumulation_steps": 12,
+    "full_dataset_per_optimizer_step": true,
+    "shuffle": false,
+    "same_observations_for_all_three_target_modes": true
+  },
+
+  "optimization": {
+    "steps": 10,
+    "optimizer": "adamw",
+    "learning_rate": 0.0000025,
+    "betas": [
+      0.9,
+      0.95
+    ],
+    "eps": 1e-8,
+    "weight_decay": 1e-10,
+    "grad_clip_norm": 10.0,
+    "scheduler": "constant",
+    "training_seed": 20261110,
+    "same_flow_noise_and_time_schedule_for_all_target_modes": true
+  },
+
+  "expected_policy_scope": {
+    "freeze_vision_encoder": true,
+    "train_expert_only": true,
+    "train_state_proj": true
+  },
+
+  "checkpoint_selection": {
+    "selected_step": 10,
+    "save_final_only": true,
+    "no_selection_using_response_kd_rollout_results": true
+  },
+
+  "primary_ablation": [
+    "local_matched_control",
+    "local_pointwise_kd",
+    "local_response_kd"
+  ],
+
+  "constraints": [
+    "All three conditions start from the identical frozen SmolVLA v2 checkpoint.",
+    "All three conditions use exactly the same 60 observations.",
+    "All three conditions use exactly 10 optimizer steps.",
+    "All three conditions use the same optimizer, learning rate, batch construction, training seed, flow-noise schedule, and time schedule.",
+    "The only intended experimental difference among the three conditions is the action target.",
+    "Do not add x=0.240 to the selective gate based on the already observed confirmatory results.",
+    "Do not alter the plus/minus 5 mm perturbation after observing response targets or trained-policy outcomes.",
+    "Do not select checkpoints using rollout success."
+  ]
+}
