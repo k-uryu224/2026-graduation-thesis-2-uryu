@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "experiment_id": "precision_place_direct_response_kd_v3_lambda_calibration",
+
+  "parent_feasibility_result_lock": "configs/evaluation/locks/precision_place_direct_response_kd_v3_feasibility_result.sha256",
+
+  "base_checkpoint": "outputs/train/smolvla_precision_place_v2_no_msaa/checkpoints/030000/pretrained_model",
+
+  "training_data": "results/precision_place_cross_anchor_response_kd_v2/targets/training_samples_with_cross_anchor_response_kd.npz",
+
+  "demo_gradient": {
+    "target": "target_matched_control",
+    "sample_count": 60,
+    "micro_batch_size": 5,
+    "gradient_accumulation_steps": 12,
+    "step_seed": 20261110,
+    "definition": "Gradient of the mean full-60-sample SmolVLA flow-matching demonstration loss at the frozen base checkpoint."
+  },
+
+  "response_gradient": {
+    "reference_x_m": 0.240,
+    "target_x_m": 0.260,
+    "pair_count": 20,
+    "pairing": "same variation_id",
+    "teacher_response": "normalized target_cross_response_alpha100 at x=0.260 minus normalized target_matched_control at x=0.240",
+    "student_response": "differentiable model-level sampled action at x=0.260 minus x=0.240",
+    "loss": "mean MSE across the 20 paired responses",
+    "same_noise_within_pair": true,
+    "response_noise_seed_base": 20270110,
+    "pair_seed_rule": "response_noise_seed_base + variation_index",
+    "sequential_pair_backward": true
+  },
+
+  "lambda_rule": {
+    "lambda_ref": "demo_gradient_norm / response_gradient_norm",
+    "candidate_multipliers": [
+      0.25,
+      0.5,
+      1.0
+    ],
+    "rollout_results_used": false
+  },
+
+  "constraints": [
+    "No optimizer step is performed during calibration.",
+    "No model weights are modified.",
+    "Only x=0.220, x=0.240, and x=0.260 training data may be loaded.",
+    "x=0.230 and x=0.250 are not used.",
+    "No rollout success result is used to determine lambda.",
+    "The response gradient is accumulated as the mean over all 20 paired variations.",
+    "The demonstration gradient uses the frozen first-step flow-noise/time schedule."
+  ]
+}
