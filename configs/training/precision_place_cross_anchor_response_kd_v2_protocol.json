@@ -1,0 +1,121 @@
+{
+  "version": 2,
+  "experiment_id": "precision_place_cross_anchor_response_kd_v2",
+  "status": "frozen_before_v2_target_generation_training_and_development_evaluation",
+
+  "purpose": "Improve over matched control by transferring the teacher's cross-anchor action response from x=0.240 to x=0.260 while retaining the original demonstration target as the base.",
+
+  "predecessor": {
+    "response_kd_v1": "precision_place_response_kd_v1",
+    "v1_result_status": "completed_and_frozen",
+    "v1_observation": "Local plus/minus 5 mm Response KD reduced the degradation observed with absolute point-wise KD but did not outperform matched control.",
+    "v1_results_are_not_reused_for_v2_model_selection": true
+  },
+
+  "base_checkpoint": "outputs/train/smolvla_precision_place_v2_no_msaa/checkpoints/030000/pretrained_model",
+
+  "training_source": {
+    "observations": "results/precision_place_kd_v1/training_data/training_samples.npz",
+    "teacher_actions": "results/precision_place_kd_v1/pointwise_kd_targets/teacher_actions_by_seed.npz",
+    "positions_m": [0.220, 0.240, 0.260],
+    "samples_per_position": 20,
+    "sample_count": 60
+  },
+
+  "cross_anchor_response": {
+    "reference_x_m": 0.240,
+    "target_x_m": 0.260,
+    "teacher_gate_x_m": [0.260],
+    "teacher_response_formula": "R_T = A_T(0.260, epsilon) - A_T(0.240, epsilon)",
+    "demo_response_formula": "R_D = D(0.260) - D(0.240)",
+    "target_formula": "T_alpha(0.260) = D(0.260) + alpha * (R_T - R_D)",
+    "non_teacher_positions": "x=0.220 and x=0.240 use the original demonstration target exactly",
+    "same_noise_teacher_difference": true,
+    "teacher_seed_aggregation": "same-noise difference first, then arithmetic mean across the four frozen teacher seeds",
+    "target_clipping": "none"
+  },
+
+  "alpha_candidates": [
+    0.25,
+    0.50,
+    1.00
+  ],
+
+  "matched_control": {
+    "alpha": 0.0,
+    "purpose": "Teacher-free control using the original demonstration target at all three training positions."
+  },
+
+  "optimization": {
+    "maximum_steps": 10,
+    "candidate_checkpoint_steps": [10],
+    "optimizer": "adamw",
+    "learning_rate": 0.0000025,
+    "betas": [0.9, 0.95],
+    "eps": 1e-8,
+    "weight_decay": 1e-10,
+    "grad_clip_norm": 10.0,
+    "scheduler": "constant",
+    "training_seed": 20261110,
+    "effective_batch_size": 60,
+    "micro_batch_size": 5,
+    "gradient_accumulation_steps": 12,
+    "shuffle": false,
+    "same_flow_noise_and_time_schedule_for_all_target_modes": true
+  },
+
+  "development": {
+    "variation_fixture": "configs/trajectory/precision_place_variations_cross_anchor_response_kd_v2_dev.json",
+    "variation_ids": [
+      "e00", "e01", "e02", "e03", "e04",
+      "e05", "e06", "e07", "e08", "e09"
+    ],
+    "variation_seed": 20261201,
+    "policy_noise_seeds": [20261202, 20261203, 20261204],
+    "positions_m": [0.220, 0.230, 0.240, 0.250, 0.260],
+    "trials_per_policy": 150,
+
+    "selection_rule": {
+      "eligible_candidate": "Candidate overall successes must be strictly greater than matched control and unseen-position successes must be greater than or equal to matched control.",
+      "primary": "Among eligible candidates select the candidate with the largest overall success count.",
+      "tie_break_1": "Largest unseen-position success count.",
+      "tie_break_2": "Smaller alpha.",
+      "no_eligible_candidate": "Do not open the final evaluation. Conclude that blended cross-anchor targets are insufficient and proceed to a separately designed Direct Response Loss experiment."
+    }
+  },
+
+  "final_confirmation": {
+    "reserved_before_development_results": true,
+    "variation_fixture": "configs/trajectory/precision_place_variations_cross_anchor_response_kd_v2_final.json",
+    "variation_ids": [
+      "f00", "f01", "f02", "f03", "f04",
+      "f05", "f06", "f07", "f08", "f09",
+      "f10", "f11", "f12", "f13", "f14",
+      "f15", "f16", "f17", "f18", "f19"
+    ],
+    "variation_seed": 20261210,
+    "policy_noise_seeds": [
+      20261211,
+      20261212,
+      20261213,
+      20261214,
+      20261215
+    ],
+    "positions_m": [0.220, 0.230, 0.240, 0.250, 0.260],
+    "trials_per_policy": 500,
+    "primary_comparison": "selected Cross-Anchor Response KD v2 versus matched control",
+    "must_not_be_used_for_alpha_selection": true
+  },
+
+  "constraints": [
+    "Do not modify response_kd_v1 artifacts.",
+    "Do not use d00-d19 to select alpha.",
+    "Generate and freeze both development and final fixtures before training any v2 candidate.",
+    "All candidate students start from the identical frozen SmolVLA checkpoint.",
+    "All candidates use identical observations, optimizer settings, training seed, flow-noise schedule, time schedule, and optimizer-step count.",
+    "The intended difference among alpha candidates is only the action target at x=0.260.",
+    "Do not change the alpha candidate set after observing development rollouts.",
+    "Do not inspect or use f00-f19 outcomes before the development selection rule has selected one candidate.",
+    "Do not select a different final checkpoint using rollout success."
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "id": "precision_place_variations_cross_anchor_response_kd_v2_dev",
+  "sampling": {
+    "method": "latin_hypercube",
+    "seed": 20261201,
+    "count": 10,
+    "generator": "numpy_manual_randomized_lhs_v1"
+  },
+  "purpose": "Development fixture for alpha selection in Cross-Anchor Response KD v2.",
+  "pairing": "The same variation IDs are reused for every evaluated policy and every object-x position.",
+  "joint_order": [
+    "shoulder_pan_joint",
+    "shoulder_lift_joint",
+    "elbow_flex_joint",
+    "wrist_flex_joint",
+    "wrist_roll_joint"
+  ],
+  "ranges": {
+    "home_joint_offset_deg": [
+      -2.0,
+      2.0
+    ],
+    "pregrasp_z_offset_m": [
+      -0.005,
+      0.005
+    ]
+  },
+  "variations": [
+    {
+      "id": "e00",
+      "home_joint_offsets_deg": [
+        -1.733342,
+        1.928838,
+        -0.760909,
+        1.372977,
+        -1.959606
+      ],
+      "pregrasp_z_offset_m": -0.001325322
+    },
+    {
+      "id": "e01",
+      "home_joint_offsets_deg": [
+        -0.658674,
+        0.117722,
+        0.436047,
+        1.614846,
+        1.690796
+      ],
+      "pregrasp_z_offset_m": -0.002013342
+    },
+    {
+      "id": "e02",
+      "home_joint_offsets_deg": [
+        1.800907,
+        0.538254,
+        -1.65286,
+        -1.831013,
+        -0.206267
+      ],
+      "pregrasp_z_offset_m": 0.000398229
+    },
+    {
+      "id": "e03",
+      "home_joint_offsets_deg": [
+        0.540446,
+        -1.33364,
+        1.853337,
+        0.016209,
+        -0.69884
+      ],
+      "pregrasp_z_offset_m": 0.003141872
+    },
+    {
+      "id": "e04",
+      "home_joint_offsets_deg": [
+        -0.150766,
+        -1.032997,
+        1.359791,
+        -1.060653,
+        -0.972571
+      ],
+      "pregrasp_z_offset_m": -0.003908395
+    },
+    {
+      "id": "e05",
+      "home_joint_offsets_deg": [
+        -1.577528,
+        -0.513293,
+        -1.194149,
+        -1.461074,
+        -1.265666
+      ],
+      "pregrasp_z_offset_m": -0.000978788
+    },
+    {
+      "id": "e06",
+      "home_joint_offsets_deg": [
+        -1.044578,
+        0.967816,
+        1.147913,
+        -0.080312,
+        0.315285
+      ],
+      "pregrasp_z_offset_m": 0.001494121
+    },
+    {
+      "id": "e07",
+      "home_joint_offsets_deg": [
+        0.998238,
+        1.517752,
+        -0.330309,
+        -0.477105,
+        0.937474
+      ],
+      "pregrasp_z_offset_m": -0.004232737
+    },
+    {
+      "id": "e08",
+      "home_joint_offsets_deg": [
+        0.061967,
+        -0.186924,
+        -1.250796,
+        1.102995,
+        1.394071
+      ],
+      "pregrasp_z_offset_m": 0.0022445
+    },
+    {
+      "id": "e09",
+      "home_joint_offsets_deg": [
+        1.275184,
+        -1.784663,
+        0.051951,
+        0.462116,
+        0.786927
+      ],
+      "pregrasp_z_offset_m": 0.004051175
+    }
+  ]
+}
