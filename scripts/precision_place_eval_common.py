@@ -258,6 +258,7 @@ def load_protocol(path: Path | None = None) -> dict[str, Any]:
         "precision_place_eval_v1",
         "precision_place_eval_v2_no_msaa",
         "precision_place_kd_v1_confirmatory",
+        "precision_place_response_kd_v1_confirmatory",
     }
     if protocol["id"] not in allowed_ids:
         raise RuntimeError("Unexpected precision placement evaluation protocol.")
@@ -280,6 +281,7 @@ def load_protocol(path: Path | None = None) -> dict[str, Any]:
     if protocol["id"] in {
         "precision_place_eval_v2_no_msaa",
         "precision_place_kd_v1_confirmatory",
+        "precision_place_response_kd_v1_confirmatory",
     }:
         if int(render.get("offsamples", -1)) != 0:
             raise RuntimeError(
