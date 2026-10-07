@@ -250,17 +250,47 @@ def observation_image_sha256(
     return numpy_sha256(observation[lerobot_key])
 
 
-def load_protocol() -> dict[str, Any]:
-    protocol = load_yaml(PROTOCOL_PATH)
-    if protocol["id"] != "precision_place_eval_v1":
+def load_protocol(path: Path | None = None) -> dict[str, Any]:
+    protocol_path = PROTOCOL_PATH if path is None else Path(path)
+    protocol = load_yaml(protocol_path)
+
+    allowed_ids = {
+        "precision_place_eval_v1",
+        "precision_place_eval_v2_no_msaa",
+    }
+    if protocol["id"] not in allowed_ids:
         raise RuntimeError("Unexpected precision placement evaluation protocol.")
+
     if not bool(protocol["frozen"]):
         raise RuntimeError("Precision placement evaluation protocol must be frozen.")
+
     if protocol["formal_evaluation"]["success_definition"] != "contained_released_stable":
         raise RuntimeError("Unexpected precision placement success definition.")
+
     if bool(protocol["controller_calibration"]["apply_scripted_command_offset_to_policy"]):
         raise RuntimeError("Scripted calibration must not be applied to policy actions.")
+
+    render = protocol.get("render", {})
+    if "offsamples" in render:
+        offsamples = int(render["offsamples"])
+        if offsamples < 0:
+            raise RuntimeError("render.offsamples must be non-negative.")
+
+    if protocol["id"] == "precision_place_eval_v2_no_msaa":
+        if int(render.get("offsamples", -1)) != 0:
+            raise RuntimeError(
+                "precision_place_eval_v2_no_msaa requires render.offsamples: 0."
+            )
+
+    protocol["_protocol_path"] = str(protocol_path.resolve())
     return protocol
+
+
+def apply_render_config(model: mujoco.MjModel, protocol: dict[str, Any]) -> int:
+    requested_offsamples = protocol.get("render", {}).get("offsamples")
+    if requested_offsamples is not None:
+        model.vis.quality.offsamples = int(requested_offsamples)
+    return int(model.vis.quality.offsamples)
 
 
 def parse_float_list(values: list[float] | None, default_values: list[Any]) -> list[float]:
@@ -273,8 +303,14 @@ def parse_int_list(values: list[int] | None, default_values: list[Any]) -> list[
     return [int(value) for value in source]
 
 
-def add_common_cli(parser: argparse.ArgumentParser, *, default_checkpoint: Path) -> None:
+def add_common_cli(
+    parser: argparse.ArgumentParser,
+    *,
+    default_checkpoint: Path,
+    default_protocol: Path = PROTOCOL_PATH,
+) -> None:
     parser.add_argument("--checkpoint", type=Path, default=None)
+    parser.add_argument("--protocol", type=Path, default=None)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--object-xs", type=float, nargs="+", default=None)
     parser.add_argument("--variation-ids", nargs="+", default=None)
@@ -282,11 +318,22 @@ def add_common_cli(parser: argparse.ArgumentParser, *, default_checkpoint: Path)
     parser.add_argument("--frames", type=int, default=None)
     parser.add_argument("--overwrite", action="store_true")
     parser.add_argument("--resume", action="store_true")
-    parser.set_defaults(default_checkpoint=default_checkpoint)
+    parser.set_defaults(
+        default_checkpoint=default_checkpoint,
+        default_protocol=default_protocol,
+    )
 
 
 def load_eval_config(args: argparse.Namespace) -> EvalConfig:
-    protocol = load_protocol()
+    requested_protocol = getattr(args, "protocol", None)
+    default_protocol = getattr(args, "default_protocol", PROTOCOL_PATH)
+    protocol_path = Path(
+        requested_protocol if requested_protocol is not None else default_protocol
+    )
+    if not protocol_path.is_absolute():
+        protocol_path = ROOT / protocol_path
+
+    protocol = load_protocol(protocol_path)
     task = load_yaml(ROOT / protocol["task"]["path"])["task"]
     dataset_config = load_yaml(ROOT / protocol["dataset"]["path"])
 
@@ -844,11 +891,13 @@ def run_evaluation(
     print("seeds:", config.noise_seeds)
     print("frames:", config.frames)
     print("fps:", config.fps)
+    print("render offsamples:", render_offsamples)
     print("already completed:", len(completed))
 
     policy, preprocessor, postprocessor, loaded_model_state_sha256 = load_policy(config, device)
 
     model = mujoco.MjModel.from_xml_path(str(ROOT / config.protocol["scene"]["path"]))
+    render_offsamples = apply_render_config(model, config.protocol)
     data = mujoco.MjData(model)
     renderer = mujoco.Renderer(
         model,
@@ -989,7 +1038,9 @@ def run_evaluation(
 
     manifest = {
         "model": model_name,
-        "protocol_path": str(PROTOCOL_PATH.relative_to(ROOT)),
+        "protocol_path": str(
+            Path(config.protocol["_protocol_path"]).resolve().relative_to(ROOT)
+        ),
         "protocol_id": config.protocol["id"],
         "frozen_protocol": bool(config.protocol["frozen"]),
         "checkpoint": str(config.checkpoint),
@@ -1021,6 +1072,7 @@ def run_evaluation(
         "global_rng_seeded_per_rollout": True,
         "torch_deterministic_algorithms": True,
         "cublas_workspace_config": os.environ.get("CUBLAS_WORKSPACE_CONFIG"),
+        "render_offsamples": render_offsamples,
         "completed_trials": len(all_rows),
     }
 
