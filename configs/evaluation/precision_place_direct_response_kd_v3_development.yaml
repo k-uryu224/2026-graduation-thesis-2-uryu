@@ -1,0 +1,83 @@
+version: 1
+
+id: precision_place_direct_response_kd_v3_development
+frozen: true
+status: frozen_before_v3_development_policy_evaluation
+
+task:
+  path: configs/task/precision_place.yaml
+  id: precision_place_box_v0
+
+scene:
+  path: assets/robots/so101/so_arm101_description/mjcf/precision_place_scene.xml
+
+render:
+  offsamples: 0
+
+dataset:
+  path: configs/dataset/so101_precision_place_top_wrist.yaml
+
+positions:
+  ordered_x_m:
+    - 0.220
+    - 0.230
+    - 0.240
+    - 0.250
+    - 0.260
+
+  training_x_m:
+    - 0.220
+    - 0.240
+    - 0.260
+
+  unseen_interpolation_x_m:
+    - 0.230
+    - 0.250
+
+variations:
+  fixture: configs/trajectory/precision_place_variations_direct_response_kd_v3_dev.json
+  ids:
+    - g00
+    - g01
+    - g02
+    - g03
+    - g04
+    - g05
+    - g06
+    - g07
+    - g08
+    - g09
+
+policy_noise_seeds:
+  - 20270121
+  - 20270122
+  - 20270123
+
+rollout:
+  fps: 30
+  frames: 406
+  horizon_s: 13.533333333333333
+  policy_reset_each_rollout: true
+
+models:
+  smolvla:
+    checkpoint: outputs/train/precision_place_direct_response_kd_v3/matched_control/checkpoints/000010/pretrained_model
+
+formal_evaluation:
+  task_adapter: precision_place
+  primary_metric: success
+  success_definition: contained_released_stable
+
+  secondary_metrics:
+    - final_x_error_mm
+    - final_y_error_mm
+    - final_xy_error_mm
+    - final_yaw_error_deg
+    - post_release_xy_excursion_mm
+
+controller_calibration:
+  apply_scripted_command_offset_to_policy: false
+  note: >-
+    The +12 mm scripted-controller calibration used to generate
+    demonstrations is not applied to learned-policy actions or
+    the formal success criterion.
