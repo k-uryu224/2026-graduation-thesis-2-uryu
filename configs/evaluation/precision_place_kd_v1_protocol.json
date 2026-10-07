@@ -1,0 +1,188 @@
+{
+  "version": 1,
+  "id": "precision_place_kd_v1",
+  "status": "frozen_before_kd_target_generation",
+  "research_question": "On the precision-place v2 task, can point-wise pi0.5-to-SmolVLA distillation improve the frozen SmolVLA, and does selecting only teacher-advantage training positions improve transfer relative to naive KD?",
+  "sources": {
+    "dataset_root": "results/lerobot_datasets/so101_precision_place_train_v2_no_msaa_60eps",
+    "dataset_manifest": "results/lerobot_datasets/so101_precision_place_train_v2_no_msaa_60eps/train_manifest.json",
+    "task_config": "configs/task/precision_place.yaml",
+    "variation_fixture": "configs/trajectory/precision_place_variations_v1.json",
+    "smolvla_base_checkpoint": "outputs/train/smolvla_precision_place_v2_no_msaa/checkpoints/030000/pretrained_model",
+    "pi05_teacher_checkpoint": "outputs/train/pi05_precision_place_v2_no_msaa/checkpoints/030000/pretrained_model",
+    "capability_evaluation": "results/precision_place_eval_v2_no_msaa"
+  },
+  "training_samples": {
+    "positions_m": [
+      0.22,
+      0.24,
+      0.26
+    ],
+    "forbidden_positions_m": [
+      0.23,
+      0.25
+    ],
+    "variation_ids": [
+      "v00",
+      "v01",
+      "v02",
+      "v03",
+      "v04",
+      "v05",
+      "v06",
+      "v07",
+      "v08",
+      "v09",
+      "v10",
+      "v11",
+      "v12",
+      "v13",
+      "v14",
+      "v15",
+      "v16",
+      "v17",
+      "v18",
+      "v19"
+    ],
+    "sample_count": 60,
+    "observation_frame": 0,
+    "matched_target_start_frame": 0,
+    "matched_target_end_frame": 49,
+    "action_chunk_size": 50,
+    "instruction": "Place the object inside the target region."
+  },
+  "teacher_target_generation": {
+    "teacher_model": "pi05",
+    "action_space": "postprocessed physical action space before SmolVLA preprocessing",
+    "noise_seeds": [
+      20261101,
+      20261102,
+      20261103,
+      20261104
+    ],
+    "same_noise_tensor_for_all_observations_within_seed": true,
+    "aggregation": "arithmetic_mean_across_teacher_seeds",
+    "aggregation_accumulator_dtype": "float64",
+    "output_dtype": "float32",
+    "action_clipping": "none"
+  },
+  "selective_gate": {
+    "source": "frozen precision_place_eval_v2_no_msaa formal evaluation",
+    "use_only_training_positions_for_gate_design": true,
+    "rule": "use pi0.5 target iff pi0.5 frozen success rate is greater than SmolVLA frozen success rate at that training position",
+    "teacher_target_positions_m": [
+      0.26
+    ],
+    "matched_target_positions_m": [
+      0.22,
+      0.24
+    ],
+    "forbidden_from_gate_design_m": [
+      0.23,
+      0.25
+    ]
+  },
+  "optimization_screen": {
+    "purpose": "Select the largest matched-control update budget that preserves the frozen SmolVLA before running naive or selective KD.",
+    "candidate_checkpoint_steps": [
+      5,
+      10,
+      15
+    ],
+    "maximum_steps": 15,
+    "optimizer": "adamw",
+    "learning_rate": 2.5e-06,
+    "betas": [
+      0.9,
+      0.95
+    ],
+    "eps": 1e-08,
+    "weight_decay": 1e-10,
+    "grad_clip_norm": 10.0,
+    "scheduler": "constant",
+    "training_seed": 20261110,
+    "effective_batch_size": 60,
+    "micro_batch_size": 5,
+    "gradient_accumulation_steps": 12,
+    "full_dataset_per_optimizer_step": true,
+    "shuffle": false,
+    "freeze_vision_encoder": true,
+    "train_expert_only": true,
+    "train_state_proj": true,
+    "retention_guard": {
+      "screen_trial_count_per_policy": 200,
+      "trial_count_per_position": 40,
+      "overall_allowed_drop_trials": 8,
+      "overall_allowed_drop_rate_points": 4.0,
+      "per_position_allowed_drop_trials": 4,
+      "per_position_allowed_drop_rate_points": 10.0,
+      "selection_rule": "Select the largest candidate checkpoint among 5, 10, and 15 optimizer steps that satisfies both the overall and every-position matched-control retention guards relative to frozen SmolVLA.",
+      "no_candidate_rule": "If no candidate satisfies all guards, stop before naive KD and selective KD. Do not alter the guard after observing results.",
+      "rationale": "Preserve the retention margins used in the previous x-local KD experiment in rate terms: 2/50 overall and 1/10 per position."
+    }
+  },
+  "evaluation_split": {
+    "positions_m": [
+      0.22,
+      0.23,
+      0.24,
+      0.25,
+      0.26
+    ],
+    "variation_ids": [
+      "v00",
+      "v01",
+      "v02",
+      "v03",
+      "v04",
+      "v05",
+      "v06",
+      "v07",
+      "v08",
+      "v09",
+      "v10",
+      "v11",
+      "v12",
+      "v13",
+      "v14",
+      "v15",
+      "v16",
+      "v17",
+      "v18",
+      "v19"
+    ],
+    "matched_control_screen_noise_seeds": [
+      20261020,
+      20261021
+    ],
+    "formal_kd_evaluation_noise_seeds": [
+      20261025,
+      20261026,
+      20261027,
+      20261028,
+      20261029
+    ],
+    "formal_success_definition": "contained_released_stable",
+    "render_offsamples": 0,
+    "controller_calibration_applied_to_policy": false,
+    "scripted_or_ik_actions_during_rollout": false
+  },
+  "conditions": [
+    "frozen_smolvla",
+    "matched_control",
+    "naive_pointwise_kd",
+    "selective_pointwise_kd",
+    "pi05_reference"
+  ],
+  "constraints": [
+    "Do not use x=0.230 or x=0.250 to construct KD training targets or the selective gate.",
+    "Do not change the formal placement success criterion.",
+    "Do not apply the scripted +12 mm controller calibration offset to learned-policy actions.",
+    "Do not choose a KD checkpoint using training loss.",
+    "Matched control, naive KD, and selective KD must start from the identical frozen SmolVLA v2 checkpoint.",
+    "Matched control, naive KD, and selective KD must use identical optimizer settings, update budget, training seed, flow-noise schedule, and time schedule.",
+    "The only intended difference between matched control and naive KD is the action target.",
+    "The only intended difference between naive KD and selective KD is which training positions use the pi0.5 target.",
+    "Formal KD evaluation must use policy-noise seeds that were not used to design the selective gate or choose the matched-control update budget."
+  ]
+}
