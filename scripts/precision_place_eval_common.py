@@ -257,6 +257,7 @@ def load_protocol(path: Path | None = None) -> dict[str, Any]:
     allowed_ids = {
         "precision_place_eval_v1",
         "precision_place_eval_v2_no_msaa",
+        "precision_place_kd_v1_confirmatory",
     }
     if protocol["id"] not in allowed_ids:
         raise RuntimeError("Unexpected precision placement evaluation protocol.")
@@ -276,10 +277,13 @@ def load_protocol(path: Path | None = None) -> dict[str, Any]:
         if offsamples < 0:
             raise RuntimeError("render.offsamples must be non-negative.")
 
-    if protocol["id"] == "precision_place_eval_v2_no_msaa":
+    if protocol["id"] in {
+        "precision_place_eval_v2_no_msaa",
+        "precision_place_kd_v1_confirmatory",
+    }:
         if int(render.get("offsamples", -1)) != 0:
             raise RuntimeError(
-                "precision_place_eval_v2_no_msaa requires render.offsamples: 0."
+                "No-MSAA precision-place protocols require render.offsamples: 0."
             )
 
     protocol["_protocol_path"] = str(protocol_path.resolve())
@@ -347,7 +351,7 @@ def load_eval_config(args: argparse.Namespace) -> EvalConfig:
     expected_ids = [str(value) for value in protocol["variations"]["ids"]]
     actual_ids = [str(variation["id"]) for variation in all_variations]
     if actual_ids != expected_ids:
-        raise RuntimeError("Variation fixture differs from frozen v00-v19 protocol.")
+        raise RuntimeError("Variation fixture IDs differ from the selected frozen protocol.")
 
     if args.variation_ids is None:
         variations = all_variations
