@@ -5,10 +5,12 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import importlib.util
 import json
 import math
 import os
+import random
 import shutil
 import sys
 from collections.abc import Callable
@@ -18,6 +20,7 @@ from typing import Any
 
 os.environ.setdefault("MUJOCO_GL", "egl")
 os.environ.setdefault("PYOPENGL_PLATFORM", "egl")
+os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
 
 import mujoco
 import numpy as np
@@ -90,6 +93,13 @@ class RolloutResult:
     initial_state: np.ndarray
     clip_count_by_action: np.ndarray
     max_clip_by_action: np.ndarray
+    first_chunk_noise_sha256: str
+    first_raw_action_chunk_sha256: str
+    first_action_chunk_sha256: str
+    first_observation_state_sha256: str
+    first_observation_top_sha256: str
+    first_observation_wrist_sha256: str
+    first_preprocessed_batch_sha256: str
 
 
 def load_script_module(name: str, path: Path) -> Any:
@@ -105,6 +115,139 @@ def load_script_module(name: str, path: Path) -> Any:
 
 def load_yaml(path: Path) -> dict[str, Any]:
     return yaml.safe_load(path.read_text(encoding="utf-8"))
+
+
+def configure_deterministic_inference() -> None:
+    if torch is None:
+        raise RuntimeError("PyTorch is required to configure deterministic inference.")
+
+    torch.use_deterministic_algorithms(True)
+    torch.backends.cudnn.benchmark = False
+    torch.backends.cudnn.deterministic = True
+
+
+def seed_rollout_rngs(seed: int) -> None:
+    if torch is None:
+        raise RuntimeError("PyTorch is required to seed rollout RNGs.")
+
+    random.seed(int(seed))
+    np.random.seed(int(seed) % (2**32 - 1))
+    torch.manual_seed(int(seed))
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(int(seed))
+
+
+def numpy_sha256(array: np.ndarray) -> str:
+    contiguous = np.ascontiguousarray(array)
+    return hashlib.sha256(contiguous.tobytes()).hexdigest()
+
+
+def tensor_sha256(tensor: Any) -> str:
+    return hashlib.sha256(tensor_raw_bytes(tensor)).hexdigest()
+
+
+def tensor_raw_bytes(tensor: Any) -> bytes:
+    cpu_tensor = tensor.detach().cpu().contiguous()
+
+    if cpu_tensor.numel() == 0:
+        return b""
+
+    byte_view = cpu_tensor.reshape(-1).view(torch.uint8)
+    return byte_view.numpy().tobytes()
+
+
+def update_hash_text(hasher: Any, value: str) -> None:
+    encoded = value.encode("utf-8")
+    hasher.update(len(encoded).to_bytes(8, byteorder="big"))
+    hasher.update(encoded)
+
+
+def update_hash_array(hasher: Any, *, path: str, array: np.ndarray) -> None:
+    contiguous = np.ascontiguousarray(array)
+    update_hash_text(hasher, path)
+    update_hash_text(hasher, str(contiguous.dtype))
+    update_hash_text(hasher, json.dumps(list(contiguous.shape), separators=(",", ":")))
+    hasher.update(contiguous.tobytes())
+
+
+def update_hash_tensor(hasher: Any, *, path: str, tensor: Any) -> None:
+    cpu_tensor = tensor.detach().cpu().contiguous()
+    update_hash_text(hasher, path)
+    update_hash_text(hasher, str(cpu_tensor.dtype))
+    update_hash_text(hasher, json.dumps(list(cpu_tensor.shape), separators=(",", ":")))
+    hasher.update(tensor_raw_bytes(cpu_tensor))
+
+
+def model_state_sha256(policy: Any) -> str:
+    hasher = hashlib.sha256()
+
+    entries = [("parameter", name, value) for name, value in policy.named_parameters()]
+    entries.extend(("buffer", name, value) for name, value in policy.named_buffers())
+
+    for kind, name, value in sorted(entries, key=lambda item: (item[1], item[0])):
+        update_hash_text(hasher, kind)
+        update_hash_text(hasher, name)
+        update_hash_tensor(hasher, path=name, tensor=value)
+
+    return hasher.hexdigest()
+
+
+def update_hash_nested(hasher: Any, *, path: str, value: Any) -> None:
+    update_hash_text(hasher, path)
+    update_hash_text(hasher, type(value).__name__)
+
+    if torch is not None and isinstance(value, torch.Tensor):
+        update_hash_tensor(hasher, path=path, tensor=value)
+        return
+
+    if isinstance(value, np.ndarray):
+        update_hash_array(hasher, path=path, array=value)
+        return
+
+    if isinstance(value, dict):
+        for key in sorted(value.keys(), key=str):
+            key_text = str(key)
+            update_hash_text(hasher, key_text)
+            update_hash_nested(
+                hasher,
+                path=f"{path}.{key_text}" if path else key_text,
+                value=value[key],
+            )
+        return
+
+    if isinstance(value, (list, tuple)):
+        for index, item in enumerate(value):
+            update_hash_nested(
+                hasher,
+                path=f"{path}[{index}]",
+                value=item,
+            )
+        return
+
+    if isinstance(value, (str, int, float, bool)) or value is None:
+        update_hash_text(
+            hasher,
+            json.dumps(value, sort_keys=True, separators=(",", ":")),
+        )
+        return
+
+    raise TypeError(f"Unsupported batch fingerprint value at {path}: {type(value)!r}")
+
+
+def nested_sha256(value: Any) -> str:
+    hasher = hashlib.sha256()
+    update_hash_nested(hasher, path="", value=value)
+    return hasher.hexdigest()
+
+
+def observation_image_sha256(
+    *,
+    observation: dict[str, Any],
+    dataset_config: dict[str, Any],
+    camera_key: str,
+) -> str:
+    lerobot_key = dataset_config["cameras"][camera_key]["lerobot_key"]
+    return numpy_sha256(observation[lerobot_key])
 
 
 def load_protocol() -> dict[str, Any]:
@@ -349,7 +492,7 @@ def run_rollout(
     policy: Any,
     preprocessor: Any,
     postprocessor: Any,
-    predict_chunk: Callable[[Any, Any, torch.Generator], torch.Tensor],
+    predict_chunk: Callable[[Any, Any, torch.Generator], tuple[Any, Any]],
     device: torch.device,
     model: mujoco.MjModel,
     data: mujoco.MjData,
@@ -365,6 +508,8 @@ def run_rollout(
     ctrl_ranges: np.ndarray,
     resources: dict[str, Any],
 ) -> RolloutResult:
+    seed_rollout_rngs(int(noise_seed))
+
     physics_rate_hz = 1.0 / float(model.opt.timestep)
 
     policy.reset()
@@ -406,6 +551,13 @@ def run_rollout(
     max_clip_delta = 0.0
     clip_count_by_action = np.zeros(6, dtype=np.int64)
     max_clip_by_action = np.zeros(6, dtype=np.float64)
+    first_chunk_noise_sha256 = ""
+    first_raw_action_chunk_sha256 = ""
+    first_action_chunk_sha256 = ""
+    first_observation_state_sha256 = ""
+    first_observation_top_sha256 = ""
+    first_observation_wrist_sha256 = ""
+    first_preprocessed_batch_sha256 = ""
 
     for frame_index in range(frames):
         if active_chunk is None or chunk_cursor >= execution_horizon:
@@ -418,6 +570,19 @@ def run_rollout(
                     dataset_config=dataset_config,
                 )
 
+            if chunk_index == -1:
+                first_observation_state_sha256 = numpy_sha256(observation["observation.state"])
+                first_observation_top_sha256 = observation_image_sha256(
+                    observation=observation,
+                    dataset_config=dataset_config,
+                    camera_key="top",
+                )
+                first_observation_wrist_sha256 = observation_image_sha256(
+                    observation=observation,
+                    dataset_config=dataset_config,
+                    camera_key="wrist",
+                )
+
             batch = process_observation(
                 observation=observation,
                 preprocessor=preprocessor,
@@ -425,13 +590,22 @@ def run_rollout(
                 instruction=task["instruction"],
             )
 
+            if chunk_index == -1:
+                first_preprocessed_batch_sha256 = nested_sha256(batch)
+
             with torch.inference_mode():
-                raw_chunk = predict_chunk(batch, policy, noise_generator)
+                raw_chunk, chunk_noise = predict_chunk(batch, policy, noise_generator)
+                if chunk_index == -1:
+                    first_chunk_noise_sha256 = tensor_sha256(chunk_noise)
+                    first_raw_action_chunk_sha256 = tensor_sha256(raw_chunk)
                 processed_chunk = postprocessor(raw_chunk.clone())
 
             active_chunk = processed_chunk[0].detach().cpu().numpy().astype(np.float32)
             if active_chunk.shape != (policy.config.chunk_size, 6):
                 raise RuntimeError(f"Unexpected action chunk shape: {active_chunk.shape}")
+
+            if chunk_index == -1:
+                first_action_chunk_sha256 = numpy_sha256(active_chunk)
 
             chunk_cursor = 0
             chunk_index += 1
@@ -484,6 +658,13 @@ def run_rollout(
         initial_state=initial_state,
         clip_count_by_action=clip_count_by_action,
         max_clip_by_action=max_clip_by_action,
+        first_chunk_noise_sha256=first_chunk_noise_sha256,
+        first_raw_action_chunk_sha256=first_raw_action_chunk_sha256,
+        first_action_chunk_sha256=first_action_chunk_sha256,
+        first_observation_state_sha256=first_observation_state_sha256,
+        first_observation_top_sha256=first_observation_top_sha256,
+        first_observation_wrist_sha256=first_observation_wrist_sha256,
+        first_preprocessed_batch_sha256=first_preprocessed_batch_sha256,
     )
 
 
@@ -510,6 +691,14 @@ def row_fieldnames() -> list[str]:
         "total_clipped_values",
         "max_clip_delta",
         "chunk_count",
+        "model_state_sha256",
+        "first_observation_state_sha256",
+        "first_observation_top_sha256",
+        "first_observation_wrist_sha256",
+        "first_preprocessed_batch_sha256",
+        "first_chunk_noise_sha256",
+        "first_raw_action_chunk_sha256",
+        "first_action_chunk_sha256",
         "initial_state_0",
         "initial_state_1",
         "initial_state_2",
@@ -616,8 +805,8 @@ def run_evaluation(
     *,
     args: argparse.Namespace,
     model_name: str,
-    load_policy: Callable[[EvalConfig, torch.device], tuple[Any, Any, Any]],
-    predict_chunk: Callable[[Any, Any, torch.Generator], torch.Tensor],
+    load_policy: Callable[[EvalConfig, torch.device], tuple[Any, Any, Any, str]],
+    predict_chunk: Callable[[Any, Any, torch.Generator], tuple[Any, Any]],
     preprocessor_overrides_note: dict[str, Any] | None = None,
 ) -> None:
     config = load_eval_config(args)
@@ -637,11 +826,13 @@ def run_evaluation(
         for row in existing_rows
     }
 
-    gen = load_script_module("precision_place_train_generator_eval", GENERATOR_PATH)
-    physics = load_script_module("precision_place_physics_eval", PHYSICS_PATH)
-
     if torch is None:
         raise RuntimeError("PyTorch is required to run precision-place evaluation.")
+
+    configure_deterministic_inference()
+
+    gen = load_script_module("precision_place_train_generator_eval", GENERATOR_PATH)
+    physics = load_script_module("precision_place_physics_eval", PHYSICS_PATH)
 
     device = torch.device("cuda")
 
@@ -655,7 +846,7 @@ def run_evaluation(
     print("fps:", config.fps)
     print("already completed:", len(completed))
 
-    policy, preprocessor, postprocessor = load_policy(config, device)
+    policy, preprocessor, postprocessor, loaded_model_state_sha256 = load_policy(config, device)
 
     model = mujoco.MjModel.from_xml_path(str(ROOT / config.protocol["scene"]["path"]))
     data = mujoco.MjData(model)
@@ -745,6 +936,20 @@ def run_evaluation(
                             "total_clipped_values": result.total_clipped_values,
                             "max_clip_delta": result.max_clip_delta,
                             "chunk_count": result.chunk_count,
+                            "model_state_sha256": loaded_model_state_sha256,
+                            "first_observation_state_sha256": (
+                                result.first_observation_state_sha256
+                            ),
+                            "first_observation_top_sha256": result.first_observation_top_sha256,
+                            "first_observation_wrist_sha256": (
+                                result.first_observation_wrist_sha256
+                            ),
+                            "first_preprocessed_batch_sha256": (
+                                result.first_preprocessed_batch_sha256
+                            ),
+                            "first_chunk_noise_sha256": result.first_chunk_noise_sha256,
+                            "first_raw_action_chunk_sha256": (result.first_raw_action_chunk_sha256),
+                            "first_action_chunk_sha256": result.first_action_chunk_sha256,
                         }
 
                         for metric_name in PRECISION_METRIC_NAMES:
@@ -788,6 +993,7 @@ def run_evaluation(
         "protocol_id": config.protocol["id"],
         "frozen_protocol": bool(config.protocol["frozen"]),
         "checkpoint": str(config.checkpoint),
+        "model_state_sha256": loaded_model_state_sha256,
         "scene": config.protocol["scene"]["path"],
         "task": config.protocol["task"]["path"],
         "instruction": config.task["instruction"],
@@ -811,6 +1017,10 @@ def run_evaluation(
             "MuJoCo actuator ctrlrange."
         ),
         "preprocessor_overrides": preprocessor_overrides_note or {},
+        "deterministic_inference": True,
+        "global_rng_seeded_per_rollout": True,
+        "torch_deterministic_algorithms": True,
+        "cublas_workspace_config": os.environ.get("CUBLAS_WORKSPACE_CONFIG"),
         "completed_trials": len(all_rows),
     }
 
