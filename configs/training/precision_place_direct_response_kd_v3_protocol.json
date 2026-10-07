@@ -1,0 +1,177 @@
+{
+  "version": 3,
+  "experiment_id": "precision_place_direct_response_kd_v3",
+  "status": "frozen_before_candidate_training_and_v3_rollout_evaluation",
+
+  "base_checkpoint": "outputs/train/smolvla_precision_place_v2_no_msaa/checkpoints/030000/pretrained_model",
+
+  "training_data": "results/precision_place_cross_anchor_response_kd_v2/targets/training_samples_with_cross_anchor_response_kd.npz",
+
+  "lambda_calibration_result": "results/precision_place_direct_response_kd_v3/lambda_calibration/gradient_scale.json",
+
+  "loss": {
+    "definition": "L_demo + lambda * L_direct_response",
+
+    "demo_target": "target_matched_control",
+
+    "response_pair": {
+      "reference_x_m": 0.240,
+      "target_x_m": 0.260,
+      "pair_count": 20,
+      "pair_by": "variation_id"
+    },
+
+    "teacher_response": "normalized target_cross_response_alpha100(x=0.260) minus normalized target_matched_control(x=0.240)",
+
+    "student_response": "differentiable model-level sampled action chunk at x=0.260 minus x=0.240",
+
+    "same_initial_noise_within_pair": true,
+
+    "response_pair_reduction": "mean_over_20_pairs"
+  },
+
+  "conditions": {
+    "matched_control": {
+      "lambda_multiplier": 0.0,
+      "lambda": 0.0,
+      "teacher_response_used": false
+    },
+
+    "direct_response_lambda025": {
+      "lambda_multiplier": 0.25,
+      "lambda": 15.606224984938708,
+      "teacher_response_used": true
+    },
+
+    "direct_response_lambda050": {
+      "lambda_multiplier": 0.5,
+      "lambda": 31.212449969877415,
+      "teacher_response_used": true
+    },
+
+    "direct_response_lambda100": {
+      "lambda_multiplier": 1.0,
+      "lambda": 62.42489993975483,
+      "teacher_response_used": true
+    }
+  },
+
+  "optimization": {
+    "steps": 10,
+    "optimizer": "adamw",
+    "learning_rate": 0.0000025,
+    "betas": [
+      0.9,
+      0.95
+    ],
+    "eps": 1e-8,
+    "weight_decay": 1e-10,
+    "grad_clip_norm": 10.0,
+    "scheduler": "constant",
+
+    "training_seed": 20261110,
+
+    "effective_batch_size": 60,
+    "micro_batch_size": 5,
+    "gradient_accumulation_steps": 12,
+
+    "demo_flow_noise_and_time_rule": "identical to matched-control training: training_seed + zero_based_step",
+
+    "response_noise_seed_base": 20270110,
+
+    "response_noise_seed_rule": "response_noise_seed_base + 1000 * zero_based_step + variation_index",
+
+    "response_noise_generator": "separate torch.Generator so response sampling does not alter demo flow-noise/time RNG"
+  },
+
+  "matched_control_equivalence": {
+    "required_before_rollout_selection": true,
+
+    "reference_checkpoint": "outputs/train/precision_place_cross_anchor_response_kd_v2/matched_control/checkpoints/000010/pretrained_model",
+
+    "require_lambda0_no_response_forward": true,
+
+    "primary_check": "model.safetensors sha256 equality",
+
+    "fallback_check_if_serialization_hash_differs": "tensor-by-tensor exact equality",
+
+    "if_not_equivalent": "stop before development evaluation"
+  },
+
+  "development": {
+    "fixture": "configs/trajectory/precision_place_variations_direct_response_kd_v3_dev.json",
+
+    "fixture_seed": 20270120,
+
+    "variation_ids": "g00-g09",
+
+    "policy_noise_seeds": [
+      20270121,
+      20270122,
+      20270123
+    ],
+
+    "positions_m": [
+      0.220,
+      0.230,
+      0.240,
+      0.250,
+      0.260
+    ],
+
+    "trials_per_policy": 150,
+
+    "selection_rule": {
+      "eligibility": "overall successes strictly greater than matched_control AND unseen successes greater than or equal to matched_control",
+
+      "primary": "largest overall success count",
+
+      "tie_break_1": "largest unseen success count",
+
+      "tie_break_2": "smaller lambda multiplier",
+
+      "if_no_eligible_candidate": "do not open final evaluation"
+    }
+  },
+
+  "final": {
+    "fixture": "configs/trajectory/precision_place_variations_direct_response_kd_v3_final.json",
+
+    "fixture_seed": 20270130,
+
+    "variation_ids": "h00-h19",
+
+    "policy_noise_seeds": [
+      20270131,
+      20270132,
+      20270133,
+      20270134,
+      20270135
+    ],
+
+    "positions_m": [
+      0.220,
+      0.230,
+      0.240,
+      0.250,
+      0.260
+    ],
+
+    "trials_per_policy": 500,
+
+    "evaluated_policies": "matched_control plus exactly one development-selected Direct Response candidate"
+  },
+
+  "constraints": [
+    "Do not modify any v2 artifact.",
+    "Do not use x=0.230 or x=0.250 during v3 training or lambda calibration.",
+    "Do not alter lambda values after observing development rollout results.",
+    "Do not inspect h00-h19 final outcomes before development selection is frozen.",
+    "Do not evaluate multiple lambda candidates on the final fixture.",
+    "The original demonstration action target remains unchanged.",
+    "Teacher response is used only in the auxiliary response loss.",
+    "All four training conditions start from the identical frozen base checkpoint.",
+    "All four training conditions use the same demonstration flow-noise/time schedule.",
+    "All three nonzero-lambda conditions use the same response-noise schedule."
+  ]
+}
