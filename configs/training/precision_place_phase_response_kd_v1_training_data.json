@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "experiment_id": "precision_place_phase_response_kd_v1",
+  "stage": "training_data_build",
+
+  "raw_target_dir": "results/precision_place_phase_response_kd_v1/targets_raw",
+
+  "raw_target_lock": "configs/evaluation/locks/precision_place_phase_response_kd_v1_raw_targets.sha256",
+
+  "source_phase": "t3",
+  "source_rollout_seed": 20270311,
+
+  "reference_x_m": 0.240,
+  "target_x_m": 0.260,
+
+  "variation_ids": [
+    "p00", "p01", "p02", "p03", "p04",
+    "p05", "p06", "p07", "p08", "p09",
+    "p10", "p11", "p12", "p13", "p14",
+    "p15", "p16", "p17", "p18", "p19"
+  ],
+
+  "teacher_response_seeds": [
+    20270312,
+    20270313,
+    20270314,
+    20270315,
+    20270316
+  ],
+
+  "teacher_seed_reduction": "mean_action_per_x_then_difference",
+
+  "action_steps": 50,
+  "action_dim": 6,
+
+  "joint_order": [
+    "shoulder_pan",
+    "shoulder_lift",
+    "elbow_flex",
+    "wrist_flex",
+    "wrist_roll",
+    "gripper"
+  ],
+
+  "output_dir": "results/precision_place_phase_response_kd_v1/training_data",
+
+  "output_npz": "phase_response_training_samples.npz",
+
+  "constraints": [
+    "Use only fresh p00-p19 training variations.",
+    "Do not use diagnostic m00-m09 as training data.",
+    "Do not use confirmation n00-n19 as training data.",
+    "Use only t3 for Phase-Response supervision.",
+    "Average the five frozen pi0.5 teacher action chunks separately at x=0.240 and x=0.260.",
+    "Do not average Student outputs.",
+    "Do not change teacher response seeds after inspecting target values.",
+    "Store physical teacher actions; Student normalization is applied later by the frozen SmolVLA preprocessor.",
+    "The original 60-sample demonstration batch remains separate and unchanged."
+  ]
+}
