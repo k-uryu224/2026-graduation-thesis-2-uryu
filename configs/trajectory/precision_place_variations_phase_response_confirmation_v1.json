@@ -1,0 +1,228 @@
+{
+  "id": "precision_place_variations_phase_response_confirmation_v1",
+  "sampling": {
+    "method": "latin_hypercube",
+    "seed": 20270220,
+    "count": 20,
+    "dimension": 5,
+    "generator": "numpy_manual_randomized_lhs_v1"
+  },
+  "purpose": "Fresh nuisance fixture for independent confirmation of the phase-response diagnostic.",
+  "pairing": "The same n00-n19 variations are used for all source rollout seeds and both models.",
+  "active_factors_only": true,
+  "joint_order": [
+    "shoulder_pan_joint",
+    "shoulder_lift_joint",
+    "elbow_flex_joint",
+    "wrist_flex_joint",
+    "wrist_roll_joint"
+  ],
+  "ranges": {
+    "home_joint_offset_deg": [
+      -2.0,
+      2.0
+    ]
+  },
+  "variations": [
+    {
+      "id": "n00",
+      "home_joint_offsets_deg": [
+        1.402537,
+        -0.815826,
+        0.294155,
+        1.508471,
+        -1.304834
+      ]
+    },
+    {
+      "id": "n01",
+      "home_joint_offsets_deg": [
+        -1.229611,
+        0.359697,
+        -0.181278,
+        1.688599,
+        1.809163
+      ]
+    },
+    {
+      "id": "n02",
+      "home_joint_offsets_deg": [
+        -1.110248,
+        -0.060346,
+        -1.689154,
+        0.492238,
+        1.378937
+      ]
+    },
+    {
+      "id": "n03",
+      "home_joint_offsets_deg": [
+        1.96178,
+        1.645738,
+        -1.284854,
+        0.028764,
+        -0.768806
+      ]
+    },
+    {
+      "id": "n04",
+      "home_joint_offsets_deg": [
+        -0.876437,
+        -1.889397,
+        1.873928,
+        -1.528,
+        0.840846
+      ]
+    },
+    {
+      "id": "n05",
+      "home_joint_offsets_deg": [
+        -1.569841,
+        1.566886,
+        -0.67481,
+        -1.292588,
+        1.199585
+      ]
+    },
+    {
+      "id": "n06",
+      "home_joint_offsets_deg": [
+        0.658048,
+        -0.231089,
+        1.030395,
+        -0.981042,
+        1.424328
+      ]
+    },
+    {
+      "id": "n07",
+      "home_joint_offsets_deg": [
+        -1.986981,
+        0.918481,
+        0.852775,
+        0.358973,
+        -1.134461
+      ]
+    },
+    {
+      "id": "n08",
+      "home_joint_offsets_deg": [
+        0.064092,
+        -0.552373,
+        -1.880998,
+        -0.151008,
+        0.069594
+      ]
+    },
+    {
+      "id": "n09",
+      "home_joint_offsets_deg": [
+        -1.711642,
+        0.598278,
+        1.598368,
+        -0.454378,
+        -0.124752
+      ]
+    },
+    {
+      "id": "n10",
+      "home_joint_offsets_deg": [
+        -0.739553,
+        1.838343,
+        -0.257111,
+        1.189591,
+        -1.792698
+      ]
+    },
+    {
+      "id": "n11",
+      "home_joint_offsets_deg": [
+        1.655359,
+        1.103283,
+        1.65428,
+        -1.167055,
+        0.639067
+      ]
+    },
+    {
+      "id": "n12",
+      "home_joint_offsets_deg": [
+        -0.334714,
+        0.106329,
+        1.281983,
+        1.329858,
+        0.422432
+      ]
+    },
+    {
+      "id": "n13",
+      "home_joint_offsets_deg": [
+        0.533445,
+        -1.770722,
+        0.43601,
+        -0.624912,
+        -1.466281
+      ]
+    },
+    {
+      "id": "n14",
+      "home_joint_offsets_deg": [
+        1.142469,
+        0.622642,
+        0.652108,
+        0.684437,
+        -0.426127
+      ]
+    },
+    {
+      "id": "n15",
+      "home_joint_offsets_deg": [
+        1.363419,
+        -1.580763,
+        0.139362,
+        0.993836,
+        1.685147
+      ]
+    },
+    {
+      "id": "n16",
+      "home_joint_offsets_deg": [
+        0.370194,
+        -0.645899,
+        -0.806629,
+        -1.887943,
+        0.313557
+      ]
+    },
+    {
+      "id": "n17",
+      "home_joint_offsets_deg": [
+        0.905702,
+        -1.358928,
+        -0.478377,
+        1.987383,
+        -1.804061
+      ]
+    },
+    {
+      "id": "n18",
+      "home_joint_offsets_deg": [
+        -0.570804,
+        1.357921,
+        -1.567924,
+        -0.241798,
+        -0.205671
+      ]
+    },
+    {
+      "id": "n19",
+      "home_joint_offsets_deg": [
+        -0.038346,
+        -1.084891,
+        -1.078332,
+        -1.673743,
+        -0.98186
+      ]
+    }
+  ]
+}
