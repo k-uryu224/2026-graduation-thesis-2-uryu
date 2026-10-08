@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "experiment_id": "precision_place_phase_response_kd_v1",
+  "stage": "lambda_calibration",
+
+  "base_checkpoint": "outputs/train/smolvla_precision_place_v2_no_msaa/checkpoints/030000/pretrained_model",
+
+  "demo_data": "results/precision_place_cross_anchor_response_kd_v2/targets/training_samples_with_cross_anchor_response_kd.npz",
+  "demo_target": "target_matched_control",
+  "demo_sample_count": 60,
+  "demo_seed": 20261110,
+  "demo_micro_batch_size": 5,
+
+  "phase_response_data": "results/precision_place_phase_response_kd_v1/training_data/phase_response_training_samples.npz",
+  "phase": "t3",
+  "phase_pair_count": 20,
+
+  "response_noise_seed_base": 20270320,
+  "response_noise_seed_rule": "response_noise_seed_base + pair_index",
+  "same_initial_noise_within_x_pair": true,
+
+  "lambda_definition": "demo_gradient_norm / phase_response_gradient_norm",
+
+  "candidate_multipliers": {
+    "lambda_025": 0.25,
+    "lambda_050": 0.50,
+    "lambda_100": 1.00
+  },
+
+  "output": "results/precision_place_phase_response_kd_v1/lambda_calibration/gradient_scale.json",
+
+  "constraints": [
+    "Do not modify model weights during lambda calibration.",
+    "Do not perform an optimizer step.",
+    "Use the exact matched-control first-step demo seed and 60-sample demo batch.",
+    "Use only the frozen t3 p00-p19 phase-response training pairs.",
+    "Use the same sampled initial noise within each x=0.240/x=0.260 pair.",
+    "Do not change response_noise_seed_base after observing calibration values.",
+    "Do not change candidate multipliers after observing calibration values.",
+    "Do not use rollout success results for lambda calibration."
+  ]
+}
