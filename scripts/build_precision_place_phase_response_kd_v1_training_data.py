@@ -342,11 +342,13 @@ def main():
                     "Non-finite teacher action."
                 )
 
+            # CSV values originate from float32 action tensors.
+            # Allow only float32-scale serialization/subtraction error.
             if not math.isclose(
                 x260 - x240,
                 response,
                 rel_tol=0.0,
-                abs_tol=1e-10,
+                abs_tol=2e-7,
             ):
                 raise RuntimeError(
                     "Response column mismatch."
