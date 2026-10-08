@@ -1,0 +1,47 @@
+{
+  "id": "precision_place_phase_response_diagnostic_v1_split_amendment",
+  "status": "implementation_only_pre_result_amendment",
+  "reason": "The original unified process loaded pi0.5 under the .venv-lerobot environment and produced large state-dict missing/unexpected-key mismatches in the pi0.5 vision tower. No diagnostic summary, phase-response summary, or gate result was produced from that invalid run.",
+  "invalid_runs_excluded": [
+    "precision_place_phase_response_diagnostic_v1_failed_gl.log",
+    "precision_place_phase_response_diagnostic_v1_invalid_pi05_env.log"
+  ],
+  "execution_split": {
+    "export_inputs": ".venv-lerobot",
+    "student_inference": ".venv-lerobot",
+    "teacher_inference": ".venv-pi05",
+    "aggregation": ".venv-lerobot"
+  },
+  "noise_pairing": {
+    "rule": "Generate each response-noise tensor exactly once during export-inputs and save it as float32 .npy. The identical saved tensor is loaded for x=0.240 and x=0.260 and for both Student and Teacher.",
+    "seeds": [
+      20270211,
+      20270212,
+      20270213
+    ]
+  },
+  "unchanged_design": {
+    "fixture_seed": 20270210,
+    "variation_ids": "m00-m09",
+    "source_rollout_seeds": [
+      20270211,
+      20270212,
+      20270213
+    ],
+    "source_object_x_m": 0.240,
+    "counterfactual_object_x_m": [
+      0.240,
+      0.260
+    ],
+    "phases": [
+      "t0",
+      "t1",
+      "t2",
+      "t3"
+    ],
+    "late_error_ratio_min": 1.25,
+    "teacher_snr_min": 2.0,
+    "gate_rule": "E_selected >= 1.25 * E_t0 AND TeacherSNR_selected >= 2.0"
+  },
+  "result_dependent_change": false
+}
