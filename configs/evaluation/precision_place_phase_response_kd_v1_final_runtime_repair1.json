@@ -1,0 +1,24 @@
+{
+  "copied_controller_calibration": {
+    "apply_scripted_command_offset_to_policy": false
+  },
+  "development_protocol_source": "configs/evaluation/precision_place_phase_response_kd_v1_development.yaml",
+  "experiment_id": "precision_place_phase_response_kd_v1",
+  "final_protocol_sha256_after": "34f2830724d0b07d68fbf002bb4b265fa70852d77e74278f90eb7a4e78fddde8",
+  "final_protocol_sha256_before": "9844c702904cc964d587687615e68ead0ba1241464440b07be54c01356ab5df0",
+  "final_rollout_rows_before_repair": {
+    "matched_control": 0,
+    "phase_response_lambda025": 0
+  },
+  "policy_noise_seeds_changed": false,
+  "positions_changed": false,
+  "reason": "final protocol omitted the controller_calibration section required by the frozen evaluator",
+  "repaired_final_protocol": "configs/evaluation/precision_place_phase_response_kd_v1_final.yaml",
+  "scientific_design_change": false,
+  "selected_candidate_changed": false,
+  "stage": "final_evaluation_pre_rollout_runtime_repair",
+  "success_definition_changed": false,
+  "trigger": "KeyError: controller_calibration during protocol loading",
+  "variations_changed": false,
+  "version": 1
+}

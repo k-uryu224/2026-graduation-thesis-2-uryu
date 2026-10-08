@@ -1,0 +1,105 @@
+version: 1
+
+id: precision_place_phase_response_kd_v1_final
+
+frozen: true
+
+status: frozen_before_phase_response_kd_v1_development_evaluation
+
+task:
+  path: configs/task/precision_place.yaml
+  id: precision_place_box_v0
+
+scene:
+  path: assets/robots/so101/so_arm101_description/mjcf/precision_place_scene.xml
+
+render:
+  offsamples: 0
+
+dataset:
+  path: configs/dataset/so101_precision_place_top_wrist.yaml
+
+positions:
+  ordered_x_m:
+    - 0.220
+    - 0.230
+    - 0.240
+    - 0.250
+    - 0.260
+
+  training_x_m:
+    - 0.220
+    - 0.240
+    - 0.260
+
+  unseen_interpolation_x_m:
+    - 0.230
+    - 0.250
+
+variations:
+  fixture: configs/trajectory/precision_place_variations_phase_response_kd_v1_final.json
+
+  ids:
+    - r00
+    - r01
+    - r02
+    - r03
+    - r04
+    - r05
+    - r06
+    - r07
+    - r08
+    - r09
+    - r10
+    - r11
+    - r12
+    - r13
+    - r14
+    - r15
+    - r16
+    - r17
+    - r18
+    - r19
+
+policy_noise_seeds:
+  - 20270351
+  - 20270352
+  - 20270353
+  - 20270354
+  - 20270355
+
+rollout:
+  fps: 30
+  frames: 406
+  horizon_s: 13.533333333333333
+  policy_reset_each_rollout: true
+
+formal_evaluation:
+  task_adapter: precision_place
+
+  primary_metric: success
+
+  success_definition: contained_released_stable
+
+  trials_per_policy: 500
+
+comparison:
+  current_method:
+    policy: development-selected Phase-Response KD candidate
+
+  baseline:
+    policy: matched_control
+
+  fixed_prior_reference:
+    policy: direct_response_lambda100
+    role: fixed prior global-response comparator
+    selection_used_for_current_candidate: false
+
+constraints:
+  - Final fixture must not be evaluated before development selection is frozen.
+  - Only one Phase-Response lambda candidate may enter final evaluation.
+  - Direct Response lambda100 is a fixed prior comparator and must not influence Phase-Response candidate selection.
+  - Final success criterion is contained_released_stable.
+
+controller_calibration:
+  apply_scripted_command_offset_to_policy: false
