@@ -118,13 +118,7 @@ print(
 PY
 )"
 
-TOTAL="$(
-  (
-    ${#POSITIONS[@]}
-    * ${#VARIATIONS[@]}
-    * ${#SEEDS[@]}
-  )
-)"
+TOTAL=$(( ${#POSITIONS[@]} * ${#VARIATIONS[@]} * ${#SEEDS[@]} ))
 
 echo "=== FINAL FROZEN DESIGN ==="
 echo "selected: $SELECTED"
