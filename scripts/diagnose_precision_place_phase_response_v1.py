@@ -5,11 +5,19 @@ import argparse
 import csv
 import json
 import math
+import os
 import sys
 from collections import defaultdict
 from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
+
+# MuJoCo must select the headless EGL backend before
+# mujoco/OpenGL is imported. This affects rendering setup
+# only; no diagnostic condition or numerical protocol changes.
+os.environ.setdefault("MUJOCO_GL", "egl")
+os.environ.setdefault("PYOPENGL_PLATFORM", "egl")
+os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
 
 import mujoco
 import numpy as np
