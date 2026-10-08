@@ -1,0 +1,126 @@
+{
+  "version": 1,
+  "experiment_id": "precision_place_phase_response_kd_v1",
+  "status": "frozen_before_candidate_training",
+
+  "base_checkpoint": "outputs/train/smolvla_precision_place_v2_no_msaa/checkpoints/030000/pretrained_model",
+
+  "demo_data": "results/precision_place_cross_anchor_response_kd_v2/targets/training_samples_with_cross_anchor_response_kd.npz",
+
+  "phase_response_data": "results/precision_place_phase_response_kd_v1/training_data/phase_response_training_samples.npz",
+
+  "lambda_calibration_result": "results/precision_place_phase_response_kd_v1/lambda_calibration/gradient_scale.json",
+
+  "loss": {
+    "definition": "L_demo + lambda * L_phase_response",
+
+    "demo_target": "target_matched_control",
+
+    "phase": "t3",
+
+    "response_pair": {
+      "reference_x_m": 0.240,
+      "target_x_m": 0.260,
+      "pair_count": 20,
+      "pair_by": "p00-p19 variation_id"
+    },
+
+    "teacher_response": "normalized mean_pi05_action_t3(x=0.260) minus normalized mean_pi05_action_t3(x=0.240)",
+
+    "student_response": "differentiable model-level sampled action chunk at t3 x=0.260 minus t3 x=0.240",
+
+    "same_initial_noise_within_pair": true,
+
+    "response_pair_reduction": "mean_over_20_pairs"
+  },
+
+  "conditions": {
+    "matched_control": {
+      "lambda_multiplier": 0.0,
+      "lambda": 0.0,
+      "teacher_response_used": false
+    },
+
+    "phase_response_lambda025": {
+      "lambda_multiplier": 0.25,
+      "lambda": 2.2684972806604846,
+      "teacher_response_used": true
+    },
+
+    "phase_response_lambda050": {
+      "lambda_multiplier": 0.5,
+      "lambda": 4.536994561320969,
+      "teacher_response_used": true
+    },
+
+    "phase_response_lambda100": {
+      "lambda_multiplier": 1.0,
+      "lambda": 9.073989122641938,
+      "teacher_response_used": true
+    }
+  },
+
+  "optimization": {
+    "steps": 10,
+
+    "optimizer": "adamw",
+
+    "learning_rate": 0.0000025,
+
+    "betas": [
+      0.9,
+      0.95
+    ],
+
+    "eps": 1e-8,
+
+    "weight_decay": 1e-10,
+
+    "grad_clip_norm": 10.0,
+
+    "scheduler": "constant",
+
+    "training_seed": 20261110,
+
+    "effective_batch_size": 60,
+
+    "micro_batch_size": 5,
+
+    "gradient_accumulation_steps": 12,
+
+    "demo_flow_noise_and_time_rule": "training_seed + zero_based_step",
+
+    "response_noise_seed_base": 20270330,
+
+    "response_noise_seed_rule": "response_noise_seed_base + 1000 * zero_based_step + pair_index",
+
+    "response_noise_generator": "separate torch.Generator so response sampling does not alter demo flow-noise/time RNG"
+  },
+
+  "matched_control_equivalence": {
+    "required_before_nonzero_lambda_training": true,
+
+    "reference_checkpoint": "outputs/train/precision_place_direct_response_kd_v3/matched_control/checkpoints/000010/pretrained_model",
+
+    "require_lambda0_no_response_forward": true,
+
+    "primary_check": "model.safetensors sha256 equality",
+
+    "fallback_check_if_serialization_hash_differs": "tensor-by-tensor exact equality",
+
+    "if_not_equivalent": "stop before nonzero-lambda training"
+  },
+
+  "constraints": [
+    "Do not modify Direct Response KD v3 artifacts.",
+    "Do not modify the frozen t3 training data.",
+    "The original 60-sample demonstration batch remains unchanged.",
+    "All four conditions start from the identical frozen base checkpoint.",
+    "All four conditions use exactly the same demonstration RNG schedule.",
+    "lambda=0 must execute no phase-response model forward.",
+    "All three nonzero-lambda conditions use the same phase-response noise schedule.",
+    "Do not alter lambda values after training or rollout results are observed.",
+    "Teacher information is used only during training.",
+    "Do not reuse m00-m09 or n00-n19 as training data."
+  ]
+}
