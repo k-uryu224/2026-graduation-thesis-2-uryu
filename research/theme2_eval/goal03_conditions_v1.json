@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "suite": "libero_goal",
+  "task_id": 3,
+  "design_note": "Pilot contrast of added text versus a state/affordance explanation. EXTRA bundles state information and planning advice and does NOT isolate reasoning from instruction following.",
+  "conditions": {
+    "control": {
+      "purpose": "Added scene description and object salience, without new ordering, drawer-state, or single-gripper information.",
+      "text": "The cabinet is made of wood, and the bowl is black. The scene contains a cabinet with a top drawer, a bowl on the table, and a robot arm. The requested goal concerns putting the bowl in that drawer."
+    },
+    "extra": {
+      "purpose": "Correct initial drawer state and causal single-gripper constraint, with an explicit operational consequence.",
+      "text": "The top drawer starts closed. The robot has one gripper, so holding the bowl first would make it difficult to pull the drawer handle. Open the drawer while the gripper is free, release the handle, then grasp the bowl and put it inside."
+    }
+  }
+}

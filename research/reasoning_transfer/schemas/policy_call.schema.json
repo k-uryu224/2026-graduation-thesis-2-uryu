@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "policy_call",
+  "type": "object",
+  "properties": {
+    "run_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+    },
+    "policy_call_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+    },
+    "step": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "rendered_text": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "input_ids": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "minItems": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "attention_mask": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "enum": [
+              0,
+              1
+            ]
+          },
+          "minItems": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "token_limit": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "truncation_side": {
+      "enum": [
+        "left",
+        "right",
+        "unknown"
+      ]
+    },
+    "original_instruction_retention": {
+      "enum": [
+        "retained",
+        "partial",
+        "missing",
+        "unknown"
+      ]
+    },
+    "original_instruction_evidence": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "information_retention": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "info_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+          },
+          "status": {
+            "enum": [
+              "retained",
+              "partial",
+              "missing",
+              "unknown"
+            ]
+          },
+          "evidence": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "info_id",
+          "status",
+          "evidence"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "capture_status": {
+      "enum": [
+        "actual",
+        "unavailable"
+      ]
+    },
+    "new_action_chunk": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "run_id",
+    "policy_call_id",
+    "step",
+    "rendered_text",
+    "input_ids",
+    "attention_mask",
+    "token_limit",
+    "truncation_side",
+    "original_instruction_retention",
+    "original_instruction_evidence",
+    "information_retention",
+    "capture_status",
+    "new_action_chunk"
+  ],
+  "additionalProperties": false
+}

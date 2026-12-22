@@ -1,0 +1,218 @@
+{
+  "stage": "step38-5 LIBERO-Goal Task 7 B-information exploration preregistration",
+  "created_at": "2026-12-20T02:44:25.672259+09:00",
+  "exploration_only": true,
+  "classification_fixed": "B only: physical knob range and on/off angle correspondence as facts; no operation order/procedure wording, so not D",
+  "limits": [
+    "exploration only; not confirmatory, no ranking/generalization claim",
+    "claim limited to exploration of adding physical affordance information",
+    "BASE vs B_INFO cannot separate information content from added-sentence effect",
+    "external reasoning in general and procedure (D) effects are not claimed",
+    "if effect seen, unused-seed confirmation is a separate step"
+  ],
+  "task": {
+    "suite": "libero_goal",
+    "task_id": 7,
+    "task_name": "turn_on_the_stove",
+    "original_instruction": "turn on the stove",
+    "bddl_path": "/home/k-uryu/micromamba/envs/actionatlas/lib/python3.12/site-packages/libero/libero/./bddl_files/libero_goal/turn_on_the_stove.bddl",
+    "bddl_sha256": "cbd2a0514d53226c5d09e17af40b22935d4cb6ff8fdaff0d55f555de1adecc13",
+    "bddl_goal": "(And (Turnon flat_stove_1))"
+  },
+  "conditions": {
+    "BASE": {
+      "text": "turn on the stove",
+      "sha256": "c0d1b2f3264d13ceb9741ea5987ec2dc542ca096e0fc21573fe1b6faf2e01e31"
+    },
+    "B_INFO": {
+      "text": "turn on the stove Knob range: -0.005 to 2.1 radians. On: 0.5 to 2.1. Off: below 0.",
+      "sha256": "cc3b22c65c65948c1ee4a7b7e6a87e27bd7e13b0d57175166b2ffea680fde051"
+    }
+  },
+  "b_sentence": "Knob range: -0.005 to 2.1 radians. On: 0.5 to 2.1. Off: below 0.",
+  "b_sentence_sha256": "6fa69b889bbd53894c4418f57572587da6a7e7d1f0c8f60e59b8aef211274332",
+  "b_fact_evidence": {
+    "joint_compiled_model": {
+      "index": 16,
+      "name": "flat_stove_1_button",
+      "type": 3,
+      "qposadr": 40,
+      "qpos": 0.0,
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "range": [
+        -0.005,
+        2.1
+      ],
+      "limited": true
+    },
+    "snapshot_initial_joint_state": [
+      0.0
+    ],
+    "articulated_objects_path": "/home/k-uryu/micromamba/envs/actionatlas/lib/python3.12/site-packages/libero/libero/envs/objects/articulated_objects.py",
+    "articulated_objects_sha256": "23380534f6f4bd61902fa5bfbff21551f4faa51aae9570e18882fd5bd5d3ba0b",
+    "range_lines": [
+      "self.object_properties[\"articulation\"][\"default_turnon_ranges\"] = [0.5, 2.1]",
+      "self.object_properties[\"articulation\"][\"default_turnoff_ranges\"] = [-0.005, 0.0]",
+      "if qpos >= min(self.object_properties[\"articulation\"][\"default_turnon_ranges\"]):",
+      "if qpos < max(self.object_properties[\"articulation\"][\"default_turnoff_ranges\"]):"
+    ],
+    "on_range_rad": [
+      0.5,
+      2.1
+    ],
+    "off_range_rad": [
+      -0.005,
+      0.0
+    ],
+    "initial_qpos_rad": 0.0
+  },
+  "seed": 52,
+  "seed52_task7_scan_hits": [],
+  "existing_task7_records": [
+    {
+      "file": "results/theme2_eval/b_candidate_gate/step38_4_goal7_v1/manifests/step38-4-pi05-normal-seed51.manifest.json",
+      "model": "pi05",
+      "condition": "NORMAL",
+      "policy_seed": 51,
+      "environment_seed": 51,
+      "initial_state_index": 0
+    },
+    {
+      "file": "results/theme2_eval/b_candidate_gate/step38_4_goal7_v1/manifests/step38-4-smolvla-normal-seed51.manifest.json",
+      "model": "smolvla",
+      "condition": "NORMAL",
+      "policy_seed": 51,
+      "environment_seed": 51,
+      "initial_state_index": 0
+    },
+    {
+      "file": "results/theme2_eval/b_candidate_gate/step38_4_goal7_v1/manifests/step38-4-xvla-normal-seed51.manifest.json",
+      "model": "xvla",
+      "condition": "NORMAL",
+      "policy_seed": 51,
+      "environment_seed": 51,
+      "initial_state_index": 0
+    },
+    {
+      "file": "results/theme2_eval/b_candidate_gate/step38_4_goal7_v1/episodes/step38-4-pi05-normal-seed51.json",
+      "model": "pi05",
+      "condition": "NORMAL",
+      "policy_seed": 51,
+      "environment_seed": 51,
+      "initial_state_index": 0
+    },
+    {
+      "file": "results/theme2_eval/b_candidate_gate/step38_4_goal7_v1/episodes/step38-4-smolvla-normal-seed51.json",
+      "model": "smolvla",
+      "condition": "NORMAL",
+      "policy_seed": 51,
+      "environment_seed": 51,
+      "initial_state_index": 0
+    },
+    {
+      "file": "results/theme2_eval/b_candidate_gate/step38_4_goal7_v1/episodes/step38-4-xvla-normal-seed51.json",
+      "model": "xvla",
+      "condition": "NORMAL",
+      "policy_seed": 51,
+      "environment_seed": 51,
+      "initial_state_index": 0
+    }
+  ],
+  "initial_state_index": 0,
+  "initial_state_semantics": "saved states[0]; driver forces LiberoEnv episode_index=0 and records located init_state_id-1",
+  "max_steps": 300,
+  "models": {
+    "smolvla": {
+      "checkpoint": "HuggingFaceVLA/smolvla_libero",
+      "revision": "6721902bc4d61e50a3bfdb11dfb4cb626f05d102",
+      "token_limit": 48,
+      "truncation_side": "left"
+    },
+    "pi05": {
+      "checkpoint": "lerobot/pi05_libero_finetuned",
+      "revision": "7152f13e34c6c115d808aea0e5d08aca74eac14b",
+      "token_limit": 200,
+      "truncation_side": "unknown"
+    },
+    "xvla": {
+      "checkpoint": "lerobot/xvla-libero",
+      "revision": "8e6aeef01f634f5d3b5be4340328f19cc2c25a65",
+      "token_limit": 50,
+      "truncation_side": "right"
+    }
+  },
+  "tokenizer_counts_offline": {
+    "smolvla": {
+      "BASE": {
+        "token_count": 4,
+        "token_limit": 48,
+        "prompt_sha256": "c0d1b2f3264d13ceb9741ea5987ec2dc542ca096e0fc21573fe1b6faf2e01e31"
+      },
+      "B_INFO": {
+        "token_count": 40,
+        "token_limit": 48,
+        "prompt_sha256": "cc3b22c65c65948c1ee4a7b7e6a87e27bd7e13b0d57175166b2ffea680fde051"
+      }
+    },
+    "pi05": {
+      "BASE": {
+        "token_count": 5,
+        "token_limit": 200,
+        "prompt_sha256": "c0d1b2f3264d13ceb9741ea5987ec2dc542ca096e0fc21573fe1b6faf2e01e31"
+      },
+      "B_INFO": {
+        "token_count": 39,
+        "token_limit": 200,
+        "prompt_sha256": "cc3b22c65c65948c1ee4a7b7e6a87e27bd7e13b0d57175166b2ffea680fde051"
+      }
+    },
+    "xvla": {
+      "BASE": {
+        "token_count": 6,
+        "token_limit": 50,
+        "prompt_sha256": "c0d1b2f3264d13ceb9741ea5987ec2dc542ca096e0fc21573fe1b6faf2e01e31"
+      },
+      "B_INFO": {
+        "token_count": 36,
+        "token_limit": 50,
+        "prompt_sha256": "cc3b22c65c65948c1ee4a7b7e6a87e27bd7e13b0d57175166b2ffea680fde051"
+      }
+    }
+  },
+  "execution_order": "smolvla, pi05, xvla; within model BASE then B_INFO; same seed and initial state per pair",
+  "metrics": {
+    "primary": "official BDDL success per model BASE vs B_INFO (exploration)",
+    "knob_series": "flat_stove_1 joint_state qpos from state_before snapshots; terminal pre-auto-reset snapshot appended only if identifiable as pre-reset; auto-reset state excluded",
+    "on_reach": "first recorded snapshot index with qpos >= 0.5; if success but not in recorded series, unevaluable (crossing may be in final transition)",
+    "cumulative_angle_change_rad": "sum of |diff| over recorded series (flagged if terminal pre-reset missing)",
+    "reversals": "sign flips of diffs with |diff|>0.002 rad",
+    "also": [
+      "max qpos",
+      "final recorded qpos",
+      "first change >0.01 snapshot index",
+      "steps",
+      "stop_reason"
+    ]
+  },
+  "input_retention": "decoded input_ids must contain full supplied instruction; nonpad tokens within limit",
+  "step38_4_gate": {
+    "path": "results/theme2_eval/b_candidate_gate/step38_4_goal7_v1/step38_4_gate.json",
+    "sha256": "dbd3dc8343f7bfef1c71c118b90fb1975c377397f31e5bf389940ec9071cbfff",
+    "verdict": "keep_goal7_as_b_candidate_for_separate_preregistration"
+  },
+  "recorder_amendment": "driver-process-only normalization of empty joint_state list to None (step38-3 finding); existing code/schema unchanged",
+  "git_before": {
+    "status_lines": 76,
+    "status_sha256": "d54363d28f25edee07967701c2d161858c5c32fc54bba37a46606c22d764beaf",
+    "diff_check_exit": 0,
+    "diff_name_only": []
+  },
+  "gpu_before_mib": [
+    15,
+    15
+  ]
+}

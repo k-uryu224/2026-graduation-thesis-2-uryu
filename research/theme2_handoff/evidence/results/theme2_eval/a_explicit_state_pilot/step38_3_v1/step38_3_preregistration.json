@@ -1,0 +1,1212 @@
+{
+  "stage": "step38-3 LIBERO-Goal Task 3 explicit A-state sentence exploration preregistration",
+  "created_at": "2026-12-20T01:45:45.603045+09:00",
+  "exploration_only": true,
+  "limits": [
+    "image-visible initial state stated in words; external reasoning correctness and VLM recognition not verified",
+    "Task 3 is a conditional candidate; state misrecognition not established",
+    "exploration result is not confirmatory; unused seed/initial-state confirmation is a separate step",
+    "BASE vs A_STATE cannot separate state-content effect from added-sentence effect; conclusion limited to effect of adding the initial-state sentence"
+  ],
+  "task": {
+    "suite": "libero_goal",
+    "task_id": 3,
+    "task_name": "open_the_top_drawer_and_put_the_bowl_inside",
+    "original_instruction": "open the top drawer and put the bowl inside",
+    "bddl_path": "/home/k-uryu/micromamba/envs/actionatlas/lib/python3.12/site-packages/libero/libero/./bddl_files/libero_goal/open_the_top_drawer_and_put_the_bowl_inside.bddl",
+    "bddl_sha256": "3056e4dc72ee590432cfb18c610fd077a572c8b8f256e45328031005dd0b6757",
+    "bddl_init_lines": [
+      "(:language Open the top layer of the drawer and put the bowl inside)",
+      "(On wine_bottle_1 main_table_wine_bottle_region)",
+      "(On akita_black_bowl_1 main_table_akita_black_bowl_region)",
+      "(On plate_1 main_table_plate_region)",
+      "(On cream_cheese_1 main_table_cream_cheese_region)",
+      "(On wooden_cabinet_1 main_table_cabinet_region)",
+      "(On flat_stove_1 main_table_stove_region)",
+      "(On wine_rack_1 main_table_wine_rack_region)",
+      "(And (In akita_black_bowl_1 wooden_cabinet_1_top_region))"
+    ],
+    "bddl_language": [
+      "Open the top layer of the drawer and put the bowl inside"
+    ]
+  },
+  "conditions": {
+    "BASE": {
+      "text": "open the top drawer and put the bowl inside",
+      "sha256": "7bfd2c16634155c720cbce092512b9f1cb5db494efe7de732370654ffde52578"
+    },
+    "A_STATE": {
+      "text": "open the top drawer and put the bowl inside At the start, the top drawer is closed and the bowl is on the table.",
+      "sha256": "47e4553db6bda87333517eeb91a2ecf8bf570929c4d6051b4cb05da71ea69b39"
+    }
+  },
+  "a_sentence": "At the start, the top drawer is closed and the bowl is on the table.",
+  "seed": 50,
+  "seed50_scan_hits": [],
+  "initial_state_index": 1,
+  "initial_state_semantics": "saved states[index]; driver forces LiberoEnv episode_index=index and records located init_state_id-1",
+  "init_states_count": 50,
+  "used_initial_indices_conservative": [
+    0
+  ],
+  "used_detail": [
+    {
+      "file": "results/theme2_eval/candidate_baseline/libero_goal_task03/pi05_base.json",
+      "model": "pi05",
+      "condition": "base",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": true,
+      "used_reason": "recorded_index_conservative_v_and_v_minus_1"
+    },
+    {
+      "file": "results/theme2_eval/candidate_baseline/libero_goal_task03/smolvla_base.json",
+      "model": "smolvla",
+      "condition": "base",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": false,
+      "used_reason": "recorded_index_conservative_v_and_v_minus_1"
+    },
+    {
+      "file": "results/theme2_eval/candidate_baseline/libero_goal_task03/xvla_base.json",
+      "model": "xvla",
+      "condition": "base",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": true,
+      "used_reason": "recorded_index_conservative_v_and_v_minus_1"
+    },
+    {
+      "file": "results/theme2_eval/seeded_v2/libero_goal_task03/pi05_base_seed42_rep1.json",
+      "model": "pi05",
+      "condition": "base",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": false,
+      "used_reason": "recorded_index_conservative_v_and_v_minus_1"
+    },
+    {
+      "file": "results/theme2_eval/seeded_v2/libero_goal_task03/pi05_base_seed42_rep2.json",
+      "model": "pi05",
+      "condition": "base",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": false,
+      "used_reason": "recorded_index_conservative_v_and_v_minus_1"
+    },
+    {
+      "file": "results/theme2_eval/seeded_v2/libero_goal_task03/pi05_base_seed43_rep1.json",
+      "model": "pi05",
+      "condition": "base",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": false,
+      "used_reason": "recorded_index_conservative_v_and_v_minus_1"
+    },
+    {
+      "file": "results/theme2_eval/seeded_v2/libero_goal_task03/pi05_base_seed44_rep1.json",
+      "model": "pi05",
+      "condition": "base",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": true,
+      "used_reason": "recorded_index_conservative_v_and_v_minus_1"
+    },
+    {
+      "file": "results/theme2_eval/seeded_v2/libero_goal_task03/pi05_control_seed42_rep1.json",
+      "model": "pi05",
+      "condition": "control",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": true,
+      "used_reason": "recorded_index_conservative_v_and_v_minus_1"
+    },
+    {
+      "file": "results/theme2_eval/seeded_v2/libero_goal_task03/pi05_control_seed43_rep1.json",
+      "model": "pi05",
+      "condition": "control",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": false,
+      "used_reason": "recorded_index_conservative_v_and_v_minus_1"
+    },
+    {
+      "file": "results/theme2_eval/seeded_v2/libero_goal_task03/pi05_control_seed44_rep1.json",
+      "model": "pi05",
+      "condition": "control",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": false,
+      "used_reason": "recorded_index_conservative_v_and_v_minus_1"
+    },
+    {
+      "file": "results/theme2_eval/seeded_v2/libero_goal_task03/pi05_extra_seed42_rep1.json",
+      "model": "pi05",
+      "condition": "extra",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": true,
+      "used_reason": "recorded_index_conservative_v_and_v_minus_1"
+    },
+    {
+      "file": "results/theme2_eval/seeded_v2/libero_goal_task03/pi05_extra_seed43_rep1.json",
+      "model": "pi05",
+      "condition": "extra",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": true,
+      "used_reason": "recorded_index_conservative_v_and_v_minus_1"
+    },
+    {
+      "file": "results/theme2_eval/seeded_v2/libero_goal_task03/pi05_extra_seed44_rep1.json",
+      "model": "pi05",
+      "condition": "extra",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": true,
+      "used_reason": "recorded_index_conservative_v_and_v_minus_1"
+    },
+    {
+      "file": "results/theme2_eval/seeded_v2/libero_goal_task03/smolvla_base_seed42_rep1.json",
+      "model": "smolvla",
+      "condition": "base",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": true,
+      "used_reason": "recorded_index_conservative_v_and_v_minus_1"
+    },
+    {
+      "file": "results/theme2_eval/seeded_v2/libero_goal_task03/smolvla_base_seed42_rep2.json",
+      "model": "smolvla",
+      "condition": "base",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": true,
+      "used_reason": "recorded_index_conservative_v_and_v_minus_1"
+    },
+    {
+      "file": "results/theme2_eval/seeded_v2/libero_goal_task03/smolvla_base_seed43_rep1.json",
+      "model": "smolvla",
+      "condition": "base",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": false,
+      "used_reason": "recorded_index_conservative_v_and_v_minus_1"
+    },
+    {
+      "file": "results/theme2_eval/seeded_v2/libero_goal_task03/smolvla_base_seed44_rep1.json",
+      "model": "smolvla",
+      "condition": "base",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": false,
+      "used_reason": "recorded_index_conservative_v_and_v_minus_1"
+    },
+    {
+      "file": "results/theme2_eval/seeded_v2/libero_goal_task03/smolvla_control_seed42_rep1.json",
+      "model": "smolvla",
+      "condition": "control",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": false,
+      "used_reason": "recorded_index_conservative_v_and_v_minus_1"
+    },
+    {
+      "file": "results/theme2_eval/seeded_v2/libero_goal_task03/smolvla_control_seed43_rep1.json",
+      "model": "smolvla",
+      "condition": "control",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": false,
+      "used_reason": "recorded_index_conservative_v_and_v_minus_1"
+    },
+    {
+      "file": "results/theme2_eval/seeded_v2/libero_goal_task03/smolvla_control_seed44_rep1.json",
+      "model": "smolvla",
+      "condition": "control",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": false,
+      "used_reason": "recorded_index_conservative_v_and_v_minus_1"
+    },
+    {
+      "file": "results/theme2_eval/seeded_v2/libero_goal_task03/smolvla_extra_seed42_rep1.json",
+      "model": "smolvla",
+      "condition": "extra",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": false,
+      "used_reason": "recorded_index_conservative_v_and_v_minus_1"
+    },
+    {
+      "file": "results/theme2_eval/seeded_v2/libero_goal_task03/smolvla_extra_seed43_rep1.json",
+      "model": "smolvla",
+      "condition": "extra",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": false,
+      "used_reason": "recorded_index_conservative_v_and_v_minus_1"
+    },
+    {
+      "file": "results/theme2_eval/seeded_v2/libero_goal_task03/smolvla_extra_seed44_rep1.json",
+      "model": "smolvla",
+      "condition": "extra",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": false,
+      "used_reason": "recorded_index_conservative_v_and_v_minus_1"
+    },
+    {
+      "file": "results/theme2_eval/seeded_v2/libero_goal_task03/xvla_base_seed42_rep1.json",
+      "model": "xvla",
+      "condition": "base",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": true,
+      "used_reason": "recorded_index_conservative_v_and_v_minus_1"
+    },
+    {
+      "file": "results/theme2_eval/seeded_v2/libero_goal_task03/xvla_base_seed42_rep2.json",
+      "model": "xvla",
+      "condition": "base",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": true,
+      "used_reason": "recorded_index_conservative_v_and_v_minus_1"
+    },
+    {
+      "file": "results/theme2_eval/seeded_v2/libero_goal_task03/xvla_base_seed43_rep1.json",
+      "model": "xvla",
+      "condition": "base",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": false,
+      "used_reason": "recorded_index_conservative_v_and_v_minus_1"
+    },
+    {
+      "file": "results/theme2_eval/seeded_v2/libero_goal_task03/xvla_base_seed44_rep1.json",
+      "model": "xvla",
+      "condition": "base",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": true,
+      "used_reason": "recorded_index_conservative_v_and_v_minus_1"
+    },
+    {
+      "file": "results/theme2_eval/seeded_v2/libero_goal_task03/xvla_control_seed42_rep1.json",
+      "model": "xvla",
+      "condition": "control",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": false,
+      "used_reason": "recorded_index_conservative_v_and_v_minus_1"
+    },
+    {
+      "file": "results/theme2_eval/seeded_v2/libero_goal_task03/xvla_control_seed43_rep1.json",
+      "model": "xvla",
+      "condition": "control",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": true,
+      "used_reason": "recorded_index_conservative_v_and_v_minus_1"
+    },
+    {
+      "file": "results/theme2_eval/seeded_v2/libero_goal_task03/xvla_control_seed44_rep1.json",
+      "model": "xvla",
+      "condition": "control",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": true,
+      "used_reason": "recorded_index_conservative_v_and_v_minus_1"
+    },
+    {
+      "file": "results/theme2_eval/seeded_v2/libero_goal_task03/xvla_extra_seed42_rep1.json",
+      "model": "xvla",
+      "condition": "extra",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": false,
+      "used_reason": "recorded_index_conservative_v_and_v_minus_1"
+    },
+    {
+      "file": "results/theme2_eval/seeded_v2/libero_goal_task03/xvla_extra_seed43_rep1.json",
+      "model": "xvla",
+      "condition": "extra",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": true,
+      "used_reason": "recorded_index_conservative_v_and_v_minus_1"
+    },
+    {
+      "file": "results/theme2_eval/seeded_v2/libero_goal_task03/xvla_extra_seed44_rep1.json",
+      "model": "xvla",
+      "condition": "extra",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": false,
+      "used_reason": "recorded_index_conservative_v_and_v_minus_1"
+    },
+    {
+      "file": "results/theme2_eval/instruction_pilot/libero_goal_task03_v1/pi05_control.json",
+      "model": "pi05",
+      "condition": "control",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": true,
+      "used_reason": "recorded_index_conservative_v_and_v_minus_1"
+    },
+    {
+      "file": "results/theme2_eval/instruction_pilot/libero_goal_task03_v1/pi05_extra.json",
+      "model": "pi05",
+      "condition": "extra",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": true,
+      "used_reason": "recorded_index_conservative_v_and_v_minus_1"
+    },
+    {
+      "file": "results/theme2_eval/instruction_pilot/libero_goal_task03_v1/smolvla_control.json",
+      "model": "smolvla",
+      "condition": "control",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": false,
+      "used_reason": "recorded_index_conservative_v_and_v_minus_1"
+    },
+    {
+      "file": "results/theme2_eval/instruction_pilot/libero_goal_task03_v1/smolvla_extra.json",
+      "model": "smolvla",
+      "condition": "extra",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": false,
+      "used_reason": "recorded_index_conservative_v_and_v_minus_1"
+    },
+    {
+      "file": "results/theme2_eval/instruction_pilot/libero_goal_task03_v1/xvla_control.json",
+      "model": "xvla",
+      "condition": "control",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": true,
+      "used_reason": "recorded_index_conservative_v_and_v_minus_1"
+    },
+    {
+      "file": "results/theme2_eval/instruction_pilot/libero_goal_task03_v1/xvla_extra.json",
+      "model": "xvla",
+      "condition": "extra",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": false,
+      "used_reason": "recorded_index_conservative_v_and_v_minus_1"
+    }
+  ],
+  "existing_goal3_records": [
+    {
+      "file": "results/theme2_eval/candidate_baseline/libero_goal_task03/pi05_base.json",
+      "model": "pi05",
+      "condition": "base",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": true
+    },
+    {
+      "file": "results/theme2_eval/candidate_baseline/libero_goal_task03/smolvla_base.json",
+      "model": "smolvla",
+      "condition": "base",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": false
+    },
+    {
+      "file": "results/theme2_eval/candidate_baseline/libero_goal_task03/xvla_base.json",
+      "model": "xvla",
+      "condition": "base",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": true
+    },
+    {
+      "file": "results/theme2_eval/seeded_v2/libero_goal_task03/pi05_base_seed42_rep1.json",
+      "model": "pi05",
+      "condition": "base",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": false
+    },
+    {
+      "file": "results/theme2_eval/seeded_v2/libero_goal_task03/pi05_base_seed42_rep2.json",
+      "model": "pi05",
+      "condition": "base",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": false
+    },
+    {
+      "file": "results/theme2_eval/seeded_v2/libero_goal_task03/pi05_base_seed43_rep1.json",
+      "model": "pi05",
+      "condition": "base",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": false
+    },
+    {
+      "file": "results/theme2_eval/seeded_v2/libero_goal_task03/pi05_base_seed44_rep1.json",
+      "model": "pi05",
+      "condition": "base",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": true
+    },
+    {
+      "file": "results/theme2_eval/seeded_v2/libero_goal_task03/pi05_control_seed42_rep1.json",
+      "model": "pi05",
+      "condition": "control",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": true
+    },
+    {
+      "file": "results/theme2_eval/seeded_v2/libero_goal_task03/pi05_control_seed43_rep1.json",
+      "model": "pi05",
+      "condition": "control",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": false
+    },
+    {
+      "file": "results/theme2_eval/seeded_v2/libero_goal_task03/pi05_control_seed44_rep1.json",
+      "model": "pi05",
+      "condition": "control",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": false
+    },
+    {
+      "file": "results/theme2_eval/seeded_v2/libero_goal_task03/pi05_extra_seed42_rep1.json",
+      "model": "pi05",
+      "condition": "extra",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": true
+    },
+    {
+      "file": "results/theme2_eval/seeded_v2/libero_goal_task03/pi05_extra_seed43_rep1.json",
+      "model": "pi05",
+      "condition": "extra",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": true
+    },
+    {
+      "file": "results/theme2_eval/seeded_v2/libero_goal_task03/pi05_extra_seed44_rep1.json",
+      "model": "pi05",
+      "condition": "extra",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": true
+    },
+    {
+      "file": "results/theme2_eval/seeded_v2/libero_goal_task03/smolvla_base_seed42_rep1.json",
+      "model": "smolvla",
+      "condition": "base",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": true
+    },
+    {
+      "file": "results/theme2_eval/seeded_v2/libero_goal_task03/smolvla_base_seed42_rep2.json",
+      "model": "smolvla",
+      "condition": "base",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": true
+    },
+    {
+      "file": "results/theme2_eval/seeded_v2/libero_goal_task03/smolvla_base_seed43_rep1.json",
+      "model": "smolvla",
+      "condition": "base",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": false
+    },
+    {
+      "file": "results/theme2_eval/seeded_v2/libero_goal_task03/smolvla_base_seed44_rep1.json",
+      "model": "smolvla",
+      "condition": "base",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": false
+    },
+    {
+      "file": "results/theme2_eval/seeded_v2/libero_goal_task03/smolvla_control_seed42_rep1.json",
+      "model": "smolvla",
+      "condition": "control",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": false
+    },
+    {
+      "file": "results/theme2_eval/seeded_v2/libero_goal_task03/smolvla_control_seed43_rep1.json",
+      "model": "smolvla",
+      "condition": "control",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": false
+    },
+    {
+      "file": "results/theme2_eval/seeded_v2/libero_goal_task03/smolvla_control_seed44_rep1.json",
+      "model": "smolvla",
+      "condition": "control",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": false
+    },
+    {
+      "file": "results/theme2_eval/seeded_v2/libero_goal_task03/smolvla_extra_seed42_rep1.json",
+      "model": "smolvla",
+      "condition": "extra",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": false
+    },
+    {
+      "file": "results/theme2_eval/seeded_v2/libero_goal_task03/smolvla_extra_seed43_rep1.json",
+      "model": "smolvla",
+      "condition": "extra",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": false
+    },
+    {
+      "file": "results/theme2_eval/seeded_v2/libero_goal_task03/smolvla_extra_seed44_rep1.json",
+      "model": "smolvla",
+      "condition": "extra",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": false
+    },
+    {
+      "file": "results/theme2_eval/seeded_v2/libero_goal_task03/xvla_base_seed42_rep1.json",
+      "model": "xvla",
+      "condition": "base",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": true
+    },
+    {
+      "file": "results/theme2_eval/seeded_v2/libero_goal_task03/xvla_base_seed42_rep2.json",
+      "model": "xvla",
+      "condition": "base",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": true
+    },
+    {
+      "file": "results/theme2_eval/seeded_v2/libero_goal_task03/xvla_base_seed43_rep1.json",
+      "model": "xvla",
+      "condition": "base",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": false
+    },
+    {
+      "file": "results/theme2_eval/seeded_v2/libero_goal_task03/xvla_base_seed44_rep1.json",
+      "model": "xvla",
+      "condition": "base",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": true
+    },
+    {
+      "file": "results/theme2_eval/seeded_v2/libero_goal_task03/xvla_control_seed42_rep1.json",
+      "model": "xvla",
+      "condition": "control",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": false
+    },
+    {
+      "file": "results/theme2_eval/seeded_v2/libero_goal_task03/xvla_control_seed43_rep1.json",
+      "model": "xvla",
+      "condition": "control",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": true
+    },
+    {
+      "file": "results/theme2_eval/seeded_v2/libero_goal_task03/xvla_control_seed44_rep1.json",
+      "model": "xvla",
+      "condition": "control",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": true
+    },
+    {
+      "file": "results/theme2_eval/seeded_v2/libero_goal_task03/xvla_extra_seed42_rep1.json",
+      "model": "xvla",
+      "condition": "extra",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": false
+    },
+    {
+      "file": "results/theme2_eval/seeded_v2/libero_goal_task03/xvla_extra_seed43_rep1.json",
+      "model": "xvla",
+      "condition": "extra",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": true
+    },
+    {
+      "file": "results/theme2_eval/seeded_v2/libero_goal_task03/xvla_extra_seed44_rep1.json",
+      "model": "xvla",
+      "condition": "extra",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": false
+    },
+    {
+      "file": "results/theme2_eval/instruction_pilot/libero_goal_task03_v1/pi05_control.json",
+      "model": "pi05",
+      "condition": "control",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": true
+    },
+    {
+      "file": "results/theme2_eval/instruction_pilot/libero_goal_task03_v1/pi05_extra.json",
+      "model": "pi05",
+      "condition": "extra",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": true
+    },
+    {
+      "file": "results/theme2_eval/instruction_pilot/libero_goal_task03_v1/smolvla_control.json",
+      "model": "smolvla",
+      "condition": "control",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": false
+    },
+    {
+      "file": "results/theme2_eval/instruction_pilot/libero_goal_task03_v1/smolvla_extra.json",
+      "model": "smolvla",
+      "condition": "extra",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": false
+    },
+    {
+      "file": "results/theme2_eval/instruction_pilot/libero_goal_task03_v1/xvla_control.json",
+      "model": "xvla",
+      "condition": "control",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": true
+    },
+    {
+      "file": "results/theme2_eval/instruction_pilot/libero_goal_task03_v1/xvla_extra.json",
+      "model": "xvla",
+      "condition": "extra",
+      "recorded_index": 0,
+      "qpos_match_index": 4,
+      "qpos_match_maxdiff": 2.4049704135688637,
+      "success": false
+    }
+  ],
+  "initial_snapshot_checks_by_unused_k": {
+    "1": {
+      "cabinet_joint_state": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cabinet_is_open": false,
+      "cabinet_is_close": false,
+      "drawer_all_joints_near_zero": true,
+      "bowl_position": [
+        -0.09732946852434661,
+        0.010615512145292098,
+        0.97
+      ],
+      "bowl_on_table_height": true,
+      "bowl_relations": [
+        {
+          "a": "akita_black_bowl_1",
+          "b": "flat_stove_1",
+          "contain": null,
+          "ontop": false,
+          "status": "partial",
+          "error": "state.check_contain: AttributeError: 'FlatStove' object has no attribute 'in_box'"
+        },
+        {
+          "a": "akita_black_bowl_1",
+          "b": "wine_rack_1",
+          "contain": null,
+          "ontop": false,
+          "status": "partial",
+          "error": "state.check_contain: AttributeError: 'WineRack' object has no attribute 'in_box'"
+        },
+        {
+          "a": "akita_black_bowl_1",
+          "b": "wooden_cabinet_1",
+          "contain": null,
+          "ontop": false,
+          "status": "partial",
+          "error": "state.check_contain: AttributeError: 'WoodenCabinet' object has no attribute 'in_box'"
+        },
+        {
+          "a": "akita_black_bowl_1",
+          "b": "flat_stove_1_cook_region",
+          "contain": false,
+          "ontop": false,
+          "status": "ok",
+          "error": null
+        },
+        {
+          "a": "akita_black_bowl_1",
+          "b": "main_table_akita_black_bowl_region",
+          "contain": false,
+          "ontop": false,
+          "status": "ok",
+          "error": null
+        },
+        {
+          "a": "akita_black_bowl_1",
+          "b": "main_table_cabinet_region",
+          "contain": false,
+          "ontop": false,
+          "status": "ok",
+          "error": null
+        },
+        {
+          "a": "akita_black_bowl_1",
+          "b": "main_table_cream_cheese_region",
+          "contain": false,
+          "ontop": false,
+          "status": "ok",
+          "error": null
+        },
+        {
+          "a": "akita_black_bowl_1",
+          "b": "main_table_plate_region",
+          "contain": false,
+          "ontop": false,
+          "status": "ok",
+          "error": null
+        },
+        {
+          "a": "akita_black_bowl_1",
+          "b": "main_table_stove_front_region",
+          "contain": false,
+          "ontop": false,
+          "status": "ok",
+          "error": null
+        },
+        {
+          "a": "akita_black_bowl_1",
+          "b": "main_table_stove_region",
+          "contain": false,
+          "ontop": false,
+          "status": "ok",
+          "error": null
+        },
+        {
+          "a": "akita_black_bowl_1",
+          "b": "main_table_wine_bottle_region",
+          "contain": false,
+          "ontop": false,
+          "status": "ok",
+          "error": null
+        },
+        {
+          "a": "akita_black_bowl_1",
+          "b": "main_table_wine_rack_region",
+          "contain": false,
+          "ontop": false,
+          "status": "ok",
+          "error": null
+        },
+        {
+          "a": "akita_black_bowl_1",
+          "b": "wine_rack_1_top_region",
+          "contain": false,
+          "ontop": false,
+          "status": "ok",
+          "error": null
+        },
+        {
+          "a": "akita_black_bowl_1",
+          "b": "wooden_cabinet_1_bottom_region",
+          "contain": false,
+          "ontop": false,
+          "status": "ok",
+          "error": null
+        },
+        {
+          "a": "akita_black_bowl_1",
+          "b": "wooden_cabinet_1_middle_region",
+          "contain": false,
+          "ontop": false,
+          "status": "ok",
+          "error": null
+        },
+        {
+          "a": "akita_black_bowl_1",
+          "b": "wooden_cabinet_1_top_region",
+          "contain": false,
+          "ontop": false,
+          "status": "ok",
+          "error": null
+        },
+        {
+          "a": "akita_black_bowl_1",
+          "b": "wooden_cabinet_1_top_side",
+          "contain": false,
+          "ontop": false,
+          "status": "ok",
+          "error": null
+        }
+      ],
+      "bowl_not_in_top_region": true,
+      "capture_status": "ok",
+      "pass": true
+    }
+  },
+  "max_steps": 300,
+  "models": {
+    "smolvla": {
+      "checkpoint": "HuggingFaceVLA/smolvla_libero",
+      "revision": "6721902bc4d61e50a3bfdb11dfb4cb626f05d102",
+      "token_limit": 48,
+      "truncation_side": "left"
+    },
+    "pi05": {
+      "checkpoint": "lerobot/pi05_libero_finetuned",
+      "revision": "7152f13e34c6c115d808aea0e5d08aca74eac14b",
+      "token_limit": 200,
+      "truncation_side": "unknown"
+    },
+    "xvla": {
+      "checkpoint": "lerobot/xvla-libero",
+      "revision": "8e6aeef01f634f5d3b5be4340328f19cc2c25a65",
+      "token_limit": 50,
+      "truncation_side": "right"
+    }
+  },
+  "tokenizer_counts_offline": {
+    "smolvla": {
+      "BASE": {
+        "token_count": 9,
+        "token_limit": 48,
+        "prompt_sha256": "7bfd2c16634155c720cbce092512b9f1cb5db494efe7de732370654ffde52578"
+      },
+      "A_STATE": {
+        "token_count": 26,
+        "token_limit": 48,
+        "prompt_sha256": "47e4553db6bda87333517eeb91a2ecf8bf570929c4d6051b4cb05da71ea69b39"
+      }
+    },
+    "pi05": {
+      "BASE": {
+        "token_count": 10,
+        "token_limit": 200,
+        "prompt_sha256": "7bfd2c16634155c720cbce092512b9f1cb5db494efe7de732370654ffde52578"
+      },
+      "A_STATE": {
+        "token_count": 27,
+        "token_limit": 200,
+        "prompt_sha256": "47e4553db6bda87333517eeb91a2ecf8bf570929c4d6051b4cb05da71ea69b39"
+      }
+    },
+    "xvla": {
+      "BASE": {
+        "token_count": 11,
+        "token_limit": 50,
+        "prompt_sha256": "7bfd2c16634155c720cbce092512b9f1cb5db494efe7de732370654ffde52578"
+      },
+      "A_STATE": {
+        "token_count": 28,
+        "token_limit": 50,
+        "prompt_sha256": "47e4553db6bda87333517eeb91a2ecf8bf570929c4d6051b4cb05da71ea69b39"
+      }
+    }
+  },
+  "execution_order": "smolvla, pi05, xvla; within model BASE then A_STATE; same seed and initial state per pair",
+  "primary_metric": "official BDDL success per model BASE vs A_STATE (exploration)",
+  "secondary_events": [
+    "drawer joint opening (any cabinet joint >0.05, max per joint, first index)",
+    "bowl contact (recorded contacts mentioning akita_black_bowl_1, first index)",
+    "bowl lift (z gain >0.05 m from initial, first index, max gain)",
+    "bowl in top drawer region (relations mentioning bowl and top_region; final bowl position)"
+  ],
+  "failure_classification": "descriptive from recorded events only; never asserted as state misrecognition",
+  "input_retention": "decoded input_ids must contain full supplied instruction; nonpad tokens within limit",
+  "step38_2_audit": {
+    "path": "results/theme2_eval/a_explicit_state_screen/step38_2_v1/step38_2_explicit_state_screen.json",
+    "sha256": "712fd94f031a85f310199ee1fc86a5ad11831ce8b89702cf5c2d798381568f5f",
+    "task3_entry": {
+      "suite": "libero_goal",
+      "task_id": 3,
+      "instruction": "open the top drawer and put the bowl inside",
+      "step37_1_judgment": "exclude",
+      "per_model": {
+        "smolvla": {
+          "checkpoints": [
+            "HuggingFaceVLA/smolvla_libero"
+          ],
+          "by_category": {
+            "control_added_text": {
+              "n": 4,
+              "success": 0,
+              "failure": 4,
+              "conditions": [
+                "control"
+              ]
+            },
+            "exact_original": {
+              "n": 4,
+              "success": 2,
+              "failure": 2,
+              "conditions": [
+                "base"
+              ]
+            },
+            "info_extra_added_text": {
+              "n": 4,
+              "success": 0,
+              "failure": 4,
+              "conditions": [
+                "extra"
+              ]
+            },
+            "ordinary_assumed_supplied_not_recorded": {
+              "n": 1,
+              "success": 0,
+              "failure": 1,
+              "conditions": [
+                "base"
+              ]
+            }
+          },
+          "total_n": 13
+        },
+        "pi05": {
+          "checkpoints": [
+            "lerobot/pi05_libero_finetuned"
+          ],
+          "by_category": {
+            "control_added_text": {
+              "n": 4,
+              "success": 2,
+              "failure": 2,
+              "conditions": [
+                "control"
+              ]
+            },
+            "exact_original": {
+              "n": 4,
+              "success": 1,
+              "failure": 3,
+              "conditions": [
+                "base"
+              ]
+            },
+            "info_extra_added_text": {
+              "n": 4,
+              "success": 4,
+              "failure": 0,
+              "conditions": [
+                "extra"
+              ]
+            },
+            "ordinary_assumed_supplied_not_recorded": {
+              "n": 1,
+              "success": 1,
+              "failure": 0,
+              "conditions": [
+                "base"
+              ]
+            }
+          },
+          "total_n": 13
+        },
+        "xvla": {
+          "checkpoints": [
+            "lerobot/xvla-libero"
+          ],
+          "by_category": {
+            "control_added_text": {
+              "n": 4,
+              "success": 3,
+              "failure": 1,
+              "conditions": [
+                "control"
+              ]
+            },
+            "exact_original": {
+              "n": 4,
+              "success": 3,
+              "failure": 1,
+              "conditions": [
+                "base"
+              ]
+            },
+            "info_extra_added_text": {
+              "n": 4,
+              "success": 1,
+              "failure": 3,
+              "conditions": [
+                "extra"
+              ]
+            },
+            "ordinary_assumed_supplied_not_recorded": {
+              "n": 1,
+              "success": 1,
+              "failure": 0,
+              "conditions": [
+                "base"
+              ]
+            }
+          },
+          "total_n": 13
+        }
+      },
+      "trial_files": [
+        "results/theme2_eval/candidate_baseline/libero_goal_task03/pi05_base.json",
+        "results/theme2_eval/candidate_baseline/libero_goal_task03/smolvla_base.json",
+        "results/theme2_eval/candidate_baseline/libero_goal_task03/xvla_base.json",
+        "results/theme2_eval/seeded_v2/libero_goal_task03/pi05_base_seed42_rep1.json",
+        "results/theme2_eval/seeded_v2/libero_goal_task03/pi05_base_seed42_rep2.json",
+        "results/theme2_eval/seeded_v2/libero_goal_task03/pi05_base_seed43_rep1.json",
+        "results/theme2_eval/seeded_v2/libero_goal_task03/pi05_base_seed44_rep1.json",
+        "results/theme2_eval/seeded_v2/libero_goal_task03/pi05_control_seed42_rep1.json",
+        "results/theme2_eval/seeded_v2/libero_goal_task03/pi05_control_seed43_rep1.json",
+        "results/theme2_eval/seeded_v2/libero_goal_task03/pi05_control_seed44_rep1.json",
+        "results/theme2_eval/seeded_v2/libero_goal_task03/pi05_extra_seed42_rep1.json",
+        "results/theme2_eval/seeded_v2/libero_goal_task03/pi05_extra_seed43_rep1.json",
+        "results/theme2_eval/seeded_v2/libero_goal_task03/pi05_extra_seed44_rep1.json",
+        "results/theme2_eval/seeded_v2/libero_goal_task03/smolvla_base_seed42_rep1.json",
+        "results/theme2_eval/seeded_v2/libero_goal_task03/smolvla_base_seed42_rep2.json",
+        "results/theme2_eval/seeded_v2/libero_goal_task03/smolvla_base_seed43_rep1.json",
+        "results/theme2_eval/seeded_v2/libero_goal_task03/smolvla_base_seed44_rep1.json",
+        "results/theme2_eval/seeded_v2/libero_goal_task03/smolvla_control_seed42_rep1.json",
+        "results/theme2_eval/seeded_v2/libero_goal_task03/smolvla_control_seed43_rep1.json",
+        "results/theme2_eval/seeded_v2/libero_goal_task03/smolvla_control_seed44_rep1.json",
+        "results/theme2_eval/seeded_v2/libero_goal_task03/smolvla_extra_seed42_rep1.json",
+        "results/theme2_eval/seeded_v2/libero_goal_task03/smolvla_extra_seed43_rep1.json",
+        "results/theme2_eval/seeded_v2/libero_goal_task03/smolvla_extra_seed44_rep1.json",
+        "results/theme2_eval/seeded_v2/libero_goal_task03/xvla_base_seed42_rep1.json",
+        "results/theme2_eval/seeded_v2/libero_goal_task03/xvla_base_seed42_rep2.json",
+        "results/theme2_eval/seeded_v2/libero_goal_task03/xvla_base_seed43_rep1.json",
+        "results/theme2_eval/seeded_v2/libero_goal_task03/xvla_base_seed44_rep1.json",
+        "results/theme2_eval/seeded_v2/libero_goal_task03/xvla_control_seed42_rep1.json",
+        "results/theme2_eval/seeded_v2/libero_goal_task03/xvla_control_seed43_rep1.json",
+        "results/theme2_eval/seeded_v2/libero_goal_task03/xvla_control_seed44_rep1.json",
+        "results/theme2_eval/seeded_v2/libero_goal_task03/xvla_extra_seed42_rep1.json",
+        "results/theme2_eval/seeded_v2/libero_goal_task03/xvla_extra_seed43_rep1.json",
+        "results/theme2_eval/seeded_v2/libero_goal_task03/xvla_extra_seed44_rep1.json",
+        "results/theme2_eval/instruction_pilot/libero_goal_task03_v1/pi05_control.json",
+        "results/theme2_eval/instruction_pilot/libero_goal_task03_v1/pi05_extra.json",
+        "results/theme2_eval/instruction_pilot/libero_goal_task03_v1/smolvla_control.json",
+        "results/theme2_eval/instruction_pilot/libero_goal_task03_v1/smolvla_extra.json",
+        "results/theme2_eval/instruction_pilot/libero_goal_task03_v1/xvla_control.json",
+        "results/theme2_eval/instruction_pilot/libero_goal_task03_v1/xvla_extra.json"
+      ],
+      "judgment": "conditional",
+      "target_state": "上段引き出しが閉まっている／開いた後もボウルが卓上にあるという段階状態",
+      "expected_behavior_change": "最初に空のグリッパで引き出しを開け、その後ボウルへ移る。配置失敗の減少",
+      "judgment_reason": "通常指示で3モデルとも成功例あり。既存EXTRAは状態記述と物理的制約が混在し、pi05では成功が増えた一方SmolVLAでは追加文で悪化したため、Aのみの明示状態として分離確認が必要。探索記録から効果は主張しない。"
+    }
+  },
+  "git_before": {
+    "status_lines": 76,
+    "status_sha256": "d54363d28f25edee07967701c2d161858c5c32fc54bba37a46606c22d764beaf",
+    "diff_check_exit": 0,
+    "diff_name_only": []
+  },
+  "gpu_before_mib": [
+    15,
+    15
+  ]
+}

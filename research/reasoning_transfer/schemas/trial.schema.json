@@ -1,0 +1,310 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "trial",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "enum": [
+        "1.0"
+      ]
+    },
+    "classification_version": {
+      "enum": [
+        "1.0"
+      ]
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+    },
+    "model": {
+      "enum": [
+        "smolvla",
+        "pi05",
+        "xvla"
+      ]
+    },
+    "checkpoint": {
+      "type": "string",
+      "minLength": 1
+    },
+    "checkpoint_revision": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "adapter_revision": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "environment_revision": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "suite": {
+      "type": "string",
+      "minLength": 1
+    },
+    "task_id": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "condition_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+    },
+    "pair_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+    },
+    "policy_seed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "environment_seed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "max_steps": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "initial_state": {
+      "type": "object",
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "qpos": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 1
+        },
+        "qvel": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "index",
+        "qpos",
+        "qvel"
+      ],
+      "additionalProperties": false
+    },
+    "control_mode": {
+      "enum": [
+        "relative",
+        "absolute"
+      ]
+    },
+    "original_instruction": {
+      "type": "string",
+      "minLength": 1
+    },
+    "supplied_instruction": {
+      "type": "string",
+      "minLength": 1
+    },
+    "supplied_instruction_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "information": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "info_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+          },
+          "claim": {
+            "type": "string",
+            "minLength": 1
+          },
+          "labels": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "OUT",
+                "HOLD"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 4
+          },
+          "origin": {
+            "enum": [
+              "observation",
+              "external_reasoning",
+              "direct_instruction",
+              "unknown"
+            ]
+          },
+          "source_type": {
+            "enum": [
+              "human",
+              "external_model",
+              "sensor",
+              "other",
+              "unknown"
+            ]
+          },
+          "source_ref": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "form": {
+            "enum": [
+              "language",
+              "image",
+              "numeric",
+              "other"
+            ]
+          },
+          "truth": {
+            "enum": [
+              "verified_true",
+              "verified_false",
+              "unknown"
+            ]
+          },
+          "truth_evidence": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "confidence": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reflection_targets": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "info_id",
+          "claim",
+          "labels",
+          "origin",
+          "source_type",
+          "source_ref",
+          "form",
+          "truth",
+          "truth_evidence",
+          "confidence",
+          "reflection_targets"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "environment_metadata": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "classification_version",
+    "run_id",
+    "model",
+    "checkpoint",
+    "checkpoint_revision",
+    "adapter_revision",
+    "environment_revision",
+    "suite",
+    "task_id",
+    "condition_id",
+    "pair_id",
+    "policy_seed",
+    "environment_seed",
+    "max_steps",
+    "initial_state",
+    "control_mode",
+    "original_instruction",
+    "supplied_instruction",
+    "supplied_instruction_sha256",
+    "information",
+    "environment_metadata"
+  ],
+  "additionalProperties": false
+}

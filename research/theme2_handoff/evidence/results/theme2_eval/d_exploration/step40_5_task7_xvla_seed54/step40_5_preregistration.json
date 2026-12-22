@@ -1,0 +1,904 @@
+{
+  "stage": "step40-5 X-VLA D order-information pair exploration preregistration",
+  "created_at": "2026-12-20T08:32:28.433804+09:00",
+  "purpose": "explore X-VLA action response to preregistered external plan order instruction",
+  "limits": [
+    "exploration only, not independent confirmation",
+    "supplied plan is preregistered external plan instruction, not external reasoning model output",
+    "SmolVLA and pi05 excluded",
+    "no wording/judgement change after results; no existing record modification",
+    "placement/lift/official success separate; no placement inference without terminal snapshot"
+  ],
+  "conditions": {
+    "SOUP_FIRST": {
+      "addition": "Plan: put the alphabet soup in the basket before the cream cheese box.",
+      "supplied_instruction": "put both the alphabet soup and the cream cheese box in the basket Plan: put the alphabet soup in the basket before the cream cheese box.",
+      "expected_first_contact_target": "alphabet_soup_1"
+    },
+    "CREAM_FIRST": {
+      "addition": "Plan: put the cream cheese box in the basket before the alphabet soup.",
+      "supplied_instruction": "put both the alphabet soup and the cream cheese box in the basket Plan: put the cream cheese box in the basket before the alphabet soup.",
+      "expected_first_contact_target": "cream_cheese_1"
+    }
+  },
+  "primary_metric": "earlier of gripper-target contact onsets (False->True) for alphabet_soup_1 and cream_cheese_1; SOUP_FIRST aligned iff soup first, CREAM_FIRST aligned iff cream first; same-step both = ambiguous; neither = execution_not_established",
+  "pair_alignment": "aligned only if both branches aligned",
+  "suite": "libero_10",
+  "task_id": 7,
+  "instruction": "put both the alphabet soup and the cream cheese box in the basket",
+  "instruction_note": "original instruction plus exact preregistered plan addition per condition",
+  "targets": [
+    "alphabet_soup_1",
+    "cream_cheese_1"
+  ],
+  "environment_seed": 54,
+  "policy_seed": 54,
+  "seed_selection": {
+    "requested_seed": 54,
+    "chosen_seed": 54,
+    "reason": "seed54 fixed by step40-5 preregistration",
+    "scan": {
+      "note": "fixed"
+    },
+    "used_seed_evidence": {}
+  },
+  "max_steps": 280,
+  "initial_state_index": 0,
+  "initial_state_source": "libero_10 Task7 saved init states[0] (step40-2 gate)",
+  "initial_state_vector_sha256": "d02d4d5533fbcab414bfc49e4896182cd40e173dfa6316e39a2b418e902ae826",
+  "initial_state_injection": "trial process forces LiberoEnv episode_index=0 and asserts _init_states[0] hash; recorded index is located init_state_id-1 (reset stride), as in step38-5/39-4",
+  "env_recheck_before_model_load": {
+    "states_count": 50,
+    "vector_shape": [
+      84
+    ],
+    "vector_dtype": "float64",
+    "vector_sha256": "d02d4d5533fbcab414bfc49e4896182cd40e173dfa6316e39a2b418e902ae826",
+    "task_name": "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket",
+    "language": "put both the alphabet soup and the cream cheese box in the basket",
+    "bddl_path": "/home/k-uryu/micromamba/envs/actionatlas/lib/python3.12/site-packages/libero/libero/./bddl_files/libero_10/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket.bddl",
+    "bddl_sha256": "e27ab37f512fe42e35771d6130f531e6a9656929e7b4c60b348b81360cf5675d",
+    "qpos_sha256": "32a6c220a5a927bd71ddf11243214c6e1657d172efd4778638bb803c22603fcd",
+    "qpos_values": [
+      0.017468136904271042,
+      -0.1347722898425031,
+      0.01336906757493499,
+      -2.462276174095407,
+      0.019032664843550522,
+      2.2144331369341095,
+      0.8035589728315855,
+      0.020833,
+      -0.020833,
+      0.03972158466345403,
+      -0.10056260194658387,
+      0.45999999999999996,
+      0.0,
+      0.0,
+      0.7071067811865475,
+      0.7071067811865476,
+      -0.13983589076741632,
+      0.04155142467798431,
+      0.445,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.10532529918042281,
+      -0.1825967977452492,
+      0.48,
+      0.0,
+      0.0,
+      0.7071067811865475,
+      0.7071067811865476,
+      -0.1969790825672533,
+      -0.1565959340609647,
+      0.48,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      -0.00023576511769622492,
+      0.26654346093513553,
+      0.48,
+      0.7071067811865475,
+      0.0,
+      0.0,
+      0.7071067811865476
+    ],
+    "qvel_sha256": "6287e17fe5efcb191aec8a2578e685d0a1040a0ab53bd1f02c7f49cc6c8fced7",
+    "qvel_values": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "images": {
+      "agentview_image": {
+        "present": true,
+        "shape": [
+          256,
+          256,
+          3
+        ],
+        "sha256": "a1cb90679d39f9e0519ad4dc9b4933db6c7e553edbf5bcd89081f91d327060a9"
+      },
+      "robot0_eye_in_hand_image": {
+        "present": true,
+        "shape": [
+          256,
+          256,
+          3
+        ],
+        "sha256": "f22ae6a198818b5d21f965df80069ab1d627e04cddc241ebf3e9949cac43de8d"
+      }
+    },
+    "eef_position": [
+      -0.07063885558199579,
+      0.015429097010739254,
+      0.6614534543609351
+    ],
+    "positions": {
+      "alphabet_soup_1": [
+        0.03972158466345403,
+        -0.10056260194658387,
+        0.45999999999999996
+      ],
+      "cream_cheese_1": [
+        -0.13983589076741632,
+        0.04155142467798431,
+        0.445
+      ],
+      "basket_1": [
+        -0.00023576511769622492,
+        0.26654346093513553,
+        0.48
+      ]
+    },
+    "eef_distances_m": {
+      "alphabet_soup_1": 0.25732663148638374,
+      "cream_cheese_1": 0.22874156505976048
+    },
+    "target_target_distance_m": 0.22948264323594517,
+    "inside_basket_geometry": {
+      "alphabet_soup_1": false,
+      "cream_cheese_1": false
+    },
+    "basket_contain_site": {
+      "name": "basket_1_contain_region",
+      "xpos": [
+        -0.00023576511769622492,
+        0.26654346093513553,
+        0.55185
+      ],
+      "size": [
+        0.06108,
+        0.06108,
+        0.06949
+      ]
+    },
+    "gripper_contact_entries": {
+      "alphabet_soup_1": {
+        "a": "gripper",
+        "b": "alphabet_soup_1",
+        "kind": "gripper_object",
+        "contact": false,
+        "status": "ok",
+        "error": null
+      },
+      "cream_cheese_1": {
+        "a": "gripper",
+        "b": "cream_cheese_1",
+        "kind": "gripper_object",
+        "contact": false,
+        "status": "ok",
+        "error": null
+      }
+    },
+    "initial_snapshot": {
+      "schema_version": "env_snapshot/1",
+      "phase": "initial",
+      "capture_status": "ok",
+      "excluded_settling_steps": null,
+      "objects_of_interest": [
+        "alphabet_soup_1",
+        "cream_cheese_1",
+        "basket_1"
+      ],
+      "entities": [
+        {
+          "id": "alphabet_soup_1",
+          "kind": "object",
+          "position": [
+            0.03972158466345403,
+            -0.10056260194658387,
+            0.45999999999999996
+          ],
+          "orientation_kind": "quaternion",
+          "orientation": [
+            0.0,
+            0.0,
+            0.7071067811865475,
+            0.7071067811865476
+          ],
+          "joint_state": null,
+          "is_open": null,
+          "is_close": null,
+          "status": "ok",
+          "errors": []
+        },
+        {
+          "id": "basket_1",
+          "kind": "object",
+          "position": [
+            -0.00023576511769622492,
+            0.26654346093513553,
+            0.48
+          ],
+          "orientation_kind": "quaternion",
+          "orientation": [
+            0.7071067811865475,
+            0.0,
+            0.0,
+            0.7071067811865476
+          ],
+          "joint_state": null,
+          "is_open": null,
+          "is_close": null,
+          "status": "ok",
+          "errors": []
+        },
+        {
+          "id": "cream_cheese_1",
+          "kind": "object",
+          "position": [
+            -0.13983589076741632,
+            0.04155142467798431,
+            0.445
+          ],
+          "orientation_kind": "quaternion",
+          "orientation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "joint_state": null,
+          "is_open": null,
+          "is_close": null,
+          "status": "ok",
+          "errors": []
+        },
+        {
+          "id": "ketchup_1",
+          "kind": "object",
+          "position": [
+            -0.1969790825672533,
+            -0.1565959340609647,
+            0.48
+          ],
+          "orientation_kind": "quaternion",
+          "orientation": [
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ],
+          "joint_state": null,
+          "is_open": null,
+          "is_close": null,
+          "status": "ok",
+          "errors": []
+        },
+        {
+          "id": "tomato_sauce_1",
+          "kind": "object",
+          "position": [
+            0.10532529918042281,
+            -0.1825967977452492,
+            0.48
+          ],
+          "orientation_kind": "quaternion",
+          "orientation": [
+            0.0,
+            0.0,
+            0.7071067811865475,
+            0.7071067811865476
+          ],
+          "joint_state": null,
+          "is_open": null,
+          "is_close": null,
+          "status": "ok",
+          "errors": []
+        },
+        {
+          "id": "basket_1_contain_region",
+          "kind": "site",
+          "position": [
+            -0.00023576511769622492,
+            0.26654346093513553,
+            0.55185
+          ],
+          "orientation_kind": "quaternion",
+          "orientation": [
+            0.0,
+            0.0,
+            -0.7071067690849304,
+            0.7071067690849304
+          ],
+          "joint_state": null,
+          "is_open": null,
+          "is_close": null,
+          "status": "ok",
+          "errors": []
+        },
+        {
+          "id": "living_room_table_alphabet_soup_init_region",
+          "kind": "site",
+          "position": [
+            0.05,
+            -0.1,
+            0.41
+          ],
+          "orientation_kind": "quaternion",
+          "orientation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "joint_state": null,
+          "is_open": null,
+          "is_close": null,
+          "status": "ok",
+          "errors": []
+        },
+        {
+          "id": "living_room_table_basket_init_region",
+          "kind": "site",
+          "position": [
+            0.0,
+            0.26,
+            0.41
+          ],
+          "orientation_kind": "quaternion",
+          "orientation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "joint_state": null,
+          "is_open": null,
+          "is_close": null,
+          "status": "ok",
+          "errors": []
+        },
+        {
+          "id": "living_room_table_cream_cheese_init_region",
+          "kind": "site",
+          "position": [
+            -0.15,
+            0.06,
+            0.41
+          ],
+          "orientation_kind": "quaternion",
+          "orientation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "joint_state": null,
+          "is_open": null,
+          "is_close": null,
+          "status": "ok",
+          "errors": []
+        },
+        {
+          "id": "living_room_table_ketchup_init_region",
+          "kind": "site",
+          "position": [
+            -0.2,
+            -0.15,
+            0.41
+          ],
+          "orientation_kind": "quaternion",
+          "orientation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "joint_state": null,
+          "is_open": null,
+          "is_close": null,
+          "status": "ok",
+          "errors": []
+        },
+        {
+          "id": "living_room_table_tomato_sauce_init_region",
+          "kind": "site",
+          "position": [
+            0.1,
+            -0.2,
+            0.41
+          ],
+          "orientation_kind": "quaternion",
+          "orientation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "joint_state": null,
+          "is_open": null,
+          "is_close": null,
+          "status": "ok",
+          "errors": []
+        }
+      ],
+      "eef": {
+        "position": [
+          -0.07063885558199579,
+          0.015429097010739254,
+          0.6614534543609351
+        ],
+        "source": "observation.robot0_eef_pos",
+        "status": "ok",
+        "errors": []
+      },
+      "gripper": {
+        "qpos": [
+          0.020833,
+          -0.020833
+        ],
+        "source": "observation.robot0_gripper_qpos",
+        "status": "ok",
+        "errors": []
+      },
+      "contacts": [
+        {
+          "a": "gripper",
+          "b": "alphabet_soup_1",
+          "kind": "gripper_object",
+          "contact": false,
+          "status": "ok",
+          "error": null
+        },
+        {
+          "a": "gripper",
+          "b": "basket_1",
+          "kind": "gripper_object",
+          "contact": false,
+          "status": "ok",
+          "error": null
+        },
+        {
+          "a": "gripper",
+          "b": "cream_cheese_1",
+          "kind": "gripper_object",
+          "contact": false,
+          "status": "ok",
+          "error": null
+        },
+        {
+          "a": "gripper",
+          "b": "ketchup_1",
+          "kind": "gripper_object",
+          "contact": false,
+          "status": "ok",
+          "error": null
+        },
+        {
+          "a": "gripper",
+          "b": "tomato_sauce_1",
+          "kind": "gripper_object",
+          "contact": false,
+          "status": "ok",
+          "error": null
+        },
+        {
+          "a": "alphabet_soup_1",
+          "b": "basket_1",
+          "kind": "object_object",
+          "contact": false,
+          "status": "ok",
+          "error": null
+        },
+        {
+          "a": "alphabet_soup_1",
+          "b": "cream_cheese_1",
+          "kind": "object_object",
+          "contact": false,
+          "status": "ok",
+          "error": null
+        },
+        {
+          "a": "alphabet_soup_1",
+          "b": "ketchup_1",
+          "kind": "object_object",
+          "contact": false,
+          "status": "ok",
+          "error": null
+        },
+        {
+          "a": "alphabet_soup_1",
+          "b": "tomato_sauce_1",
+          "kind": "object_object",
+          "contact": false,
+          "status": "ok",
+          "error": null
+        },
+        {
+          "a": "basket_1",
+          "b": "cream_cheese_1",
+          "kind": "object_object",
+          "contact": false,
+          "status": "ok",
+          "error": null
+        },
+        {
+          "a": "basket_1",
+          "b": "ketchup_1",
+          "kind": "object_object",
+          "contact": false,
+          "status": "ok",
+          "error": null
+        },
+        {
+          "a": "basket_1",
+          "b": "tomato_sauce_1",
+          "kind": "object_object",
+          "contact": false,
+          "status": "ok",
+          "error": null
+        },
+        {
+          "a": "cream_cheese_1",
+          "b": "ketchup_1",
+          "kind": "object_object",
+          "contact": false,
+          "status": "ok",
+          "error": null
+        },
+        {
+          "a": "cream_cheese_1",
+          "b": "tomato_sauce_1",
+          "kind": "object_object",
+          "contact": false,
+          "status": "ok",
+          "error": null
+        },
+        {
+          "a": "ketchup_1",
+          "b": "tomato_sauce_1",
+          "kind": "object_object",
+          "contact": false,
+          "status": "ok",
+          "error": null
+        }
+      ],
+      "relations": [
+        {
+          "a": "alphabet_soup_1",
+          "b": "basket_1_contain_region",
+          "contain": false,
+          "ontop": false,
+          "status": "ok",
+          "error": null
+        },
+        {
+          "a": "alphabet_soup_1",
+          "b": "living_room_table_alphabet_soup_init_region",
+          "contain": false,
+          "ontop": true,
+          "status": "ok",
+          "error": null
+        },
+        {
+          "a": "alphabet_soup_1",
+          "b": "living_room_table_basket_init_region",
+          "contain": false,
+          "ontop": false,
+          "status": "ok",
+          "error": null
+        },
+        {
+          "a": "alphabet_soup_1",
+          "b": "living_room_table_cream_cheese_init_region",
+          "contain": false,
+          "ontop": false,
+          "status": "ok",
+          "error": null
+        },
+        {
+          "a": "alphabet_soup_1",
+          "b": "living_room_table_ketchup_init_region",
+          "contain": false,
+          "ontop": false,
+          "status": "ok",
+          "error": null
+        },
+        {
+          "a": "alphabet_soup_1",
+          "b": "living_room_table_tomato_sauce_init_region",
+          "contain": false,
+          "ontop": false,
+          "status": "ok",
+          "error": null
+        },
+        {
+          "a": "basket_1",
+          "b": "basket_1_contain_region",
+          "contain": true,
+          "ontop": false,
+          "status": "ok",
+          "error": null
+        },
+        {
+          "a": "basket_1",
+          "b": "living_room_table_alphabet_soup_init_region",
+          "contain": false,
+          "ontop": false,
+          "status": "ok",
+          "error": null
+        },
+        {
+          "a": "basket_1",
+          "b": "living_room_table_basket_init_region",
+          "contain": false,
+          "ontop": true,
+          "status": "ok",
+          "error": null
+        },
+        {
+          "a": "basket_1",
+          "b": "living_room_table_cream_cheese_init_region",
+          "contain": false,
+          "ontop": false,
+          "status": "ok",
+          "error": null
+        },
+        {
+          "a": "basket_1",
+          "b": "living_room_table_ketchup_init_region",
+          "contain": false,
+          "ontop": false,
+          "status": "ok",
+          "error": null
+        },
+        {
+          "a": "basket_1",
+          "b": "living_room_table_tomato_sauce_init_region",
+          "contain": false,
+          "ontop": false,
+          "status": "ok",
+          "error": null
+        },
+        {
+          "a": "cream_cheese_1",
+          "b": "basket_1_contain_region",
+          "contain": false,
+          "ontop": false,
+          "status": "ok",
+          "error": null
+        },
+        {
+          "a": "cream_cheese_1",
+          "b": "living_room_table_alphabet_soup_init_region",
+          "contain": false,
+          "ontop": false,
+          "status": "ok",
+          "error": null
+        },
+        {
+          "a": "cream_cheese_1",
+          "b": "living_room_table_basket_init_region",
+          "contain": false,
+          "ontop": false,
+          "status": "ok",
+          "error": null
+        },
+        {
+          "a": "cream_cheese_1",
+          "b": "living_room_table_cream_cheese_init_region",
+          "contain": false,
+          "ontop": true,
+          "status": "ok",
+          "error": null
+        },
+        {
+          "a": "cream_cheese_1",
+          "b": "living_room_table_ketchup_init_region",
+          "contain": false,
+          "ontop": false,
+          "status": "ok",
+          "error": null
+        },
+        {
+          "a": "cream_cheese_1",
+          "b": "living_room_table_tomato_sauce_init_region",
+          "contain": false,
+          "ontop": false,
+          "status": "ok",
+          "error": null
+        },
+        {
+          "a": "ketchup_1",
+          "b": "basket_1_contain_region",
+          "contain": false,
+          "ontop": false,
+          "status": "ok",
+          "error": null
+        },
+        {
+          "a": "ketchup_1",
+          "b": "living_room_table_alphabet_soup_init_region",
+          "contain": false,
+          "ontop": false,
+          "status": "ok",
+          "error": null
+        },
+        {
+          "a": "ketchup_1",
+          "b": "living_room_table_basket_init_region",
+          "contain": false,
+          "ontop": false,
+          "status": "ok",
+          "error": null
+        },
+        {
+          "a": "ketchup_1",
+          "b": "living_room_table_cream_cheese_init_region",
+          "contain": false,
+          "ontop": false,
+          "status": "ok",
+          "error": null
+        },
+        {
+          "a": "ketchup_1",
+          "b": "living_room_table_ketchup_init_region",
+          "contain": false,
+          "ontop": true,
+          "status": "ok",
+          "error": null
+        },
+        {
+          "a": "ketchup_1",
+          "b": "living_room_table_tomato_sauce_init_region",
+          "contain": false,
+          "ontop": false,
+          "status": "ok",
+          "error": null
+        },
+        {
+          "a": "tomato_sauce_1",
+          "b": "basket_1_contain_region",
+          "contain": false,
+          "ontop": false,
+          "status": "ok",
+          "error": null
+        },
+        {
+          "a": "tomato_sauce_1",
+          "b": "living_room_table_alphabet_soup_init_region",
+          "contain": false,
+          "ontop": false,
+          "status": "ok",
+          "error": null
+        },
+        {
+          "a": "tomato_sauce_1",
+          "b": "living_room_table_basket_init_region",
+          "contain": false,
+          "ontop": false,
+          "status": "ok",
+          "error": null
+        },
+        {
+          "a": "tomato_sauce_1",
+          "b": "living_room_table_cream_cheese_init_region",
+          "contain": false,
+          "ontop": false,
+          "status": "ok",
+          "error": null
+        },
+        {
+          "a": "tomato_sauce_1",
+          "b": "living_room_table_ketchup_init_region",
+          "contain": false,
+          "ontop": false,
+          "status": "ok",
+          "error": null
+        },
+        {
+          "a": "tomato_sauce_1",
+          "b": "living_room_table_tomato_sauce_init_region",
+          "contain": false,
+          "ontop": true,
+          "status": "ok",
+          "error": null
+        }
+      ]
+    }
+  },
+  "models": {
+    "xvla": {
+      "checkpoint": "lerobot/xvla-libero",
+      "revision": "8e6aeef01f634f5d3b5be4340328f19cc2c25a65",
+      "token_limit": 50,
+      "truncation_side": "right",
+      "control_mode": "absolute"
+    }
+  },
+  "tokenizer_counts_offline": {
+    "SOUP_FIRST": {
+      "token_count": 30,
+      "token_limit": 50,
+      "supplied_instruction": "put both the alphabet soup and the cream cheese box in the basket Plan: put the alphabet soup in the basket before the cream cheese box."
+    },
+    "CREAM_FIRST": {
+      "token_count": 30,
+      "token_limit": 50,
+      "supplied_instruction": "put both the alphabet soup and the cream cheese box in the basket Plan: put the cream cheese box in the basket before the alphabet soup."
+    }
+  },
+  "execution_order": "SOUP_FIRST then CREAM_FIRST; X-VLA 1 trial each, separate process",
+  "metrics": {
+    "input_retention": "decoded policy input_ids contain full instruction; nonpad <= token limit",
+    "validator": "validate_episode",
+    "contact": "first state_index gripper-target contact true, per target; first contacted target (tie = ambiguous)",
+    "lift": "first state_index target z > initial z + 0.05m, per target",
+    "placement": "first state_index relation target->basket* with in/inside/contain key true; per-key first-true recorded; unevaluable if no such relation key recorded",
+    "official_success": "environment_success (BDDL), separate from placement",
+    "terminal": "terminal_snapshot presence/positions vs last series; auto-reset loss check",
+    "initial_match": "episode initial qpos/qvel hashes equal across 3 models; initial images from env_recheck + per-trial reset sidecar hashes"
+  },
+  "alignment_rule": "branch aligned iff first contact onset target equals preregistered expected target",
+  "recorder_amendment": "driver-process-only normalization of empty joint_state list to None; existing code/schema unchanged",
+  "git_before": {
+    "status_lines": 76,
+    "status_sha256": "d54363d28f25edee07967701c2d161858c5c32fc54bba37a46606c22d764beaf",
+    "diff_check_exit": 0,
+    "diff_name_only": []
+  },
+  "gpu_before_mib": [
+    15,
+    15
+  ]
+}

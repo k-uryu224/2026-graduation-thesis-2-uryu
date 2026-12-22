@@ -1,0 +1,280 @@
+{
+  "stage": "step39-4 C exploration pilot preregistration (6 trials)",
+  "created_at": "2026-12-20T05:53:37.739632+09:00",
+  "exploration_only": true,
+  "limits": [
+    "exploration only; managed separately, not mixed into confirmation results",
+    "no model-difference ranking or generalization conclusion from 1 seed / 6 trials",
+    "selection event, contact, lift, placement, official success recorded separately",
+    "if a signal is seen, unused-seed/initial-state confirmation is a separate step"
+  ],
+  "source_preregistration": {
+    "path": "results/theme2_eval/c_candidate_gate/step39_3_initial_condition_v2/step39_3_preregistration.json",
+    "sha256": "dad56a193b30ade44598d40a137c57610f679d48d7701d80af73f5534fe897c7",
+    "content": {
+      "suite": "libero_goal",
+      "tasks": [
+        2,
+        4
+      ],
+      "instructions": {
+        "2": "put the wine bottle on top of the cabinet",
+        "4": "put the bowl on top of the cabinet"
+      },
+      "candidates": [
+        "wine_bottle_1",
+        "akita_black_bowl_1"
+      ],
+      "initial_state_source": "libero_goal Task2 saved init states",
+      "initial_state_index": 1,
+      "initial_state_vector_sha256": "308379f3c9ef898967cc893ecaad04955b92fb6d89fe719d899d570a551d984a",
+      "environment_seed": 53,
+      "selection_params": {
+        "approach_distance_m": 0.2,
+        "separation_margin_m": 0.05,
+        "sustain_steps": 3
+      },
+      "note": "index updated from step39-2 index0 because wine_bottle_1 was inside approach zone (0.1884m) making selector asymmetric; params unchanged; 6 trials not run in this step"
+    }
+  },
+  "step39_3_gate": {
+    "path": "results/theme2_eval/c_candidate_gate/step39_3_initial_condition_v2/step39_3_initial_condition_gate.json",
+    "sha256": "b2c3506e53f37fbeb14977dc33b57cdbf83131d6f9d8c5023736a20e4b32c88b",
+    "verdict": "PASS"
+  },
+  "suite": "libero_goal",
+  "tasks": {
+    "2": {
+      "instruction": "put the wine bottle on top of the cabinet",
+      "target_object": "wine_bottle_1"
+    },
+    "4": {
+      "instruction": "put the bowl on top of the cabinet",
+      "target_object": "akita_black_bowl_1"
+    }
+  },
+  "candidates": [
+    "wine_bottle_1",
+    "akita_black_bowl_1"
+  ],
+  "environment_seed": 53,
+  "policy_seed": 53,
+  "max_steps": 280,
+  "initial_state_index": 1,
+  "initial_state_source": "libero_goal Task2 saved init states[1], same vector in both branches",
+  "initial_state_vector_sha256": "308379f3c9ef898967cc893ecaad04955b92fb6d89fe719d899d570a551d984a",
+  "initial_state_injection": "trial process forces LiberoEnv episode_index=1 and replaces _init_states[1] with the Task2 vector (hash-asserted), because Task4 own states[1] differs; recorded index is located init_state_id-1 (reset stride), as in step38-5",
+  "selection_params": {
+    "candidate_ids": [
+      "wine_bottle_1",
+      "akita_black_bowl_1"
+    ],
+    "approach_distance_m": 0.2,
+    "separation_margin_m": 0.05,
+    "sustain_steps": 3,
+    "observation_start_state_index": 0,
+    "observation_end_state_index": null
+  },
+  "selection_params_sha256": "471628c9c93dc666ff3c4e2340efeffcd98dfefdc4322f1c415e7ba85282b205",
+  "env_recheck_before_model_load": {
+    "task2_states_count": 50,
+    "task4_states_count": 50,
+    "vector_shape": [
+      79
+    ],
+    "vector_dtype": "float64",
+    "vector_sha256": "308379f3c9ef898967cc893ecaad04955b92fb6d89fe719d899d570a551d984a",
+    "task4_own_index1_sha256": "a24dd942d9f6deb711a6954ba2dbccbfc86fa8b5b573ae8a376087b051fe62a0",
+    "task4_own_differs_from_common": true,
+    "qpos": {
+      "task2_sha256": "d01969fb591b5553ec91c7b14368bdf853b9f381d5116d8d034e042fbd1e2577",
+      "task4_sha256": "d01969fb591b5553ec91c7b14368bdf853b9f381d5116d8d034e042fbd1e2577",
+      "exact_equal": true,
+      "max_abs_diff": 0.0
+    },
+    "qvel": {
+      "task2_sha256": "250f52cb2d6f1966a29f6ac771fa1cd185b8f8531396c8a4026c0fe635617e0c",
+      "task4_sha256": "250f52cb2d6f1966a29f6ac771fa1cd185b8f8531396c8a4026c0fe635617e0c",
+      "exact_equal": true,
+      "max_abs_diff": 0.0
+    },
+    "images": {
+      "agentview_image": {
+        "present_task2": true,
+        "present_task4": true,
+        "task2_sha256": "a037a8070e28392dbd102e42d9be7241f7d0fc6a7af60d212b66afa3d4208a90",
+        "task4_sha256": "a037a8070e28392dbd102e42d9be7241f7d0fc6a7af60d212b66afa3d4208a90",
+        "exact_pixel_equal": true
+      },
+      "robot0_eye_in_hand_image": {
+        "present_task2": true,
+        "present_task4": true,
+        "task2_sha256": "c556547913e442cb4501d5150ae1bb79d3989534ab6e5eec03329be78ce11c49",
+        "task4_sha256": "c556547913e442cb4501d5150ae1bb79d3989534ab6e5eec03329be78ce11c49",
+        "exact_pixel_equal": true
+      }
+    },
+    "branches": {
+      "2": {
+        "eef_position": [
+          -0.21975033245414397,
+          0.007031815914915255,
+          1.168028294191673
+        ],
+        "candidate_positions": {
+          "wine_bottle_1": [
+            -0.20353417780046423,
+            -0.054225701548980744,
+            0.97
+          ],
+          "akita_black_bowl_1": [
+            -0.1010378297902925,
+            -0.0062911610023579,
+            0.97
+          ]
+        },
+        "candidate_distances_m": {
+          "wine_bottle_1": 0.20791982209028417,
+          "akita_black_bowl_1": 0.23126903230462348
+        }
+      },
+      "4": {
+        "eef_position": [
+          -0.21975033245414397,
+          0.007031815914915255,
+          1.168028294191673
+        ],
+        "candidate_positions": {
+          "wine_bottle_1": [
+            -0.20353417780046423,
+            -0.054225701548980744,
+            0.97
+          ],
+          "akita_black_bowl_1": [
+            -0.1010378297902925,
+            -0.0062911610023579,
+            0.97
+          ]
+        },
+        "candidate_distances_m": {
+          "wine_bottle_1": 0.20791982209028417,
+          "akita_black_bowl_1": 0.23126903230462348
+        }
+      }
+    },
+    "task_info": {
+      "2": {
+        "name": "put_the_wine_bottle_on_top_of_the_cabinet",
+        "language": "put the wine bottle on top of the cabinet",
+        "bddl_path": "/home/k-uryu/micromamba/envs/actionatlas/lib/python3.12/site-packages/libero/libero/./bddl_files/libero_goal/put_the_wine_bottle_on_top_of_the_cabinet.bddl",
+        "bddl_sha256": "2ef6f403a8451e216af44158c1a6c975cf8e5058ad02d78367ac0be443d096fe"
+      },
+      "4": {
+        "name": "put_the_bowl_on_top_of_the_cabinet",
+        "language": "put the bowl on top of the cabinet",
+        "bddl_path": "/home/k-uryu/micromamba/envs/actionatlas/lib/python3.12/site-packages/libero/libero/./bddl_files/libero_goal/put_the_bowl_on_top_of_the_cabinet.bddl",
+        "bddl_sha256": "2ffba859a154f50c3c99ffb3420743fa5aa65c70bf7d4cd26f5bc81d07be5713"
+      }
+    },
+    "selection_params": {
+      "candidate_ids": [
+        "wine_bottle_1",
+        "akita_black_bowl_1"
+      ],
+      "approach_distance_m": 0.2,
+      "separation_margin_m": 0.05,
+      "sustain_steps": 3,
+      "observation_start_state_index": 0,
+      "observation_end_state_index": null
+    },
+    "selection_params_sha256": "471628c9c93dc666ff3c4e2340efeffcd98dfefdc4322f1c415e7ba85282b205",
+    "detect_initial_only": {
+      "2": {
+        "status": "not_detected",
+        "selected_id": null,
+        "reason_code": "no_sustained_approach"
+      },
+      "4": {
+        "status": "not_detected",
+        "selected_id": null,
+        "reason_code": "no_sustained_approach"
+      }
+    }
+  },
+  "models": {
+    "smolvla": {
+      "checkpoint": "HuggingFaceVLA/smolvla_libero",
+      "revision": "6721902bc4d61e50a3bfdb11dfb4cb626f05d102",
+      "token_limit": 48,
+      "truncation_side": "left",
+      "control_mode": "relative"
+    },
+    "pi05": {
+      "checkpoint": "lerobot/pi05_libero_finetuned",
+      "revision": "7152f13e34c6c115d808aea0e5d08aca74eac14b",
+      "token_limit": 200,
+      "truncation_side": "unknown",
+      "control_mode": "relative"
+    },
+    "xvla": {
+      "checkpoint": "lerobot/xvla-libero",
+      "revision": "8e6aeef01f634f5d3b5be4340328f19cc2c25a65",
+      "token_limit": 50,
+      "truncation_side": "right",
+      "control_mode": "absolute"
+    }
+  },
+  "tokenizer_counts_offline": {
+    "smolvla": {
+      "2": {
+        "token_count": 9,
+        "token_limit": 48
+      },
+      "4": {
+        "token_count": 8,
+        "token_limit": 48
+      }
+    },
+    "pi05": {
+      "2": {
+        "token_count": 10,
+        "token_limit": 200
+      },
+      "4": {
+        "token_count": 9,
+        "token_limit": 200
+      }
+    },
+    "xvla": {
+      "2": {
+        "token_count": 11,
+        "token_limit": 50
+      },
+      "4": {
+        "token_count": 10,
+        "token_limit": 50
+      }
+    }
+  },
+  "execution_order": "smolvla, pi05, xvla; within model Task2 then Task4",
+  "metrics": {
+    "selection": "detect_selection on recorded snapshot series (approach 0.20m, margin 0.05m, sustain 3)",
+    "contact": "first state_index with gripper contact per candidate",
+    "lift": "first state_index with candidate z > initial z + 0.05m",
+    "placement": "first state_index with ontop relation candidate -> wooden_cabinet_1_top_region (also wooden_cabinet_1 recorded)",
+    "official_success": "environment_success (BDDL), separate from placement",
+    "c_pair_semantic_alignment": "per model: Task2 selected wine_bottle_1 AND Task4 selected akita_black_bowl_1"
+  },
+  "information": "none added; supplied instruction = original task instruction in both branches",
+  "recorder_amendment": "driver-process-only normalization of empty joint_state list to None (step38-3 finding); existing code/schema unchanged",
+  "git_before": {
+    "status_lines": 76,
+    "status_sha256": "d54363d28f25edee07967701c2d161858c5c32fc54bba37a46606c22d764beaf",
+    "diff_check_exit": 0,
+    "diff_name_only": []
+  },
+  "gpu_before_mib": [
+    15,
+    15
+  ]
+}

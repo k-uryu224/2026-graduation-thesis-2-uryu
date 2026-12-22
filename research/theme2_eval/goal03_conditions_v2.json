@@ -1,0 +1,19 @@
+{
+  "schema_version": 2,
+  "suite": "libero_goal",
+  "task_id": 3,
+  "version_label": "goal03_short_prompts_v2",
+  "status": "candidate_prompts_for_token_audit_only",
+  "original_condition_policy": "Reuse the unchanged benchmark instruction as BASE.",
+  "design_note": "CONTROL is an observed scene description. EXTRA provides observed drawer state and a gripper-use constraint. Neither is a controlled test of reasoning in isolation; Goal03 BASE already communicates high-level opening-before-placement order. Do not run inference until a separate reproducibility protocol is approved.",
+  "conditions": {
+    "control": {
+      "purpose": "Short descriptive control: scene facts only, no drawer state, causal gripper constraint, or action plan.",
+      "text": "The wooden cabinet has three drawers. The black bowl is on the table."
+    },
+    "extra": {
+      "purpose": "Short factual extra: closed initial state plus causal free-gripper prerequisite, without repeating the task as commands.",
+      "text": "The top drawer starts closed. Pulling it requires a free gripper."
+    }
+  }
+}

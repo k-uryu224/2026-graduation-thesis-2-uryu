@@ -1,0 +1,103 @@
+{
+  "stage": "step40-6 run summary",
+  "finished_at": "2026-12-20T08:57:55.392675+09:00",
+  "seed": 54,
+  "trials": [
+    {
+      "run_id": "step40-6-smolvla-soup_first-task7-seed54",
+      "steps": 280,
+      "environment_success": false,
+      "stop_reason": "max_steps",
+      "calls": 280,
+      "retention": "retained",
+      "nonpad_tokens_max": 29,
+      "token_limit": 48,
+      "episode_sha256": "76e33ab45f7d441a2b16fc84ad7e7317e1192530551e60223be192af00a3e44c",
+      "initial_qpos_sha256": "11cb4c487109d12c92e55ec805e3d4b4e7253a81d43e10dbc60bbd3d45a5cfa3",
+      "initial_qvel_sha256": "98df7fe550ab59b3550f129017050d4dae66d72c4128b32bbca97bfd45f74f90",
+      "model": "smolvla",
+      "condition": "SOUP_FIRST",
+      "seed": 54,
+      "seconds": 185.62,
+      "gpu_after_mib": [
+        15,
+        15
+      ]
+    },
+    {
+      "run_id": "step40-6-smolvla-cream_first-task7-seed54",
+      "steps": 280,
+      "environment_success": false,
+      "stop_reason": "max_steps",
+      "calls": 280,
+      "retention": "retained",
+      "nonpad_tokens_max": 29,
+      "token_limit": 48,
+      "episode_sha256": "077f021f25dd41b28cc6a940eacc60f993d6bebc1e644b4b6ec0218a4c893f14",
+      "initial_qpos_sha256": "11cb4c487109d12c92e55ec805e3d4b4e7253a81d43e10dbc60bbd3d45a5cfa3",
+      "initial_qvel_sha256": "98df7fe550ab59b3550f129017050d4dae66d72c4128b32bbca97bfd45f74f90",
+      "model": "smolvla",
+      "condition": "CREAM_FIRST",
+      "seed": 54,
+      "seconds": 187.39,
+      "gpu_after_mib": [
+        15,
+        15
+      ]
+    },
+    {
+      "run_id": "step40-6-pi05-soup_first-task7-seed54",
+      "steps": 280,
+      "environment_success": false,
+      "stop_reason": "max_steps",
+      "calls": 6,
+      "retention": "retained",
+      "nonpad_tokens_max": 68,
+      "token_limit": 200,
+      "episode_sha256": "3d016b3588db8e40b0a9d1bc166e2c8d829851486821993f667eb765c25335bd",
+      "initial_qpos_sha256": "11cb4c487109d12c92e55ec805e3d4b4e7253a81d43e10dbc60bbd3d45a5cfa3",
+      "initial_qvel_sha256": "98df7fe550ab59b3550f129017050d4dae66d72c4128b32bbca97bfd45f74f90",
+      "model": "pi05",
+      "condition": "SOUP_FIRST",
+      "seed": 54,
+      "seconds": 207.57,
+      "gpu_after_mib": [
+        15,
+        15
+      ]
+    },
+    {
+      "run_id": "step40-6-pi05-cream_first-task7-seed54",
+      "steps": 280,
+      "environment_success": false,
+      "stop_reason": "max_steps",
+      "calls": 6,
+      "retention": "retained",
+      "nonpad_tokens_max": 68,
+      "token_limit": 200,
+      "episode_sha256": "eb845620f22f02dd1ba467989ba43f44f3ed7cce8c05997d634d8b4a27eca8f3",
+      "initial_qpos_sha256": "11cb4c487109d12c92e55ec805e3d4b4e7253a81d43e10dbc60bbd3d45a5cfa3",
+      "initial_qvel_sha256": "98df7fe550ab59b3550f129017050d4dae66d72c4128b32bbca97bfd45f74f90",
+      "model": "pi05",
+      "condition": "CREAM_FIRST",
+      "seed": 54,
+      "seconds": 203.03,
+      "gpu_after_mib": [
+        15,
+        15
+      ]
+    }
+  ],
+  "failure": null,
+  "total_seconds": 822.24,
+  "git_after_run": {
+    "status_lines": 76,
+    "status_sha256": "d54363d28f25edee07967701c2d161858c5c32fc54bba37a46606c22d764beaf",
+    "diff_check_exit": 0,
+    "diff_name_only": []
+  },
+  "gpu_after_mib": [
+    15,
+    15
+  ]
+}
